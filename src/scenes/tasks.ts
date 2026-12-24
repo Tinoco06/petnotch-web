@@ -16,12 +16,15 @@ export function tasks() {
   if (moves) whileVisible(section, (_, now) => pipo.tick(now));
   else pipo.hold('react', 1);
   const cheer = (clip: string, loops: number) => { if (moves) pipo.play(clip, { loops, then: () => pipo.play('idle') }); };
+  const verdict = $('.verdict', section);
+  if (moves) verdict.classList.add('off');
   let turn = 0;
 
   async function run(kind: TaskKind, isAsked = true) {
     const own = ++turn, [command, work, end] = texts.mac.tasks.runs[kind];
     for (const button of buttons) button.classList.toggle('on', button.dataset.task === kind);
     if (moves) {
+      verdict.classList.add('off');
       pipo.play('idle');
       for (const line of lines) line.classList.add('off');
       lines[0].classList.remove('off');
@@ -38,6 +41,8 @@ export function tasks() {
       if (own !== turn) return;
     }
     [command, work, end].forEach((words, i) => { lines[i].textContent = words; lines[i].classList.remove('off'); });
+    verdict.dataset.kind = kind;
+    verdict.classList.remove('off');
     // La primera vez va sola: no le quita el panel a quien lo esté usando.
     if (isAsked) top!.hush();
     top!.task(kind);

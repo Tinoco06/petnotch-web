@@ -41,7 +41,7 @@ export const windows = {
   },
   more: {
     title: 'And for the rest of the day',
-    point: 'Point at one, and look up.', tap: 'Tap one, and look up.',
+    point: 'Point at one, and look up.', tap: 'Keep scrolling, and look up.',
     items: [
       { id: 'song', name: 'Music', text: 'What’s playing, with its cover and its buttons, in any player that shares it with Windows.' },
       { id: 'calendar', name: 'Calendar', text: 'The month at a glance, and the time in up to four other cities.' },
@@ -53,6 +53,7 @@ export const windows = {
     title: 'Choose who moves in',
     text: 'Click one and it goes up to live on the island. They walk, play and sleep, and they react to you.',
     tap: 'Tap one and it goes up to live on the island. They walk, play and sleep, and they react to you.',
+    here: 'Lives on the island',
     moved: 'now lives on your island',
     draw: 'Or draw your own. It takes no code.',
     guide: links.petPacks,

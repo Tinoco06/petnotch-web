@@ -9,6 +9,7 @@ export { links } from './links';
 /** Lo que dicen las dos. */
 export const shared = {
   menu: { does: 'What it does', pets: 'Pets', questions: 'Questions', github: 'GitHub', install: 'Install', label: 'Main menu', system: 'Your system', mac: 'Mac', windows: 'Windows' },
+  moveIn: 'Move in',
   lines: {
     milo: 'A cat that naps between one game and the next.',
     coco: 'A dalmatian that never gets tired of the ball.',

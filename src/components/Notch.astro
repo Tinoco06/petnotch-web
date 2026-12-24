@@ -111,7 +111,7 @@ const icons = ['battery', 'bolt', 'timer', 'target', 'stopwatch', 'bell', 'recor
   </div>
   <button type="button" class="open" aria-label="Open the panel" aria-expanded="false"></button>
 </section>
-<div class="beside" aria-hidden="true"><Sprite pet="milo" clip="idle" /></div>
+<div class="beside pet-box" style="view-transition-name:pet-milo" aria-hidden="true"><Sprite pet="milo" clip="idle" /></div>
 </div>
 <p class="sr" role="status" data-t="spoken"></p>
 
@@ -262,6 +262,16 @@ const icons = ['battery', 'bolt', 'timer', 'target', 'stopwatch', 'bell', 'recor
   .beside { --px: 1.5px; --range: 120px; position: absolute; top: 0; left: calc(50% + 92px + 60px + 18px); display: flex; align-items: flex-end; height: var(--bar); cursor: pointer; touch-action: manipulation; transform: translateX(var(--x, 0)); transition: translate 350ms var(--ease-out); }
   /* Como en la app: al abrirse el panel, corre a esconderse detrás. */
   :global(.opened) .beside { translate: calc(-120px - var(--x, 0px)) 0; }
+
+  /* Al cargar: el notch se abre a los lados y su mascota sale de detrás. */
+  :global(.moves:not(.seen)) .notch { animation: open-wings 760ms var(--spring-open) 140ms backwards; }
+  :global(.moves:not(.seen)) :is(.lead, .trail) { animation: appear 360ms ease 520ms backwards; }
+  :global(.moves:not(.seen)) .beside { animation: come-out 700ms var(--ease-out) 640ms backwards; }
+  @keyframes open-wings {
+    from { clip-path: inset(0 calc(var(--trail) - 2px) 0 calc(var(--lead) - 2px) round 0 0 10px 10px); }
+    to { clip-path: inset(0 -8px 0 -8px round 0 0 10px 10px); }
+  }
+  @keyframes come-out { from { translate: -96px 0; } }
 
   @media (max-width: 639px) {
     .notch { --core: 84px; --lead: 34px; --trail: 44px; }

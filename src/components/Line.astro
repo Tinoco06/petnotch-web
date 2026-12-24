@@ -1,5 +1,6 @@
 ---
 import Sprite from './Sprite.astro';
+import Words from './Words.astro';
 import { texts } from '../texts';
 
 const t = texts.windows.line;
@@ -9,8 +10,8 @@ const t = texts.windows.line;
 <section class="tide" id="what-it-does">
   <div class="stay">
     <div class="say">
-      <h2>{t.title}</h2>
-      <p>{t.text}</p>
+      <h2 class="words"><Words text={t.title} /></h2>
+      <p><Words text={t.text} plain /></p>
     </div>
     <div class="way" aria-hidden="true">
       <div class="walker"><Sprite pet="tango" clip="walk" /></div>

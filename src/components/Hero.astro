@@ -1,5 +1,6 @@
 ---
 import System from './System.astro';
+import Words from './Words.astro';
 import { texts, type Os } from '../texts';
 
 const { os } = Astro.props as { os: Os };
@@ -8,7 +9,7 @@ const t = texts[os].hero;
 
 <section class="hero">
   <div class="say">
-    <h1>{t.title}</h1>
+    <h1><Words text={t.title} name="title" /></h1>
     <p class="text">{t.text.map((line) => <span>{line} </span>)}</p>
     <p class="go">
       <a class="button" href="#install">{t.install}</a>
@@ -32,5 +33,14 @@ const t = texts[os].hero;
   .more { padding: 13px 4px; text-decoration-thickness: 2px; text-decoration-color: var(--ball); text-underline-offset: 6px; }
   @media (hover: hover) and (pointer: fine) { .more:hover { text-decoration-color: var(--ink); } }
   .which { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px; margin-top: clamp(20px, 3.6svh, 40px); }
-  .needs { font-size: 15px; opacity: 0.75; }
+  .needs { font-size: 15px; opacity: 0.75; view-transition-name: needs; }
+  .text { view-transition-name: text; }
+  .go { view-transition-name: go; }
+
+  /* La entrada. En CSS, para que empiece con el primer dibujo y no espere a nada. `seen`: se viene de la otra página. */
+  :global(.moves:not(.seen)) h1 :global(.word > span) { animation: word-up 860ms var(--ease-out) calc(180ms + var(--i) * 75ms) backwards; }
+  :global(.moves:not(.seen)) :is(.text, .go, .which) { animation: rise 760ms var(--ease-out) backwards; }
+  :global(.moves:not(.seen)) .text { animation-delay: 620ms; }
+  :global(.moves:not(.seen)) .go { animation-delay: 740ms; }
+  :global(.moves:not(.seen)) .which { animation-delay: 860ms; }
 </style>

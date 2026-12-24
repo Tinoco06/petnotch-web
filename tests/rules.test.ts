@@ -32,6 +32,13 @@ test('cada botón de la demo y cada fila de la lista los sabe enseñar su sistem
   }
 });
 
+test('cada mascota está una sola vez en la primera pantalla', () => {
+  // Al pasar de Mac a Windows vuelan a su sitio. Con una repetida, el navegador se salta la transición entera sin decir nada.
+  const homes = [...read('src/texts/index.ts').matchAll(/lives: '(\w+)', plays: \[(.*?)\]/g)].map(([, lives, plays]) => [lives, ...plays.match(/\w+/g)!]);
+  assert.equal(homes.length, 2);
+  for (const pets of homes) assert.equal(new Set(pets).size, 5, pets.join(', '));
+});
+
 test('las capturas del panel de Windows miden lo que dice el código', () => {
   const heights = Object.fromEntries([...read('src/lib/island.ts').match(/const pages = \{(.*?)\}/)![1].matchAll(/(\w+): (\d+)/g)].map(([, name, tall]) => [name, Number(tall)]));
   assert.deepEqual(Object.keys(heights).sort(), ['calendar', 'computer', 'focus', 'now']);

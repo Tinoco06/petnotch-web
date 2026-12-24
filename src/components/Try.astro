@@ -2,12 +2,14 @@
 import Ball from './Ball.astro';
 import Icon from './Icon.astro';
 import Sprite from './Sprite.astro';
+import Words from './Words.astro';
 import { homes, texts, type Os } from '../texts';
 
 const { os } = Astro.props as { os: Os };
 const t = texts[os].try;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const [first, second, third, fourth] = homes[os].plays;
+// Lo que hace cada una mientras no se mueven. Las dos de la derecha miran a las otras.
+const poses = [{ clip: 'react', frame: 2 }, { clip: 'play', frame: 3 }, { clip: 'react', frame: 1, flip: true }, { clip: 'play', frame: 1, flip: true }];
 ---
 
 <section class="try">
@@ -15,10 +17,7 @@ const [first, second, third, fourth] = homes[os].plays;
     <!-- El suelo del hero es el borde de arriba de esta sección. Al bajar, saltan a la tapa del MacBook. -->
     <div class="play" role="img" aria-label={texts[os].hero.scene}>
       <div class="still">
-        <Sprite pet={first} clip={first === 'nori' ? 'jump' : 'react'} frame={2} />
-        <Sprite pet={second} clip="play" frame={3} />
-        <Sprite pet={third} clip="react" frame={1} flip />
-        <Sprite pet={fourth} clip="play" frame={1} flip />
+        {homes[os].plays.map((pet, i) => <span class="pet-box" style={`view-transition-name:pet-${pet}`}><Sprite pet={pet} {...poses[i]} /></span>)}
       </div>
       <div class="ball" hidden><Ball /></div>
     </div>
@@ -50,7 +49,7 @@ const [first, second, third, fourth] = homes[os].plays;
     </div>
 
     <div class="demo" id="demo">
-      <h2>{t.title}</h2>
+      <h2 class="words"><Words text={t.title} /></h2>
       <p><span class="point">{t.text}</span><span class="tap">{t.tap}</span></p>
       <div class="actions">
         {t.actions.map(({ id, icon, text }) => <button type="button" data-do={id}><Icon name={icon} /><span>{text}</span></button>)}
@@ -72,6 +71,9 @@ const [first, second, third, fourth] = homes[os].plays;
   .still > :global(:nth-child(3)) { left: 63%; }
   .still > :global(:nth-child(4)) { left: 87%; }
   .play:global(.on) .still { display: none; }
+  /* En la entrada llegan corriendo. Si en un rato no han llegado, es que algo ha fallado: se enseñan quietas. */
+  :global(.moves:not(.seen)) .still { animation: show 0s 2.6s backwards; }
+  @keyframes show { from { visibility: hidden; } }
   .play:global(.gone) { visibility: hidden; }
   .play :global(.actor) { position: absolute; top: 0; left: 0; will-change: transform; touch-action: manipulation; cursor: pointer; }
   .ball { position: absolute; z-index: 2; top: 0; left: 0; width: calc(6 * var(--px)); height: calc(6 * var(--px)); cursor: grab; touch-action: none; will-change: transform; }
@@ -144,6 +146,36 @@ const [first, second, third, fourth] = homes[os].plays;
     :global(.moves) .copy { display: block; }
     :global(.moves) .picture { display: none; }
     :global(.moves) .demo { z-index: 1; padding: calc(var(--panel-tall) + clamp(34px, 6svh, 64px)) var(--gutter) 0; background: none; }
+  }
+  /* En vertical empieza apaisado y se estira hasta ser la pantalla del móvil. `lvh`: con la barra del navegador escondida, tampoco sobra un trozo. */
+  @media (max-width: 899px) and (min-height: 560px) {
+    :global(.moves) .try { height: calc(100lvh + 135svh); }
+    :global(.moves) .stay { position: sticky; top: 0; height: 100lvh; padding: 0; }
+    /* Siempre mide lo que el móvil. `--h` dice hasta dónde se ve: así solo hay transformaciones, y nada salta. */
+    :global(.moves) .mac { --bezel: 11px; --round: 15px; --h: 62.5vw; position: absolute; inset: 0; width: auto; aspect-ratio: auto; margin: 0; transform-origin: 50% 0; transform: translateY(33svh) scale(0.84); }
+    :global(.moves) .screen { clip-path: inset(calc(-1 * var(--bezel)) calc(-1 * var(--bezel)) calc(100% - var(--h))); }
+    :global(.moves) .base { top: var(--bezel); transform: translateY(var(--h)); }
+    :global(.moves) .base::before { content: ''; position: absolute; inset: auto calc(6.9% - var(--bezel)) 100%; height: var(--bezel); background: var(--black); }
+    :global(.moves) .taskbar { inset: 0 0 auto; transform: translateY(calc(var(--h) - 100%)); }
+    :global(.moves) .copy { display: block; }
+    :global(.moves) .picture { display: none; }
+    :global(.moves) .demo { position: absolute; z-index: 1; inset: 0; margin: 0; transform-origin: 50% 0; transform: translateY(33svh) scale(0.84); opacity: 0; padding: calc(var(--panel-tall) + clamp(22px, 4svh, 40px)) var(--gutter) 0; background: none; }
+  }
+  /* El notch del móvil es más corto. */
+  @media (max-width: 639px) {
+    .mini { left: -76px; width: 162px; padding: 0 7px; }
+    .mini i { left: 72px; }
+    .mini span { width: 30px; }
+    .copy:not(.pill) .mini-pet { --px: 1px; left: 92px; }
+  }
+  /* Con el dedo, los botones son fichas: caben los seis de un vistazo. */
+  @media (max-width: 599px) {
+    h2 { font-size: clamp(2rem, 9vw, 2.6rem); }
+    p { margin-top: 12px; }
+    .actions { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 20px; }
+    .actions button { flex-direction: column; justify-content: center; gap: 9px; min-height: clamp(76px, 12.5svh, 112px); padding: 10px 8px; border-radius: 20px; font-size: 13px; line-height: 1.2; white-space: normal; text-align: center; }
+    .actions button :global(svg) { width: 22px; height: 22px; }
+    .note { margin-top: 14px; }
   }
   /* En una ventana baja, todo más junto: tiene que caber en la pantalla. */
   @media (min-width: 900px) and (max-height: 760px) {

@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { Sprite } from '../lib/sprite';
 import { whileVisible } from '../lib/ticker';
 import { $, island, moves, standIn } from './stage';
+import { lighter } from './words';
 
 /** Windows. Al bajar sube el volumen: la línea se llena, alguien anda por ella y la isla dice cuánto. */
 export function line() {
@@ -12,6 +13,9 @@ export function line() {
   standIn(walker);
   const state = { level: 0 };
   let shown = 0, moved = -1, now = 0;
+  // El texto se enciende al paso de la línea.
+  const read = lighter($('p', section));
+  read(0);
 
   whileVisible(section, (_, time) => {
     now = time;
@@ -27,6 +31,7 @@ export function line() {
     if (story.scrollTrigger!.isActive && Math.round(level * 100) !== Math.round(shown * 100)) top.setVolume(level);
     shown = level;
     way.style.setProperty('--level', String(level));
+    read(level * 1.2);
   };
   const story = gsap.timeline({ onUpdate: draw, scrollTrigger: { trigger: section, start: 'top 30%', end: 'bottom bottom', scrub: 0.3 } });
   story.to(state, { level: 1, duration: 1, ease: 'none' }).to({}, { duration: 0.15 });

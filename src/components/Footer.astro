@@ -1,6 +1,7 @@
 ---
 import Ball from './Ball.astro';
 import Sprite from './Sprite.astro';
+import Words from './Words.astro';
 import { homes, links, shared, texts, type Os } from '../texts';
 
 const { os } = Astro.props as { os: Os };
@@ -11,8 +12,8 @@ const stars = [[6, 24], [13, 50], [19, 13], [25, 36], [33, 17], [64, 12], [76, 2
 
 <footer>
   <div class="night">
-    {stars.map(([x, y]) => <i style={`left:${x}%;top:${y}%`}></i>)}
-    <p class="bye">{t.night}</p>
+    {stars.map(([x, y], i) => <i style={`left:${x}%;top:${y}%;--n:${(i * 7) % 10}`}></i>)}
+    <p class="bye words"><Words text={t.night} /></p>
     <p class="go"><a class="button" href="#install">{texts[os].hero.install}</a></p>
     <!-- Las mismas del principio, en su mismo sitio. -->
     <div class="beds" role="img" aria-label={texts[os].footer.scene}>
@@ -28,7 +29,9 @@ const stars = [[6, 24], [13, 50], [19, 13], [25, 36], [33, 17], [64, 12], [76, 2
 
 <style>
   .night { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 132px); padding: 120px var(--gutter) calc(22 * var(--px) + 40px); background: var(--ink); color: var(--white); text-align: center; overflow: clip; }
-  .night i { position: absolute; width: calc(var(--px) * 0.75); height: calc(var(--px) * 0.75); background: var(--white); opacity: 0.55; }
+  .night i { position: absolute; width: calc(var(--px) * 0.75); height: calc(var(--px) * 0.75); background: var(--white); opacity: 0.55; transition: opacity 500ms ease calc(300ms + var(--n) * 170ms), scale 500ms var(--hop) calc(300ms + var(--n) * 170ms); }
+  .night:global(.day) i { opacity: 0; scale: 0; }
+  .bye :global(.word > span) { transition-duration: 1100ms; }
   .bye { font-size: clamp(3.4rem, 1.4rem + 8vw, 8.4rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1; }
   .go { margin-top: clamp(26px, 4.4svh, 42px); font-size: 17px; font-weight: 600; }
   .button { background: var(--white); color: var(--ink); }

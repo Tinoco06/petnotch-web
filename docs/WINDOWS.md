@@ -37,6 +37,7 @@ En un ordenador con Windows, `/` te lleva sola a `/windows/`. Para ver la de Mac
 | `public/windows/panel-*.webp` | Las cuatro páginas del panel abierto |
 | `src/components/Line.astro`, `src/scenes/line.ts` | "Its floor is your progress" |
 | `src/components/Computer.astro`, `src/scenes/computer.ts` | "See how your computer is doing" |
+| `src/components/Words.astro`, `src/scenes/words.ts` | Los títulos que suben palabra a palabra. Los usan las dos páginas |
 | `src/components/Page.astro` | El orden de las secciones |
 | `tests/rules.test.ts` | Comprueba, entre otras cosas, que las capturas midan lo que dice el código y que cada botón enseñe algo |
 
@@ -155,12 +156,14 @@ Está arriba en toda la página. Copia los estados de `IslandStateMachine.cs` y 
 ### Hero
 
 - **Consigue** que se entienda en tres segundos: hay una isla arriba, es útil y vive alguien en ella.
-- Nori vive en la isla. Juegan Milo, Coco, Pipo y Tango. Al cargar, a Nori se le cae la pelota.
+- Nori vive en la isla. Juegan Milo, Coco, Pipo y Tango.
+- **Al cargar,** en unos 2,5 s: la isla crece desde un punto, suben las palabras del título, las cuatro llegan corriendo y a Nori se le cae la pelota, que rebota en el título. No se repite al venir de la otra página.
+- **Al pulsar *Mac* o *Windows*** no se ve cambiar de página: la isla se estira hasta ser el notch, rueda la palabra que cambia, la pastilla del botón se desliza, y Nori y Milo vuelan cada uno a su sitio.
 - El botón dice *Get it early* y no *Install*, porque no hay instalador.
 
 ### This one works (`Try.astro`)
 
-- **Consigue** que se toque el producto. Las mascotas saltan a un portátil, su pantalla crece hasta ser la página y la isla se abre dentro.
+- **Consigue** que se toque el producto. Las mascotas saltan a un portátil, su pantalla crece hasta ser la página y la isla se abre dentro. En el móvil empieza apaisada y se estira hasta ser la del móvil.
 - El portátil no lleva notch y tiene una barra de tareas con cinco formas de colores nuestros. No pongas logotipos ni iconos de otros.
 - Los seis botones: volumen, auriculares, canción, cargador, cuenta atrás de 10 s y recordatorio. Cada uno usa el texto exacto de la app (`Strings.resx`).
 - **Si añades un botón,** añade su `case` en `Island.show`. Una prueba falla si falta.
@@ -170,26 +173,30 @@ Está arriba en toda la página. Copia los estados de `IslandStateMachine.cs` y 
 - **Consigue** que se entienda lo más propio de esta versión: la mascota pisa una línea que se llena con el progreso.
 - Ocupa el sitio que en Mac tiene la luz del cargador. Al bajar, el volumen sube de 0 a 100: la línea se llena de lado a lado, Tango anda por el borde y la isla dice cuánto.
 - Línea de 8 de alto, `#F4B04F` sobre `#4D5371`. Tango, a 9 puntos por píxel (6 en el móvil).
+- El párrafo se enciende palabra a palabra mientras la línea se llena.
 - Al subir por la página, la línea se vacía y Tango mira hacia el otro lado. Si se pasa de largo por un enlace del menú, no avisa.
 
 ### It naps while you work (`Focus.astro`)
 
 - El panel se queda abierto en Focus mientras la sección está arriba, y el texto cuelga de él con su mismo ancho.
-- Abajo duerme quien viva en la isla. Si es Nori, duerme Milo: el fondo es de su color y se perdería.
+- Abajo duerme quien viva en la isla. Si es Nori, duerme Milo: el fondo es de su color y se perdería. En el título, «naps» da una cabezada.
+- En el móvil caben a la vez el panel y el texto, hasta en 360 × 640. **Si alargas el texto, míralo ahí.**
 
 ### See how your computer is doing (`Computer.astro`)
 
 - **Consigue** enseñar el rendimiento y los accesos rápidos sin parecer un panel de control.
-- Cuatro medidores grandes con los datos de la captura. Pipo está de pie en la tarjeta. Se llenan al llegar y luego cambian cada 1,6 s, solo mientras se ven.
+- Cuatro medidores grandes con los datos de la captura. Pipo está de pie en la tarjeta. Al llegar se llenan y sus cifras suben con ellos; luego cambian cada 1,6 s, solo mientras se ven.
 - **Falta, si se quiere:** enseñar los accesos rápidos, que ahora solo salen en el texto. Una fila de cuatro botones de 64 de alto bajo los medidores, con icono de 18 y nombre: *Settings, Task Manager, Explorer, Hide island*. Al pulsar *Hide island*, la isla se esconde y vuelve a los 2 s.
 
 ### And for the rest of the day (`More.astro`)
 
-- *Music*, *Calendar*, *Bluetooth* y *Network*. Al señalar una, la isla la enseña; al irse, vuelve como estaba. Con el dedo, se toca.
+- *Music*, *Calendar*, *Bluetooth* y *Network*. Al señalar una, la isla la enseña; al irse, vuelve como estaba. Con el dedo señala el scroll: la que pasa por el centro.
 
 ### Choose who moves in (`Pets.astro`)
 
+- **Consigue** que se entienda que Nori vive arriba. Al llegar baja a saludar, y al volver deja su silueta y un cartel: *Lives on the island*.
 - La elegida vuela a la isla y la que estaba baja a su sitio. La isla cambia de alto con cada una.
+- En el móvil se pasan con el dedo, de una en una.
 - **El texto no dice "haz clic en ella y salta",** como en Mac: aquí un clic abre el panel.
 
 ### It keeps to itself, Install y Questions
@@ -248,7 +255,8 @@ En `src/texts/windows.ts`:
 ## 8. Antes de darla por buena
 
 - [ ] `npm run check`, `npm test` y `npm run build`, sin errores.
-- [ ] A 1440 × 900, 1280 × 660, 820 × 1180 y 390 × 844: nada se sale de los lados y los botones no parten su texto.
+- [ ] A 1440 × 900, 1280 × 660, 820 × 1180, 390 × 844 y 360 × 640: nada se sale de los lados y los botones no parten su texto.
+- [ ] De *Windows* a *Mac* y vuelta, en ordenador y en móvil: nada parpadea ni se da la vuelta.
 - [ ] Entera con el teclado: se ve dónde está el foco, Intro abre la isla y Escape la cierra.
 - [ ] Con "Reducir movimiento" (en Windows, *Efectos de animación*) y sin JavaScript se entiende todo.
 - [ ] Los enlaces del menú, desde arriba: al llegar no queda nada abierto encima del texto.

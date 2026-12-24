@@ -10,6 +10,10 @@ export function night() {
   onMove(() => sleepers.forEach((sprite, i) => { if (sprite.pet !== cast[i]) { sprite.wear(cast[i]); if (!moves) sprite.hold('sleep', 2); } }));
 
   if (moves) {
+    // Anochece al llegar.
+    scene.classList.add('day');
+    const dusk = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { dusk.disconnect(); scene.classList.remove('day'); } }, { threshold: 0.35 });
+    dusk.observe(scene);
     /** Cuántas duermen ya. Se van durmiendo una a una al llegar al final, y se despiertan al subir. */
     let asleep = 0;
     whileVisible(scene, (_, now) => { for (const sprite of sleepers) sprite.tick(now); });

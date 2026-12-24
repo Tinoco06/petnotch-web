@@ -38,9 +38,9 @@ export const mac = {
     title: 'Know when it’s done',
     /** Lo que lleva `kind` se puede tocar: enseña ese aviso. */
     text: [
-      { text: 'Claude Code, a build, any long command. The notch tells you when it ' }, { text: 'ends', kind: 'done' },
-      { text: ', when it ' }, { text: 'fails', kind: 'failed' }, { text: ' and when it ' }, { text: 'needs you', kind: 'waiting' },
-      { text: '. One click takes you back to it.' },
+      { text: 'Claude Code, a build, any long command. The notch tells you when it ' }, { text: 'ends', kind: 'done', after: ',' },
+      { text: ' when it ' }, { text: 'fails', kind: 'failed', after: '' }, { text: ' and when it ' }, { text: 'needs you', kind: 'waiting', after: '.' },
+      { text: ' One click takes you back to it.' },
     ],
     /** Lo que sale en la terminal: la orden, lo que hace y cómo acaba. */
     runs: {
@@ -53,7 +53,7 @@ export const mac = {
   },
   more: {
     title: 'And for the rest of the day',
-    point: 'Point at one, and look up.', tap: 'Tap one, and look up.',
+    point: 'Point at one, and look up.', tap: 'Keep scrolling, and look up.',
     items: [
       { id: 'song', name: 'Music', text: 'What’s playing in Music or Spotify, with its buttons. Your pet dances when a song starts.' },
       { id: 'calendar', name: 'Calendar', text: 'The month at a glance, and the time in up to three other cities.' },
@@ -65,6 +65,7 @@ export const mac = {
     title: 'Choose who moves in',
     text: 'Click one and it goes up to live by the notch. Up there, click it and it jumps. Double-click and it plays.',
     tap: 'Tap one and it goes up to live by the notch. Up there, tap it and it jumps. Tap it twice and it plays.',
+    here: 'Lives by the notch',
     moved: 'now lives by your notch',
     draw: 'Or draw your own. It takes no code.',
     guide: links.pets,

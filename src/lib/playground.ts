@@ -15,7 +15,7 @@ const manners: Partial<Record<PetId, { reach: number; height: number; hasBall: b
 /** El borde de arriba del MacBook, desde la esquina de `root`. */
 export interface Lid { left: number; right: number; y: number }
 
-type Mood = 'idle' | 'walk' | 'chase' | 'wait' | 'hold' | 'cheer';
+type Mood = 'enter' | 'idle' | 'walk' | 'chase' | 'wait' | 'hold' | 'cheer';
 
 interface Actor {
   id: PetId;
@@ -32,6 +32,8 @@ interface Actor {
   until: number;
   /** En qué fotograma suelta la pelota. */
   release: number;
+  /** A qué velocidad entra. */
+  rate: number;
 }
 
 const between = (low: number, high: number) => low + Math.random() * (high - low);
@@ -71,12 +73,13 @@ export class Playground {
     const homes = [0.13, 0.37, 0.63, 0.87];
     this.actors = pets.map((id, i) => {
       const box = document.createElement('div');
-      box.className = 'actor';
+      box.className = 'actor pet-box';
+      box.style.setProperty('view-transition-name', `pet-${id}`);
       const sprite = new Sprite(id);
       box.append(sprite.element);
       root.append(box);
       box.addEventListener('pointerdown', (event) => { event.preventDefault(); this.poke(this.actors[i]); });
-      return { id, box, sprite, home: homes[i], x: 0, y: 0, vy: 0, face: i < 2 ? 1 : -1, mood: 'idle', goal: 0, until: 0, release: 0 };
+      return { id, box, sprite, home: homes[i], x: 0, y: 0, vy: 0, face: i < 2 ? 1 : -1, mood: 'idle', goal: 0, until: 0, release: 0, rate: 0 };
     });
     this.ballBox = root.querySelector('.ball')!;
     this.ballBox.hidden = false;
@@ -87,6 +90,7 @@ export class Playground {
     if (waits) {
       this.restUntil = Infinity;
       this.ballBox.hidden = true;
+      this.draw();
       return;
     }
     // Empieza con la pelota en el aire: Coco se la acaba de lanzar a Pipo.
@@ -94,7 +98,27 @@ export class Playground {
     Object.assign(this.ball, { x: this.hand(coco).x, y: this.hand(coco).y });
     this.last = coco;
     this.throwTo(pipo);
+    // Ya en su sitio, sin esperar a la primera vuelta del bucle: si no, se ven un instante en la esquina.
+    this.draw();
   }
+
+  /** Llegan corriendo desde fuera, dos por cada lado, y todas a la vez. */
+  enter(seconds: number) {
+    for (const [i, actor] of this.actors.entries()) {
+      const half = (canvasOf(actor.id)[0] * this.px) / 2, isLeft = i < 2;
+      actor.x = isLeft ? -half : this.width + half;
+      actor.goal = this.homeOf(actor);
+      actor.rate = Math.abs(actor.goal - actor.x) / seconds;
+      actor.mood = 'enter';
+      const hasRun = actor.sprite.has('run');
+      actor.sprite.play(hasRun ? 'run' : 'walk', { speed: hasRun ? 1.3 : 2.6 });
+    }
+    this.draw();
+  }
+
+  /** Dónde está la pelota, desde la esquina de `root`, y hacia dónde va. Nada si la lleva alguien. */
+  get thrown() { return this.ballBox.hidden || this.holder ? undefined : { ...this.at, vx: this.ball.vx, vy: this.ball.vy }; }
+  private at = { x: 0, y: 0 };
 
   /** Alguien de fuera suelta la pelota ahí. Bota una vez antes de que vayan a por ella. */
   drop(x: number, y: number) {
@@ -125,6 +149,7 @@ export class Playground {
     actor.id = arrives;
     actor.sprite.wear(arrives);
     actor.box.style.opacity = '';
+    actor.box.style.setProperty('view-transition-name', `pet-${arrives}`);
     this.settle(actor, 0.5);
   }
 
@@ -264,6 +289,9 @@ export class Playground {
         else actor.face = side;
         break;
       }
+      case 'enter':
+        if (this.walk(actor, actor.goal, actor.rate, dt)) this.settle(actor, between(0.2, 0.9));
+        break;
       case 'walk':
         if (this.walk(actor, actor.goal, speed, dt)) this.settle(actor, between(1, 3));
         break;
@@ -359,6 +387,7 @@ export class Playground {
       if (i === 0) actor.box.style.opacity = String(clamp(1.5 - drop * 3, 0, 1));
     }
     const { x, y } = this.place(this.ball.x, this.ball.y, this.dropOf(0));
+    this.at = { x, y: y - 3 * this.px };
     this.ballBox.style.transform = `translate3d(${Math.round(x - 3 * this.px)}px, ${Math.round(y - 6 * this.px)}px, 0)`;
   }
 

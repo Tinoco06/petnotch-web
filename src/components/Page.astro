@@ -19,7 +19,7 @@ import Private from './Private.astro';
 import Questions from './Questions.astro';
 import Tasks from './Tasks.astro';
 import Try from './Try.astro';
-import { texts, type Os } from '../texts';
+import { links, texts, type Os } from '../texts';
 
 const { os } = Astro.props as { os: Os };
 const isMac = os === 'mac';
@@ -43,9 +43,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta name="theme-color" content="#ffffff" />
     <link rel="canonical" href={new URL(isMac ? `${base}/` : `${base}/windows/`, Astro.site).href} />
     <link rel="icon" type="image/svg+xml" href={`${base}/icon.svg`} />
+    <link rel="prefetch" href={links[isMac ? 'windows' : 'mac']} />
     <script is:inline>
+      // Viene de la otra página: nada de volver a entrar, que todo está llegando ya a su sitio.
+      window.arrival = 'onpagereveal' in window && new Promise((arrived) => addEventListener('pagereveal', ({ viewTransition }) => {
+        if (!viewTransition) return arrived();
+        document.documentElement.classList.add('seen');
+        viewTransition.finished.then(arrived, arrived);
+      }));
       // Antes de pintar: lo que se mueve ocupa más sitio, y así la página no da un salto.
       if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('moves');
+      // Si las escenas no llegan a cargar, la página se queda quieta, y entera a la vista.
+      addEventListener('load', () => setTimeout(() => { if (!window.isAlive) document.documentElement.classList.remove('moves'); }, 1500));
     </script>
   </head>
   <body>

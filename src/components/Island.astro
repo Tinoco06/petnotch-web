@@ -18,7 +18,7 @@ const pages = [
 <section class="island" data-phase="rest" data-icon="note" aria-label="PetNotch, working">
   <div class="inside">
     <i class="line"><i></i></i>
-    <div class="beside" aria-hidden="true"><Sprite pet="nori" clip="idle" /></div>
+    <div class="beside pet-box" style="view-transition-name:pet-nori" aria-hidden="true"><Sprite pet="nori" clip="idle" /></div>
 
     <div class="face" data-face="rest"><b data-t="clock">10:42 AM</b></div>
     <div class="face" data-face="notice">
@@ -115,6 +115,10 @@ const pages = [
   .panel button { position: absolute; top: calc(10 * var(--w)); left: calc((var(--x) - 15) * var(--w)); width: calc(30 * var(--w)); height: calc(30 * var(--w)); padding: 0; border: 0; border-radius: calc(8 * var(--w)); background: none; cursor: pointer; }
   .panel button:focus-visible { outline: 2px solid #f4b04f; outline-offset: 0; }
   @media (hover: hover) and (pointer: fine) { .panel button:not([aria-current]):hover { background: rgb(255 255 255 / 0.08); } }
+
+  /* Al cargar, cae desde arriba y se queda flotando. */
+  :global(.moves:not(.seen)) .island { animation: float-in 820ms var(--hop) 140ms backwards; }
+  @keyframes float-in { from { translate: -50% -72px; } }
 
   @media (prefers-reduced-motion: reduce) { .island, .island *, .line, .line i { transition: opacity 200ms !important; } }
 </style>

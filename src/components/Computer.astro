@@ -1,5 +1,6 @@
 ---
 import Sprite from './Sprite.astro';
+import Words from './Words.astro';
 import { texts } from '../texts';
 
 const t = texts.windows.computer;
@@ -13,7 +14,7 @@ const meters = [
 <!-- Solo en Windows. Los medidores, en grande, y Pipo de pie en el más lleno. -->
 <section class="computer">
   <div class="say">
-    <h2>{t.title}</h2>
+    <h2 class="words"><Words text={t.title} /></h2>
     <p>{t.text}</p>
   </div>
   <div class="scene">

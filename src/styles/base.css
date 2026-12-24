@@ -34,13 +34,46 @@ svg { display: block; }
 .tap { display: none; }
 @media (hover: none) { .point { display: none; } .tap { display: inline; } }
 
-/* Al pasar de Mac a Windows, el notch se convierte en la isla. Donde no se puede, es un enlace normal. */
+/* Las palabras de un título, cada una en su ventana. `wait`: escondidas hasta que se llega. `free`: ya pueden salirse. */
+.word { display: inline-block; vertical-align: top; overflow: clip; padding: 0.14em 0.07em 0.18em; margin: -0.14em -0.07em -0.18em; }
+.word > span { display: inline-block; transition: translate 760ms var(--ease-out) calc(var(--i) * 60ms); }
+.wait .word > span { translate: 0 122%; transition: none; }
+.free .word { overflow: visible; }
+/* Las de un párrafo que se enciende. */
+.w { transition: opacity 240ms ease; }
+.w.dim { opacity: 0.26; }
+
+@keyframes word-up { from { translate: 0 122%; } }
+@keyframes rise { from { opacity: 0; translate: 0 20px; } }
+@keyframes appear { from { opacity: 0; } }
+
+/* De Mac a Windows, y al revés, no se cambia de página: cada cosa viaja a su sitio en la otra.
+   El notch se vuelve isla, en el título rueda la palabra que cambia, y quien vive arriba baja a jugar. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   :is(.notch, .island) { view-transition-name: front; }
-  h1 { view-transition-name: title; }
-  ::view-transition-group(front) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }
+  .pet-box { view-transition-class: pet; }
+
+  ::view-transition-group(*) { animation-duration: 560ms; animation-timing-function: var(--spring-open); }
+  ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 280ms; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 360ms; }
+
+  ::view-transition-group(front) { overflow: clip; border-radius: 16px; }
+  ::view-transition-old(front), ::view-transition-new(front) { width: 100%; height: 100%; object-fit: fill; animation-duration: 380ms; }
+
+  ::view-transition-group(title-1) { overflow: clip; }
+  ::view-transition-old(title-1) { animation: roll-out 460ms var(--ease-out) both; }
+  ::view-transition-new(title-1) { animation: roll-in 460ms var(--ease-out) both; }
+
+  ::view-transition-group(.pet) { animation-duration: 680ms; animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+  ::view-transition-old(.pet), ::view-transition-new(.pet) { width: 100%; height: 100%; object-fit: contain; object-position: bottom; image-rendering: pixelated; }
 }
+/* Se pasa de largo y se apaga: Safari mide la palabra de otra forma, y con lo justo asomaba el pie de las letras. */
+@keyframes roll-out { 60% { opacity: 1; } to { translate: 0 -150%; opacity: 0; } }
+@keyframes roll-in { from { translate: 0 105%; } }
+
+/* Donde el navegador no sabe hacerlo, sale una y entra la otra: ver scenes/switch.ts. */
+.leaves :is(.hero .say > *, .top, .play, header) { opacity: 0; translate: 0 -12px; transition: opacity 200ms ease, translate 220ms var(--ease-out); }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: fixed; z-index: 30; top: 48px; left: 50%; translate: -50% -140px; padding: 12px 22px; border-radius: 99px; background: var(--ink); color: var(--white); }

@@ -1,4 +1,5 @@
 ---
+import Words from './Words.astro';
 import { texts } from '../texts';
 
 const t = texts.mac.charge;
@@ -7,8 +8,8 @@ const t = texts.mac.charge;
 <section class="charge" id="what-it-does">
   <div class="stay">
     <div class="say">
-      <h2>{t.title}</h2>
-      <p>{t.text}</p>
+      <h2 class="words"><Words text={t.title} /></h2>
+      <p><Words text={t.text} plain /></p>
     </div>
     <!-- Se enchufa por la izquierda, donde lo tiene un MacBook. La luz sale de esa esquina: ver light.ts. -->
     <svg class="cable" aria-hidden="true">

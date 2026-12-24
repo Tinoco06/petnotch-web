@@ -1,0 +1,14 @@
+---
+/** Un texto partido en palabras, para que puedan moverse. Se lee, se busca y se copia igual. */
+interface Props {
+  text: string;
+  /** Las que se llaman igual en las dos páginas viajan de una a otra al cambiar de sistema: ver base.css. */
+  name?: string;
+  /** Sin ventana. Para los párrafos que se van encendiendo. */
+  plain?: boolean;
+}
+const { text, name, plain = false } = Astro.props;
+const words = text.split(' ');
+---
+
+{words.map((word, i) => <>{plain ? <span class="w">{word}</span> : <span class="word" style={`--i:${i}${name ? `;view-transition-name:${name}-${i}` : ''}`}><span>{word}</span></span>}{i < words.length - 1 && ' '}</>)}

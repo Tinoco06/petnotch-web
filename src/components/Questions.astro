@@ -1,4 +1,5 @@
 ---
+import Words from './Words.astro';
 import { texts, type Os } from '../texts';
 
 const { os } = Astro.props as { os: Os };
@@ -6,7 +7,7 @@ const t = texts[os].questions;
 ---
 
 <section class="questions" id="questions">
-  <h2>{t.title}</h2>
+  <h2 class="words"><Words text={t.title} /></h2>
   <div>
     {t.items.map((item) => (
       <details>

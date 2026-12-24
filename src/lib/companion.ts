@@ -41,7 +41,12 @@ export class Companion {
   get pet() { return this.sprite.pet; }
 
   /** Se muda otra. Llega saltando: ver scenes/pets.ts. */
-  wear(pet: PetId) { this.sprite.wear(pet); this.rest(); this.react(); }
+  wear(pet: PetId) {
+    this.sprite.wear(pet);
+    this.box.style.setProperty('view-transition-name', `pet-${pet}`);
+    this.rest();
+    this.react();
+  }
 
   /** Vuelve a su sitio junto al notch, para salir volando desde ahí. */
   settle() { this.x = this.goal = 0; this.face = 1; this.draw(); this.rest(); }

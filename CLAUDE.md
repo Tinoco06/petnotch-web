@@ -2,7 +2,7 @@
 
 Web de PetNotch: `/` para Mac y `/windows/` para Windows. El plan, con las fases y los criterios, está en el repositorio de la app: `docs/LANDING_PLAN.md`. **Para trabajar en la de Windows, lee antes [docs/WINDOWS.md](docs/WINDOWS.md).**
 
-**Estado:** L1 a L4 hechas el 2026-12-24, a falta de que el usuario vea la página entera. Sin publicar: no la subas hasta que lo pida.
+**Estado:** L1 a L4 hechas el 2026-12-24. Está en [petnotch-web.vercel.app](https://petnotch-web.vercel.app) para revisarla, sin anunciar. **Lo que llega a `main` se publica solo:** pruébalo antes.
 
 ## Reglas
 
@@ -14,7 +14,11 @@ Web de PetNotch: `/` para Mac y `/windows/` para Windows. El plan, con las fases
 - No digas "Dynamic Island": es una marca de Apple. Tampoco uses símbolos de Apple ni de Microsoft: los iconos son propios.
 - Sin analítica, cookies ni nada de fuera al cargar la página.
 - Todo se entiende con "Reducir movimiento" y sin JavaScript.
-- Cuatro momentos ligados al scroll en cada página, y solo cuatro. Nada de textos que aparecen flotando.
+- **El movimiento cuenta algo.** Cuatro escenas ligadas al scroll en cada página. Los textos se mueven así, y de ninguna otra forma:
+  - Las palabras de un título suben al llegar a él (`Words.astro`, `scenes/words.ts`).
+  - Un párrafo se enciende al ritmo de lo que cuenta, y las frases de privacidad, al leerlas.
+  - Una palabra hace lo que dice: «naps» da una cabezada y a «done» le sale su marca.
+- **El móvil no es la versión recortada.** El portátil también crece, la lista la señala el scroll y las mascotas se deslizan. `hover: none` decide lo que es del dedo; el ancho, solo lo que cabe.
 
 ## Cómo está hecho
 
@@ -22,9 +26,15 @@ Web de PetNotch: `/` para Mac y `/windows/` para Windows. El plan, con las fases
 - `Front` es lo de arriba: `Notch` en Mac, `Island` en Windows. Las escenas que sirven a los dos solo usan `front`.
 - **Se queda quieto con `position: sticky`,** no con el `pin` de GSAP: no hay saltos ni medidas que se queden viejas. Por eso nada de `overflow: hidden` por encima; `clip` sí vale.
 - La clase `moves` se pone antes de pintar si se puede mover. Sin ella, todo está quieto y a la vista.
+- **Lo que se esconde para animarlo, lo esconde el mismo código que lo enseña,** y solo si aún no se ve. Si las escenas no cargan, `Page.astro` quita `moves` y la página queda entera.
+- **De Mac a Windows se pasa con una transición entre páginas** (`base.css`). Lo que lleva el mismo `view-transition-name` en las dos viaja a su sitio.
+  - Un nombre repetido en una página la anula entera, sin avisar.
+  - Las escenas esperan a que termine (`window.arrival`). Si algo cambia a mitad, el navegador se la salta.
+  - En una mascota, el nombre va en su caja y no en el dibujo: si mira a la izquierda, al viajar se daría la vuelta.
+  - Donde el navegador no sabe hacerlo, sale una página y entra la otra: `scenes/switch.ts`.
 - **Un enlace del menú pasa de golpe por todas las escenas.** Lo que abra algo o avise, solo si su `ScrollTrigger` está activo (`isActive`). Si no, se queda abierto encima de otra sección.
 - Un solo bucle, `lib/ticker.ts`, y cada escena se para cuando no se ve.
-- Si cambias una medida del portátil en `Try.astro`, está también en `scenes/try.ts` (`small`), y el tamaño mínimo de ventana, en los dos.
+- Las medidas del portátil solo están en `Try.astro`: `scenes/try.ts` las lee de ahí. El tamaño mínimo de ventana sí está en los dos.
 
 ## Skills
 

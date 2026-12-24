@@ -1,0 +1,33 @@
+---
+import { links, shared, type Os } from '../texts';
+
+const { os } = Astro.props as { os: Os };
+const t = shared.menu;
+---
+
+<!-- La barra de menús de un Mac, con el notch en medio. En Windows, más alta: ahí flota la isla. Se va al bajar. -->
+<header>
+  <nav aria-label={t.label}>
+    <a class="name" href={links[os]}>PetNotch</a>
+    <a href="#what-it-does">{t.does}</a>
+    <a href="#pets">{t.pets}</a>
+    <a href="#questions">{t.questions}</a>
+  </nav>
+  <div>
+    <a href={links.repo}>{t.github}</a>
+    <a class="install" href="#install">{t.install}</a>
+  </div>
+</header>
+
+<style>
+  header { position: absolute; z-index: 5; inset: 0 0 auto; height: var(--bar); display: flex; justify-content: space-between; padding: 0 calc(var(--gutter) - 10px); font-size: 13px; font-weight: 500; line-height: var(--bar); }
+  nav, div { display: flex; }
+  a { padding: 0 10px; text-decoration: none; border-radius: 5px; }
+  a:focus-visible { outline-offset: -3px; }
+  .name { font-weight: 750; }
+  .install { font-weight: 650; }
+  @media (hover: hover) and (pointer: fine) { a:hover { text-decoration: underline 2px; text-underline-offset: 5px; } }
+
+  /* Hasta donde quepan a los lados del notch. */
+  @media (max-width: 959px) { nav a:not(.name), div a:not(.install) { display: none; } }
+</style>

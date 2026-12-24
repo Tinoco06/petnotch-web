@@ -1,0 +1,15 @@
+/* Una mascota: un trozo de su tira de fotogramas, a píxeles enteros. */
+.sprite {
+  display: block;
+  flex: none;
+  width: calc(var(--w) * var(--px));
+  height: calc(var(--h) * var(--px));
+  background-repeat: no-repeat;
+  background-size: calc(var(--w) * var(--n) * var(--px)) 100%;
+  background-position-x: calc(var(--w) * var(--f) * var(--px) * -1);
+  image-rendering: pixelated;
+}
+
+/* Una mascota que cambia de casa: ver scenes/pets.ts. */
+.flyer { position: fixed; z-index: 25; top: 0; left: 0; pointer-events: none; }
+.flyer .sprite { transform-origin: 0 0; }

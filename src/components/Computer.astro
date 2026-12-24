@@ -1,0 +1,45 @@
+---
+import Sprite from './Sprite.astro';
+import { texts } from '../texts';
+
+const t = texts.windows.computer;
+// Los mismos datos inventados que la captura del panel.
+const meters = [
+  { name: 'Processor', value: '16%', level: 0.16 }, { name: 'Memory', value: '23.3 GB / 29.8 GB', level: 0.78 },
+  { name: 'Graphics', value: '12%', level: 0.12 }, { name: 'Disk', value: '3%', level: 0.03 },
+];
+---
+
+<!-- Solo en Windows. Los medidores, en grande, y Pipo de pie en el más lleno. -->
+<section class="computer">
+  <div class="say">
+    <h2>{t.title}</h2>
+    <p>{t.text}</p>
+  </div>
+  <div class="scene">
+    <div class="pipo" role="img" aria-label={t.scene}><Sprite pet="pipo" clip="idle" flip /></div>
+    <ul>
+      {meters.map(({ name, value, level }) => <li><b>{name}</b><span>{value}</span><i><i style={`--level:${level}`}></i></i></li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .computer { display: grid; gap: 72px clamp(40px, 7vw, 120px); align-items: center; padding: clamp(110px, 18svh, 190px) var(--gutter); background: var(--tango); }
+  .say { max-width: 35em; }
+  p { margin-top: 24px; }
+  .scene { --px: 5px; max-width: 620px; }
+  .pipo { width: max-content; margin-left: auto; margin-right: 8%; cursor: pointer; }
+  ul { display: grid; gap: 24px; margin: 0; padding: 28px 30px 34px; border-radius: 14px; background: var(--ink); color: var(--white); list-style: none; }
+  li { display: grid; grid-template-columns: 1fr auto; gap: 10px 20px; font-size: clamp(15px, 13px + 0.35vw, 19px); line-height: 1.2; }
+  b { font-weight: 650; }
+  span { opacity: 0.75; font-variant-numeric: tabular-nums; }
+  li > i { grid-column: span 2; height: 8px; border-radius: 4px; background: #4d5371; overflow: hidden; }
+  li > i > i { display: block; height: 100%; border-radius: inherit; background: #f4b04f; transform: scaleX(var(--level)); transform-origin: 0 50%; transition: transform 900ms var(--ease-out); }
+  /* Se llenan al llegar, y luego se mueven un poco, como los de verdad. */
+  :global(.moves) .computer:not(:global(.on)) li > i > i { transform: scaleX(0); }
+  @media (min-width: 1000px) {
+    .computer { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); padding-inline: max(var(--gutter), 50vw - 620px); }
+    .scene { --px: 8px; }
+  }
+</style>

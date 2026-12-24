@@ -1,0 +1,284 @@
+---
+import Icon from './Icon.astro';
+import Sprite from './Sprite.astro';
+
+const minutes = [5, 10, 25, 45];
+// Lo que puede salir en las alas y en la línea. Se enseña uno cada vez.
+const icons = ['battery', 'bolt', 'timer', 'target', 'stopwatch', 'bell', 'record', 'check', 'failed', 'hand'] as const;
+---
+
+<!-- Es el producto y a la vez lo que manda en la página: ver notch.ts. Las medidas, de DesignTokens.swift.
+     Va en una capa aparte porque a mitad de página se mete en la pantalla del MacBook: ver scenes/try.ts. -->
+<div class="top">
+<section class="notch" data-phase="rest" data-icon="battery" aria-label="PetNotch, working">
+  <div class="inside">
+    <i class="camera"></i>
+    <div class="wings">
+      <span class="lead">{icons.map((name) => <Icon name={name} size={19} />)}</span>
+      <span class="trail" data-t="wing">78%</span>
+    </div>
+    <div class="low line"><span class="slot">{icons.map((name) => <Icon name={name} size={16} />)}<i class="art" data-t="cover"></i></span><b data-t="line"></b><span data-t="detail"></span></div>
+    <div class="low peek"><Icon name="battery" size={18} /><span data-t="peek">78% · 6 h 20 min left</span></div>
+
+    <div class="panel" inert>
+      <div class="head">
+        <button type="button" data-page="now" aria-label="Now"><Icon name="house" /></button>
+        <button type="button" data-page="focus" aria-label="Focus"><Icon name="target" /></button>
+        <button type="button" data-page="calendar" aria-label="Calendar"><Icon name="calendar" /></button>
+        <button type="button" class="moon" data-act="moon" aria-label="Focus mode" aria-pressed="false"><Icon name="moon" /></button>
+        <button type="button" data-act="settings" aria-label="Settings: choose your pet"><Icon name="gear" /></button>
+      </div>
+
+      <div class="page on" data-of="now">
+        <div class="card" data-card="task" hidden>
+          <span class="kind"><Icon name="check" class="green" /><Icon name="failed" class="red" /><Icon name="hand" class="orange" /></span>
+          <p><b class="small" data-t="task"></b><small>Just now</small></p>
+          <button type="button" class="pill" data-act="go">Go</button>
+          <button type="button" class="pill round" data-act="clear" aria-label="Clear alerts"><Icon name="close" /></button>
+        </div>
+        <div class="card">
+          <span class="art" data-t="art"></span>
+          <p><b class="small" data-t="song">Clair de lune</b><small data-t="artist">Claude Debussy</small></p>
+          <button type="button" class="pill round" data-act="back" aria-label="Previous song"><Icon name="back" /></button>
+          <button type="button" class="pill round" data-act="toggle" aria-label="Pause"><Icon name="pause" /><Icon name="play" /></button>
+          <button type="button" class="pill round" data-act="forward" aria-label="Next song"><Icon name="forward" /></button>
+        </div>
+        <div class="card">
+          <span class="kind"><Icon name="battery" /></span>
+          <p><b>78%</b><small data-t="power">On battery · 6 h 20 min left</small></p>
+        </div>
+        <div class="card">
+          <span class="kind red"><Icon name="record" /></span>
+          <p><b data-t="record" class="small">Screen recording</b><small data-t="sound">With the Mac’s sound</small></p>
+          <span class="group" data-when="record-idle">
+            <button type="button" class="pill disc" data-act="speaker" aria-label="Record the Mac’s sound" aria-pressed="true"><Icon name="speaker" /></button>
+            <button type="button" class="pill disc" data-act="mic" aria-label="Record your voice" aria-pressed="false"><Icon name="mic" /></button>
+            <button type="button" class="pill" data-act="record">Record</button>
+          </span>
+          <button type="button" class="pill" data-act="record" data-when="record-on" hidden><Icon name="stop" class="red" />Stop</button>
+        </div>
+      </div>
+
+      <div class="page" data-of="focus">
+        <div class="card">
+          <span class="kind orange"><Icon name="timer" /></span>
+          <div class="pills" data-when="timer-idle">
+            {minutes.map((m) => <button type="button" class="pill wide" data-act="timer" data-minutes={m} aria-label={`Start a ${m}-minute timer`}>{m} min</button>)}
+            <button type="button" class="pill round" data-act="stopwatch" aria-label="Start the stopwatch"><Icon name="stopwatch" /></button>
+          </div>
+          <p data-when="timer-on" hidden><b data-t="timer"></b><small data-t="timer-detail"></small></p>
+          <span class="group" data-when="timer-on" hidden>
+            <button type="button" class="pill" data-act="more" data-when="timer-down">+5 min</button>
+            <button type="button" class="pill round" data-act="pause-timer" aria-label="Pause or resume the timer"><Icon name="pause" /><Icon name="play" /></button>
+            <button type="button" class="pill round" data-act="cancel-timer" aria-label="Cancel the timer"><Icon name="close" /></button>
+          </span>
+        </div>
+        <div class="card">
+          <span class="kind orange"><Icon name="target" /></span>
+          <p><b data-t="pomodoro">Pomodoro</b><small data-t="round">25 min of focus, 5 min off</small></p>
+          <button type="button" class="pill" data-act="pomodoro" data-when="pomodoro-idle">Start</button>
+          <span class="group" data-when="pomodoro-on" hidden>
+            <button type="button" class="pill round" data-act="pause-pomodoro" aria-label="Pause or resume the pomodoro"><Icon name="pause" /><Icon name="play" /></button>
+            <button type="button" class="pill round" data-act="skip" aria-label="Skip"><Icon name="skip" /></button>
+            <button type="button" class="pill round" data-act="cancel-pomodoro" aria-label="Stop the pomodoro"><Icon name="close" /></button>
+          </span>
+        </div>
+        <div class="card">
+          <span class="kind yellow"><Icon name="bell" /></span>
+          <p data-when="remind-idle"><b class="small" data-t="reminder"></b><small data-t="when"></small></p>
+          <span class="group" data-when="remind-idle">
+            <button type="button" class="pill round" data-act="remind" aria-label="New reminder"><Icon name="plus" /></button>
+            <button type="button" class="pill round" data-act="forget" aria-label="Delete reminder"><Icon name="close" /></button>
+          </span>
+          <form data-when="remind-on" hidden>
+            <input type="text" maxlength="80" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="call Ana tomorrow at 9" aria-label="Remind me to…" />
+            <small class="yellow" data-t="understood">Write it as you’d say it</small>
+          </form>
+          <button type="button" class="pill round" data-act="forget-draft" data-when="remind-on" aria-label="Cancel" hidden><Icon name="close" /></button>
+        </div>
+      </div>
+
+      <div class="page" data-of="calendar">
+        <div class="card tall">
+          <div class="month">
+            <div class="title"><b data-t="month"></b><button type="button" data-act="month-back" aria-label="Previous month"><Icon name="left" /></button><button type="button" data-act="month-next" aria-label="Next month"><Icon name="right" /></button></div>
+            <div class="days" data-t="days"></div>
+          </div>
+          <div class="clocks" data-t="clocks"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="open" aria-label="Open the panel" aria-expanded="false"></button>
+</section>
+<div class="beside" aria-hidden="true"><Sprite pet="milo" clip="idle" /></div>
+</div>
+<p class="sr" role="status" data-t="spoken"></p>
+
+<style>
+  .top { position: fixed; z-index: 20; inset: 0 0 auto; height: 0; transform-origin: 50% 0; }
+  .notch {
+    --core: 184px;
+    --lead: 36px;
+    --trail: 60px;
+    --rows: 3;
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto auto 50%;
+    width: calc(var(--lead) + var(--core) + var(--trail));
+    height: var(--bar);
+    /* Las alas no miden lo mismo: así la cámara queda en el centro. */
+    translate: calc(-50% + (var(--trail) - var(--lead)) / 2) 0;
+    border-radius: 0 0 10px 10px;
+    background: var(--black);
+    color: var(--white);
+    contain: layout style;
+    user-select: none;
+    transition: width 500ms var(--spring-close), height 500ms var(--spring-close), translate 500ms var(--spring-close), border-radius 500ms var(--spring-close), box-shadow 200ms ease;
+  }
+  /* Las dos curvas que lo funden con el borde de la pantalla. */
+  .notch::before, .notch::after { content: ''; position: absolute; top: 0; width: 6px; height: 6px; background: var(--black); }
+  .notch::before { right: 100%; clip-path: path('M0 0H6V6A6 6 0 0 0 0 0Z'); }
+  .notch::after { left: 100%; clip-path: path('M6 0H0V6A6 6 0 0 1 6 0Z'); }
+  /* Lo de dentro va recortado a la forma: mientras se abre, nada asoma. */
+  .inside { position: absolute; inset: 0; overflow: clip; border-radius: inherit; }
+  .open { position: absolute; inset: 0; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
+  .open:focus-visible { outline: 3px solid var(--ball); outline-offset: 3px; }
+
+  .camera { position: absolute; top: 13px; left: calc(var(--lead) + var(--core) / 2 - 4px); width: 8px; height: 8px; border-radius: 50%; background: #141a2b; }
+  .wings { display: flex; justify-content: space-between; height: var(--bar); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .wings span { display: grid; place-items: center; white-space: nowrap; }
+  .lead { width: var(--lead); }
+  .trail { width: var(--trail); }
+  .low { position: absolute; top: var(--bar); left: 0; right: 0; height: 28px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .line b { font-weight: 600; }
+  [data-t='detail'] { color: var(--detail, #999); }
+
+  /* Un icono cada vez, con el color que tiene en la app. */
+  :is(.lead, .slot) > :global(svg) { grid-area: 1 / 1; opacity: 0; scale: 0.6; transition: opacity 160ms ease, scale 200ms var(--ease-out); }
+  .slot { display: grid; }
+  .notch[data-icon='battery'] :is(.lead, .slot) :global([data-icon='battery']), .notch[data-icon='bolt'] :is(.lead, .slot) :global([data-icon='bolt']),
+  .notch[data-icon='timer'] :is(.lead, .slot) :global([data-icon='timer']), .notch[data-icon='target'] :is(.lead, .slot) :global([data-icon='target']),
+  .notch[data-icon='stopwatch'] :is(.lead, .slot) :global([data-icon='stopwatch']), .notch[data-icon='bell'] :is(.lead, .slot) :global([data-icon='bell']),
+  .notch[data-icon='record'] :is(.lead, .slot) :global([data-icon='record']), .notch[data-icon='check'] :is(.lead, .slot) :global([data-icon='check']),
+  .notch[data-icon='failed'] :is(.lead, .slot) :global([data-icon='failed']), .notch[data-icon='hand'] :is(.lead, .slot) :global([data-icon='hand']) { opacity: 1; scale: 1; }
+  :is(.lead, .slot) > :global(svg) { color: var(--tone, inherit); }
+  .slot .art { display: none; grid-area: 1 / 1; width: 18px; height: 18px; margin: 0; border-radius: 4px; }
+  .notch[data-icon='art'] .slot .art { display: block; }
+
+  .wings, .camera, .low, .panel { transition: opacity 100ms ease-out, filter 100ms ease-out; }
+  .low, .panel { opacity: 0; filter: blur(6px); pointer-events: none; }
+
+  /* Fases, con los mismos muelles que la app. */
+  .notch:not([data-phase='rest']) { transition-duration: 700ms, 700ms, 700ms, 700ms, 200ms; transition-timing-function: var(--spring-open), var(--spring-open), var(--spring-open), var(--spring-open), ease; }
+  .notch:is([data-phase='line'], [data-phase='peek']) { width: calc(var(--core) + 60px); height: calc(var(--bar) + 28px); translate: -50% 0; border-radius: 0 0 16px 16px; }
+  .notch:is([data-phase='line'], [data-phase='peek']) .camera { left: calc(50% - 4px); }
+  .notch:is([data-phase='line'], [data-phase='peek']) .wings { opacity: 0; }
+  .notch[data-phase='line'] .line, .notch[data-phase='peek'] .peek, .notch[data-phase='open'] .panel { opacity: 1; filter: none; pointer-events: auto; transition: opacity 200ms ease-out 80ms, filter 200ms ease-out 80ms; }
+  .notch[data-phase='open'] { width: calc(380 * var(--u)); height: calc((40 + 60 * var(--rows)) * var(--u)); translate: -50% 0; border-radius: 0 0 calc(24 * var(--u)) calc(24 * var(--u)); }
+  .notch[data-phase='open'] :is(.wings, .camera) { opacity: 0; }
+  .notch[data-phase='open'] .open { display: none; }
+  /* Contorno plano donde la app pone un resplandor: aquí no hay degradados. */
+  .notch[data-tint]:not([data-phase='open']) { box-shadow: 0 0 0 2px var(--tint); }
+
+  .panel { position: absolute; inset: 0 auto auto 50%; width: calc(380 * var(--u)); translate: -50% 0; font-size: calc(11 * var(--u)); line-height: 1.25; }
+  .panel :global(svg) { width: calc(17 * var(--u)); height: calc(17 * var(--u)); }
+  .panel button { color: inherit; }
+  .panel button:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+  .head { display: flex; align-items: center; gap: calc(2 * var(--u)); height: calc(33 * var(--u)); padding: 0 calc(18 * var(--u)); color: #999; }
+  .head button { display: grid; place-items: center; width: calc(26 * var(--u)); height: calc(24 * var(--u)); padding: 0; border: 0; border-radius: 99px; background: none; cursor: pointer; }
+  .head button[aria-current] { background: #262626; color: var(--white); }
+  .head .moon { margin-left: auto; }
+  .head .moon[aria-pressed='true'] { background: #5e5ce6; color: var(--white); }
+
+  .page { display: none; padding: calc(4 * var(--u)) calc(12 * var(--u)) 0; }
+  .page:global(.on) { display: grid; gap: calc(8 * var(--u)); }
+  .card { display: flex; align-items: center; gap: calc(6 * var(--u)); height: calc(52 * var(--u)); padding: 0 calc(12 * var(--u)); border-radius: calc(12 * var(--u)); background: #1a1a1a; min-width: 0; }
+  .card.tall { height: calc(171 * var(--u)); align-items: stretch; gap: calc(16 * var(--u)); padding: calc(10 * var(--u)) calc(14 * var(--u)); }
+  .page { grid-auto-rows: calc((60 * var(--rows) - 9 - 8 * (var(--rows) - 1)) / var(--rows) * var(--u)); }
+  .page .card { height: 100%; }
+  .page[data-of='calendar'] { grid-auto-rows: calc(171 * var(--u)); }
+  [hidden] { display: none !important; }
+
+  .kind { display: grid; place-items: center; width: calc(28 * var(--u)); margin-right: calc(4 * var(--u)); flex: none; }
+  .kind :global(svg) { width: calc(21 * var(--u)); height: calc(21 * var(--u)); }
+  .orange, .card :global(svg.orange) { color: #ff9f0a; }
+  .yellow { color: #ffd60a !important; }
+  .red, .card :global(svg.red) { color: #ff453a; }
+  .card :global(svg.green) { color: #30d158; }
+  [data-card='task'] .kind :global(svg) { display: none; }
+  [data-card='task'][data-kind='done'] :global(svg.green), [data-card='task'][data-kind='failed'] :global(svg.red), [data-card='task'][data-kind='waiting'] :global(svg.orange) { display: block; }
+  .card p, form { flex: 1; min-width: 0; line-height: 1.25; }
+  .card b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(15 * var(--u)); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .card b.small { font-size: calc(12.5 * var(--u)); }
+  .card small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(11 * var(--u)); color: #999; }
+  .group, .pills { display: flex; gap: calc(6 * var(--u)); }
+  .pills { flex: 1; gap: calc(5 * var(--u)); }
+  .pill { display: flex; align-items: center; justify-content: center; gap: calc(5 * var(--u)); height: calc(28 * var(--u)); padding: 0 calc(9 * var(--u)); border: 0; border-radius: 99px; background: #3a3a3a; font-size: calc(12 * var(--u)); font-weight: 600; white-space: nowrap; flex: none; cursor: pointer; transition: scale 160ms var(--ease-out), background-color 160ms ease; }
+  .pill:active { scale: 0.95; }
+  .pill.wide { flex: 1; padding: 0; }
+  .pill.round { width: calc(30 * var(--u)); padding: 0; }
+  .pill.disc { width: calc(28 * var(--u)); padding: 0; }
+  .pill[aria-pressed='false'] { color: #888; }
+  .pill :global(svg) { width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
+  @media (hover: hover) and (pointer: fine) { .pill:hover { background: #4a4a4a; } .head button:not([aria-current], [aria-pressed='true']):hover { color: var(--white); } }
+  /* Pausa o seguir, según esté. */
+  .pill:not([data-paused]) :global([data-icon='play']), .pill[data-paused] :global([data-icon='pause']) { display: none; }
+
+  form input { width: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--white); font: 600 calc(12.5 * var(--u)) var(--font); caret-color: #ffd60a; user-select: text; }
+  form input::placeholder { color: #777; }
+
+  .art { width: calc(34 * var(--u)); height: calc(34 * var(--u)); margin-right: calc(4 * var(--u)); flex: none; border-radius: calc(7 * var(--u)); overflow: hidden; }
+
+  .month { width: calc(168 * var(--u)); flex: none; }
+  .title { display: flex; align-items: center; }
+  .title b { flex: 1; font-size: calc(12 * var(--u)); }
+  .title button { display: grid; place-items: center; width: calc(20 * var(--u)); height: calc(18 * var(--u)); padding: 0; border: 0; background: none; color: #999; cursor: pointer; }
+  .title :global(svg) { width: calc(12 * var(--u)); height: calc(12 * var(--u)); }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: calc(3 * var(--u)); text-align: center; font-size: calc(10 * var(--u)); font-variant-numeric: tabular-nums; }
+  .days :global(span) { height: calc(18.4 * var(--u)); line-height: calc(18.4 * var(--u)); }
+  .days :global(.name) { color: #999; font-size: calc(9 * var(--u)); }
+  .days :global(.other) { color: #555; }
+  .days :global(.today) { justify-self: center; width: calc(18.4 * var(--u)); border-radius: 50%; background: #ff453a; font-weight: 700; }
+  .clocks { flex: 1; display: grid; align-content: center; gap: calc(9 * var(--u)); }
+  .clocks :global(p) { display: flex; align-items: center; justify-content: space-between; gap: calc(6 * var(--u)); line-height: 1.25; }
+  .clocks :global(:is(b, small)) { display: block; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .clocks :global(b) { font-size: calc(12 * var(--u)); font-weight: 600; }
+  .clocks :global(small) { font-size: calc(9.5 * var(--u)); color: #999; }
+
+  /* El rayo recibe la luz: se enciende de golpe y late dos veces. Como `ChargingBolt`. */
+  .notch[data-icon='bolt'] .lead :global([data-icon='bolt']) { animation: bolt 1.9s 60ms both; }
+  @keyframes bolt {
+    0% { scale: 0.4; rotate: -18deg; color: #fff; }
+    10% { scale: 1.6; rotate: 12deg; color: #fff; }
+    36% { scale: 1; rotate: 0deg; color: #30d158; }
+    46% { scale: 1.25; }
+    66% { scale: 1; }
+    74% { scale: 1.15; }
+    100% { scale: 1; }
+  }
+
+  /* La mascota, al lado y a su tamaño real: punto y medio por píxel. */
+  .beside { --px: 1.5px; --range: 120px; position: absolute; top: 0; left: calc(50% + 92px + 60px + 18px); display: flex; align-items: flex-end; height: var(--bar); cursor: pointer; touch-action: manipulation; transform: translateX(var(--x, 0)); transition: translate 350ms var(--ease-out); }
+  /* Como en la app: al abrirse el panel, corre a esconderse detrás. */
+  :global(.opened) .beside { translate: calc(-120px - var(--x, 0px)) 0; }
+
+  @media (max-width: 639px) {
+    .notch { --core: 84px; --lead: 34px; --trail: 44px; }
+    .notch:is([data-phase='line'], [data-phase='peek']) { width: 232px; }
+    .beside { --px: 1px; --range: 0px; left: calc(50% + 42px + 44px + 6px); }
+    /* Aquí no hay sitio de sobra: se aparta para que el aviso no la tape. */
+    .notch:is([data-phase='line'], [data-phase='peek']) ~ .beside { translate: 30px 0; }
+  }
+  /* Con el dedo, botones más separados y una zona mayor que lo que se ve. Con letra más pequeña, el móvil haría zoom al escribir. */
+  @media (pointer: coarse) {
+    form input { font-size: 16px; }
+    .head button { width: calc(36 * var(--u)); height: calc(30 * var(--u)); }
+    .pill { position: relative; }
+    .pill::after { content: ''; position: absolute; inset: -8px -3px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .notch, .panel, .wings, .low, .beside { transition: opacity 200ms !important; }
+    .notch[data-icon='bolt'] .lead :global([data-icon='bolt']) { animation: none; }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import Sprite from './Sprite.astro';
+import { links, texts } from '../texts';
+
+const t = texts.mac.tasks;
+---
+
+<section class="tasks" id="tasks">
+  <div class="say">
+    <h2>{t.title}</h2>
+    <p>{t.text.map((part) => ('kind' in part ? <button type="button" data-task={part.kind}>{part.text}</button> : part.text))}</p>
+    <p><a href={links.alerts}>{t.link}</a></p>
+  </div>
+  <div class="scene">
+    <div class="pipo" role="img" aria-label={t.scene}><Sprite pet="pipo" clip="react" frame={1} flip /></div>
+    <div class="terminal" aria-hidden="true">
+      <p class="command"><span></span></p>
+      {t.runs.done.map((line) => <p class="out">{line}</p>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .tasks { display: grid; gap: 72px clamp(40px, 7vw, 120px); align-items: center; padding: clamp(110px, 18svh, 190px) var(--gutter); background: var(--tango); }
+  .say { max-width: 35em; }
+  p { margin-top: 24px; }
+  a { font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  /* Tres palabras que se pueden tocar. */
+  button { padding: 0 3px; margin: 0 -1px; border: 0; border-radius: 4px; background: none; font-weight: 650; text-decoration: underline 3px; text-underline-offset: 5px; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+  button:global(.on) { background: var(--ink); color: var(--white); text-decoration-color: transparent; }
+  @media (hover: hover) and (pointer: fine) { button:hover { background: var(--ink); color: var(--white); text-decoration-color: transparent; } }
+
+  .scene { --px: 5px; max-width: 620px; }
+  .pipo { width: max-content; margin-left: auto; margin-right: 8%; cursor: pointer; }
+  .terminal { padding: 26px 30px 30px; border-radius: 14px; background: var(--ink); color: var(--white); font: 500 clamp(15px, 13px + 0.35vw, 19px)/1.75 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+  .terminal p { margin: 0; min-height: 1.75em; white-space: pre; overflow: hidden; }
+  .command { display: none; }
+  .out:nth-of-type(2)::before { content: '$ '; opacity: 0.55; }
+  .out:last-child { font-weight: 700; }
+  .out { transition: opacity 120ms ease; }
+  .out:global(.off) { opacity: 0; transition: none; }
+  @media (min-width: 1000px) {
+    .tasks { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); padding-inline: max(var(--gutter), 50vw - 620px); }
+    .scene { --px: 8px; }
+  }
+</style>

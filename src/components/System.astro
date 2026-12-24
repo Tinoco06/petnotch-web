@@ -1,0 +1,20 @@
+---
+import { links, shared, type Os } from '../texts';
+
+const { os } = Astro.props as { os: Os };
+const t = shared.menu;
+---
+
+<!-- Mac o Windows. Son dos páginas, y no una que cambia: cada una se puede enlazar y se entiende sin JavaScript. -->
+<nav class="system" aria-label={t.system}>
+  <a href={links.mac} aria-current={os === 'mac' ? 'page' : undefined}>{t.mac}</a>
+  <a href={links.windows} aria-current={os === 'windows' ? 'page' : undefined}>{t.windows}</a>
+</nav>
+
+<style>
+  .system { display: inline-flex; padding: 4px; border-radius: 99px; background: var(--pale); font-size: 15px; font-weight: 600; view-transition-name: system; }
+  a { min-width: 96px; padding: 8px 18px; border-radius: 99px; text-align: center; text-decoration: none; transition: background-color 160ms ease; }
+  a[aria-current] { background: var(--ink); color: var(--white); view-transition-name: system-on; }
+  @media (pointer: coarse) { a { padding-block: 11px; } }
+  @media (hover: hover) and (pointer: fine) { a:not([aria-current]):hover { background: #d3e2ed; } }
+</style>

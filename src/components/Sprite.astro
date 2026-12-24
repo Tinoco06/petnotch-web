@@ -1,0 +1,28 @@
+---
+import pets from '../data/pets.json';
+
+interface Props {
+  pet: keyof typeof pets;
+  clip: string;
+  /** Qué fotograma. Quieto, de momento. */
+  frame?: number;
+  /** Mira a la izquierda. Los dibujos miran a la derecha. */
+  flip?: boolean;
+  class?: string;
+}
+
+const { pet, clip, frame = 0, flip = false, class: name } = Astro.props;
+const { canvas: [width, height], clips } = pets[pet] as { canvas: number[]; clips: Record<string, { file: string; frames: number }> };
+const { file, frames } = clips[clip];
+const image = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/pets/${pet}/${file}`;
+---
+
+<span
+  class:list={['sprite', name, { flip }]}
+  style={`--w:${width};--h:${height};--n:${frames};--f:${frame};background-image:url(${image})`}
+  aria-hidden="true"
+></span>
+
+<style>
+  .flip { scale: -1 1; }
+</style>

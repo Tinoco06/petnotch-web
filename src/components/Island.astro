@@ -1,0 +1,120 @@
+---
+import Icon from './Icon.astro';
+import Sprite from './Sprite.astro';
+
+const icons = ['speaker', 'bluetooth', 'bolt', 'battery', 'note', 'clock', 'bell', 'wifi', 'offline'] as const;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Capturas de la app: ver docs/WINDOWS.md. El alto, en puntos, es el de `pages` en island.ts.
+const pages = [
+  { id: 'now', name: 'Now', tall: 632, alt: 'What is playing, the volume, the battery, the network and the headphones' },
+  { id: 'focus', name: 'Focus', tall: 784, alt: 'A pomodoro with 18 minutes and 17 seconds left, focus mode, and a reminder' },
+  { id: 'calendar', name: 'Calendar', tall: 612, alt: 'The month, and the time in Madrid and Tokyo' },
+  { id: 'computer', name: 'Computer', tall: 808, alt: 'The processor, the memory, the graphics, the disk, and the quick actions' },
+];
+---
+
+<!-- La isla de Windows: una píldora que flota, con la mascota dentro, de pie sobre la línea. Ver island.ts. -->
+<div class="top">
+<section class="island" data-phase="rest" data-icon="note" aria-label="PetNotch, working">
+  <div class="inside">
+    <i class="line"><i></i></i>
+    <div class="beside" aria-hidden="true"><Sprite pet="nori" clip="idle" /></div>
+
+    <div class="face" data-face="rest"><b data-t="clock">10:42 AM</b></div>
+    <div class="face" data-face="notice">
+      <span class="slot">{icons.map((name) => <Icon name={name} />)}</span><b data-t="title"></b><span class="dim" data-t="detail"></span>
+    </div>
+    <div class="face" data-face="preview">
+      <div class="row song"><i class="art"></i><p><b data-t="song"></b><small data-t="artist"></small></p><Icon name="pause" /><Icon name="forward" /></div>
+      <div class="row time"><b data-t="time">10:42 AM</b><span class="dim" data-t="date"></span></div>
+      <div class="row glances"><Icon name="speaker" size={13} /><small data-t="volume">40%</small><Icon name="battery" size={14} /><small>64%</small><Icon name="wifi" size={13} /><small>Home</small></div>
+    </div>
+
+    <div class="panel" inert>
+      {pages.map(({ id, tall, alt }) => <img class:list={{ on: id === 'now' }} data-of={id} src={`${base}/windows/panel-${id}.webp`} width="910" height={tall} alt={alt} decoding="async" />)}
+      {pages.map(({ id, name }, i) => <button type="button" data-page={id} style={`--x:${272 + i * 30}`} aria-label={name}></button>)}
+      <button type="button" data-act="settings" style="--x:401" aria-label="Settings: choose your pet"></button>
+      <button type="button" data-act="minimize" style="--x:431" aria-label="Close the panel"></button>
+    </div>
+  </div>
+  <button type="button" class="open" aria-label="Open the panel" aria-expanded="false"></button>
+</section>
+</div>
+<p class="sr" role="status" data-t="spoken"></p>
+
+<style>
+  .top { position: fixed; z-index: 20; inset: 0 0 auto; height: 0; transform-origin: 50% 0; }
+  .island {
+    --wide: 168px;
+    --tall: 42px;
+    --ground: 36px;
+    --page: 316;
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: var(--wide);
+    height: var(--tall);
+    translate: -50% 0;
+    border-radius: calc(var(--tall) / 2);
+    /* Plano. En la app va de #1B212A a #12161C, tan poco que no se echa de menos. */
+    background: #171c23;
+    color: #f1f4f7;
+    font-size: 13px;
+    line-height: 1.3;
+    contain: layout style;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: width 420ms var(--spring-close), height 420ms var(--spring-close), border-radius 420ms var(--spring-close);
+  }
+  .island:not([data-phase='rest']) { transition-duration: 600ms; transition-timing-function: var(--spring-open); }
+  .island[data-phase='preview'] { border-radius: 28px; }
+  .island[data-phase='panel'] { width: calc(455 * var(--w)); height: calc(var(--page) * var(--w)); border-radius: calc(28 * var(--w)); }
+  .inside { position: absolute; inset: 0; overflow: clip; border-radius: inherit; }
+  .open { position: absolute; inset: 0; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
+  .open:focus-visible { outline: 3px solid var(--ball); outline-offset: 3px; }
+  .island[data-phase='panel'] .open { display: none; }
+
+  /* El suelo de la mascota, que se llena con lo que esté pasando. */
+  .line { position: absolute; left: 14px; right: 14px; top: var(--ground); height: 2px; border-radius: 1px; background: #5a5f66; overflow: hidden; transition: top 420ms var(--spring-close); }
+  .line i { position: absolute; inset: 0; border-radius: inherit; background: var(--tone, #f4b04f); transform: scaleX(var(--level, 0)); transform-origin: 0 50%; transition: transform 280ms var(--ease-out); }
+  .beside { --px: 2px; position: absolute; left: 14px; top: 0; display: flex; align-items: flex-end; height: var(--ground); transform: translateX(var(--x, 0)); transition: height 420ms var(--spring-close); }
+
+  .face { position: absolute; top: 0; right: 14px; display: flex; align-items: center; width: max-content; height: var(--ground); opacity: 0; transition: opacity 110ms ease-out; }
+  .face b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dim, .face small { color: #aeb8c4; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .face small { font-size: 11px; }
+  .island[data-phase='rest'] [data-face='rest'], .island[data-phase='notice'] [data-face='notice'], .island[data-phase='preview'] [data-face='preview'] { opacity: 1; transition: opacity 200ms ease-out 50ms; }
+
+  [data-face='notice'] { gap: 8px; }
+  .slot { display: grid; color: var(--tone); }
+  .slot :global(svg) { grid-area: 1 / 1; opacity: 0; }
+  .island[data-icon='speaker'] .slot :global([data-icon='speaker']), .island[data-icon='bluetooth'] .slot :global([data-icon='bluetooth']), .island[data-icon='bolt'] .slot :global([data-icon='bolt']),
+  .island[data-icon='battery'] .slot :global([data-icon='battery']), .island[data-icon='note'] .slot :global([data-icon='note']), .island[data-icon='clock'] .slot :global([data-icon='clock']),
+  .island[data-icon='bell'] .slot :global([data-icon='bell']), .island[data-icon='wifi'] .slot :global([data-icon='wifi']), .island[data-icon='offline'] .slot :global([data-icon='offline']) { opacity: 1; }
+
+  /* Al señalar: lo que suena, o la hora, y un vistazo a lo demás. */
+  [data-face='preview'] { flex-direction: column; align-items: stretch; height: auto; }
+  .row { display: flex; align-items: center; gap: 8px; margin: 8px 0 10px; }
+  .song { display: none; }
+  .island:global(.sings) .song { display: flex; }
+  .island:global(.sings) .time { display: none; }
+  .song p { margin: 0 8px 0 2px; }
+  .song :is(b, small) { display: block; }
+  .art { width: 36px; height: 36px; border-radius: 8px; overflow: hidden; }
+  .glances { gap: 5px; margin: 0 0 16px; }
+  .glances small + :global(svg) { margin-left: 9px; }
+
+  .panel { position: absolute; top: 0; left: 50%; width: calc(455 * var(--w)); translate: -50% 0; opacity: 0; transition: opacity 110ms ease-out; }
+  .panel img { position: absolute; top: 0; left: 0; width: 100%; height: auto; opacity: 0; transition: opacity 140ms ease; }
+  .panel img:global(.on) { opacity: 1; }
+  .island[data-phase='panel'] .panel { opacity: 1; transition: opacity 200ms ease-out 50ms; }
+  .island[data-phase='panel'] .line, .island:not(:global(.alive))[data-phase='panel'] .beside { opacity: 0; transition: opacity 110ms ease-out; }
+  /* Su sitio en la cabecera: 132 puntos desde el 118, y la línea en el 52. Como en IslandLayout.cs. */
+  .island:global(.alive)[data-phase='panel'] .beside { left: calc(118 * var(--w)); height: calc(52 * var(--w)); z-index: 1; }
+  /* Las pestañas de la imagen, que sí se pulsan. Centros en puntos del panel. */
+  .panel button { position: absolute; top: calc(10 * var(--w)); left: calc((var(--x) - 15) * var(--w)); width: calc(30 * var(--w)); height: calc(30 * var(--w)); padding: 0; border: 0; border-radius: calc(8 * var(--w)); background: none; cursor: pointer; }
+  .panel button:focus-visible { outline: 2px solid #f4b04f; outline-offset: 0; }
+  @media (hover: hover) and (pointer: fine) { .panel button:not([aria-current]):hover { background: rgb(255 255 255 / 0.08); } }
+
+  @media (prefers-reduced-motion: reduce) { .island, .island *, .line, .line i { transition: opacity 200ms !important; } }
+</style>

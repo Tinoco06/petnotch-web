@@ -1,0 +1,40 @@
+/* Colores planos, y salen de los dibujos. Sin degradados: es una regla del proyecto. */
+:root {
+  --black: #000;
+  --white: #fff;
+  --ink: #282e48; /* el contorno de Pipo */
+  --ball: #4ac1c0; /* la pelota, y el icono de la app */
+  --ball-dark: #38adac;
+  --milo: #eea35c;
+  --nori: #a0bad1;
+  --tango: #f3927b;
+  --pale: #e8f1f7; /* la barriga de Nori */
+
+  /* En un Mac es San Francisco, la letra del propio notch. */
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Los muelles de la app, los mismos que mueven el notch de verdad. */
+  --spring-open: linear(0, 0.0505, 0.1672, 0.3109, 0.4568, 0.5904, 0.7048, 0.7974, 0.8692, 0.9223, 0.9599, 0.9851, 1.0009, 1.0098, 1.0141, 1.0152, 1.0144, 1.0126, 1.0105, 1.0082, 1.0062, 1.0045, 1.0031, 1.002, 1.0012, 1.0006, 1.0002, 1, 1);
+  --spring-close: linear(0, 0.0416, 0.1356, 0.2502, 0.3669, 0.476, 0.5729, 0.656, 0.7257, 0.783, 0.8295, 0.8669, 0.8965, 0.9199, 0.9383, 0.9526, 0.9637, 0.9723, 0.9789, 0.9839, 0.9878, 0.9908, 0.993, 0.9947, 0.996, 0.997, 0.9978, 0.9983, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Puntos de pantalla por píxel del dibujo. Siempre enteros: así no se ve borroso. */
+  --px: 3px;
+  --bar: 34px;
+  /* Lo que mide un punto del panel abierto: crece con la ventana, y nunca ocupa más de un tercio largo de alto. */
+  --u: clamp(0.9px, min(0.55px + 0.066vw, 0.173svh), 1.5px);
+  /* Lo mismo para el panel de Windows, que es más ancho y más alto. */
+  --w: clamp(0.72px, min(0.5px + 0.042vw, 0.115svh), 1.25px);
+  --panel: calc(380 * var(--u));
+  --panel-tall: calc(220 * var(--u));
+  --focus-tall: var(--panel-tall);
+  --side: 20px;
+  /* Con el móvil tumbado, sin meterse bajo la cámara. */
+  --gutter: max(var(--side), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+}
+:root[data-os='windows'] { --bar: 58px; --panel: calc(455 * var(--w)); --panel-tall: calc(8px + 316 * var(--w)); --focus-tall: calc(8px + 392 * var(--w)); }
+/* En una ventana baja, sin encoger tanto que no se lea. */
+@media (min-width: 900px) { :root { --w: clamp(0.945px, min(0.5px + 0.042vw, 0.115svh), 1.25px); } }
+@media (min-width: 640px) { :root { --px: 4px; --side: 32px; } }
+@media (min-width: 1000px) { :root { --px: 5px; } }
+@media (min-width: 1360px) { :root { --px: 7px; } }

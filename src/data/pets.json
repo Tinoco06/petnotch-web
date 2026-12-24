@@ -1,0 +1,564 @@
+{
+  "coco": {
+    "name": "Coco",
+    "canvas": [
+      32,
+      22
+    ],
+    "clips": {
+      "idle": {
+        "file": "idle.png",
+        "frames": 6,
+        "fps": 4,
+        "loop": true,
+        "sequence": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          0,
+          5,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          0,
+          4,
+          5,
+          4,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ]
+      },
+      "walk": {
+        "file": "walk.png",
+        "frames": 6,
+        "fps": 8,
+        "loop": true,
+        "speed": 16
+      },
+      "play": {
+        "file": "play.png",
+        "frames": 8,
+        "fps": 8,
+        "loop": true
+      },
+      "dance": {
+        "file": "dance.png",
+        "frames": 8,
+        "fps": 5,
+        "loop": true,
+        "mirrors": false
+      },
+      "react": {
+        "file": "react.png",
+        "frames": 5,
+        "fps": 10,
+        "loop": false
+      },
+      "sleep": {
+        "file": "sleep.png",
+        "frames": 4,
+        "fps": 2,
+        "loop": true,
+        "mirrors": false,
+        "laps": 6,
+        "sequence": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ]
+      }
+    }
+  },
+  "milo": {
+    "name": "Milo",
+    "canvas": [
+      32,
+      22
+    ],
+    "clips": {
+      "idle": {
+        "file": "idle.png",
+        "frames": 6,
+        "fps": 4,
+        "loop": true,
+        "sequence": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          0,
+          5,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          0,
+          4,
+          5,
+          4,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ]
+      },
+      "walk": {
+        "file": "walk.png",
+        "frames": 6,
+        "fps": 8,
+        "loop": true,
+        "speed": 16
+      },
+      "play": {
+        "file": "play.png",
+        "frames": 8,
+        "fps": 8,
+        "loop": true
+      },
+      "dance": {
+        "file": "dance.png",
+        "frames": 8,
+        "fps": 5,
+        "loop": true,
+        "mirrors": false
+      },
+      "react": {
+        "file": "react.png",
+        "frames": 5,
+        "fps": 10,
+        "loop": false
+      },
+      "sleep": {
+        "file": "sleep.png",
+        "frames": 4,
+        "fps": 2,
+        "loop": true,
+        "mirrors": false,
+        "laps": 6,
+        "sequence": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ]
+      }
+    }
+  },
+  "nori": {
+    "name": "Nori",
+    "canvas": [
+      22,
+      16
+    ],
+    "clips": {
+      "idle": {
+        "file": "idle.png",
+        "frames": 3,
+        "fps": 3.6,
+        "loop": true,
+        "laps": 2,
+        "sequence": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "walk": {
+        "file": "walk.png",
+        "frames": 4,
+        "fps": 7.7,
+        "loop": true,
+        "speed": 14
+      },
+      "run": {
+        "file": "run.png",
+        "frames": 3,
+        "fps": 12.5,
+        "loop": true,
+        "speed": 36
+      },
+      "sit": {
+        "file": "sit.png",
+        "frames": 2,
+        "fps": 5,
+        "loop": true,
+        "laps": 3,
+        "sequence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "sleep": {
+        "file": "sleep.png",
+        "frames": 4,
+        "fps": 1.3,
+        "loop": true,
+        "laps": 6,
+        "mirrors": false
+      },
+      "wake": {
+        "file": "wake.png",
+        "frames": 6,
+        "fps": 4.2,
+        "loop": false,
+        "sequence": [
+          0,
+          1,
+          1,
+          2,
+          3,
+          3,
+          3,
+          4,
+          5
+        ]
+      },
+      "jump": {
+        "file": "jump.png",
+        "frames": 6,
+        "fps": 11,
+        "loop": false,
+        "sequence": [
+          0,
+          0,
+          1,
+          2,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "curious": {
+        "file": "curious.png",
+        "frames": 3,
+        "fps": 5.5,
+        "loop": false,
+        "sequence": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          1,
+          0
+        ]
+      },
+      "play": {
+        "file": "play.png",
+        "frames": 4,
+        "fps": 5.3,
+        "loop": true
+      },
+      "dance": {
+        "file": "play.png",
+        "frames": 4,
+        "fps": 5.3,
+        "loop": true
+      },
+      "react": {
+        "file": "react.png",
+        "frames": 3,
+        "fps": 6.7,
+        "loop": false,
+        "sequence": [
+          0,
+          0,
+          1,
+          1,
+          2
+        ]
+      },
+      "petted": {
+        "file": "petted.png",
+        "frames": 4,
+        "fps": 4.5,
+        "loop": true
+      }
+    }
+  },
+  "pipo": {
+    "name": "Pipo",
+    "canvas": [
+      32,
+      22
+    ],
+    "clips": {
+      "idle": {
+        "file": "idle.png",
+        "frames": 6,
+        "fps": 4,
+        "loop": true,
+        "sequence": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          0,
+          5,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          0,
+          4,
+          5,
+          4,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ]
+      },
+      "walk": {
+        "file": "walk.png",
+        "frames": 6,
+        "fps": 8,
+        "loop": true,
+        "speed": 16
+      },
+      "play": {
+        "file": "play.png",
+        "frames": 8,
+        "fps": 8,
+        "loop": true
+      },
+      "dance": {
+        "file": "dance.png",
+        "frames": 8,
+        "fps": 5,
+        "loop": true,
+        "mirrors": false
+      },
+      "react": {
+        "file": "react.png",
+        "frames": 5,
+        "fps": 10,
+        "loop": false
+      },
+      "sleep": {
+        "file": "sleep.png",
+        "frames": 4,
+        "fps": 2,
+        "loop": true,
+        "mirrors": false,
+        "laps": 6,
+        "sequence": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ]
+      }
+    }
+  },
+  "tango": {
+    "name": "Tango",
+    "canvas": [
+      20,
+      14
+    ],
+    "clips": {
+      "idle": {
+        "file": "idle.png",
+        "frames": 3,
+        "fps": 3.8,
+        "loop": true,
+        "laps": 2,
+        "sequence": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          2,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          2,
+          0,
+          2,
+          0
+        ]
+      },
+      "walk": {
+        "file": "walk.png",
+        "frames": 2,
+        "fps": 9,
+        "loop": true,
+        "speed": 18
+      },
+      "play": {
+        "file": "play.png",
+        "frames": 2,
+        "fps": 4.2,
+        "loop": true
+      },
+      "dance": {
+        "file": "play.png",
+        "frames": 2,
+        "fps": 4.2,
+        "loop": true
+      },
+      "react": {
+        "file": "react.png",
+        "frames": 4,
+        "fps": 7.7,
+        "loop": false,
+        "sequence": [
+          0,
+          1,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "sleep": {
+        "file": "sleep.png",
+        "frames": 4,
+        "fps": 1.4,
+        "loop": true,
+        "laps": 6,
+        "mirrors": false
+      }
+    }
+  }
+}

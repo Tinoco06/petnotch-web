@@ -1,0 +1,45 @@
+---
+import { texts } from '../texts';
+
+const t = texts.mac.charge;
+---
+
+<section class="charge" id="what-it-does">
+  <div class="stay">
+    <div class="say">
+      <h2>{t.title}</h2>
+      <p>{t.text}</p>
+    </div>
+    <!-- Se enchufa por la izquierda, donde lo tiene un MacBook. La luz sale de esa esquina: ver light.ts. -->
+    <svg class="cable" aria-hidden="true">
+      <g class="plug">
+        <path class="wire" d="M96 96H400C620 96 640 170 640 420" />
+        <rect class="neck" x="24" y="76" width="84" height="40" rx="10" />
+        <rect class="head" x="-14" y="44" width="50" height="104" rx="12" />
+        <circle class="led" cx="17" cy="64" r="4.5" />
+      </g>
+    </svg>
+  </div>
+</section>
+
+<style>
+  .charge { position: relative; background: var(--ink); color: var(--white); }
+  .stay { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding: 120px var(--gutter) 260px; overflow: clip; }
+  .say { width: 100%; max-width: 1180px; margin: 0 auto; }
+  h2 { max-width: 9.5em; font-size: clamp(2.7rem, 1.1rem + 6vw, 6.6rem); }
+  p { max-width: 33em; text-wrap: balance; margin-top: clamp(22px, 3.4svh, 34px); font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem); }
+
+  .cable { position: absolute; left: 0; bottom: 0; width: 100%; height: 230px; }
+  .wire { fill: none; stroke: #e8f1f7; stroke-width: 13; }
+  .neck { fill: #b9cad9; }
+  .head { fill: #e8f1f7; }
+  .led { fill: #30d158; }
+  :global(.moves) .led { fill: #ff9f0a; transition: fill 160ms ease; }
+  :global(.moves) .led:global(.on) { fill: #30d158; }
+  :global(.moves) .charge { height: 210svh; }
+  :global(.moves) .stay { position: sticky; top: 0; height: 100svh; }
+  @media (max-width: 639px) {
+    .stay { padding-bottom: 200px; }
+    .cable { height: 170px; }
+  }
+</style>

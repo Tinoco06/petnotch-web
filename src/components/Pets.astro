@@ -1,0 +1,78 @@
+---
+import Ball from './Ball.astro';
+import Sprite from './Sprite.astro';
+import { homes, shared, texts, type Os } from '../texts';
+
+const { os } = Astro.props as { os: Os };
+const t = texts[os].pets;
+const pets = [['coco', 'Coco'], ['nori', 'Nori'], ['milo', 'Milo'], ['tango', 'Tango'], ['pipo', 'Pipo']] as const;
+---
+
+<section class="pets" id="pets">
+  <div class="room">
+    <i class="paint"></i>
+    <div class="say">
+      <h2>{t.title}</h2>
+      <p><span class="point">{t.text}</span><span class="tap">{t.tap}</span></p>
+    </div>
+  </div>
+  <!-- La que vive arriba no está aquí: en su sitio queda la pelota. -->
+  <ul>
+    {pets.map(([id, name]) => (
+      <li>
+        <button type="button" data-pet={id} data-name={name} aria-pressed={id === homes[os].lives ? 'true' : 'false'} aria-describedby={`about-${id}`}>
+          <span class="spot"><Sprite pet={id} clip="idle" /><Ball /></span>
+          <b>{name}</b>
+        </button>
+        <p id={`about-${id}`}>{shared.lines[id]}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="draw"><a href={t.guide}>{t.draw}</a></p>
+</section>
+
+<style>
+  /* La pared lleva el color de la barriga de quien vive arriba. Con ese fondo no se camufla ninguna. */
+  .pets { --room: #f7ddb5; --px: 3px; }
+  .room { position: relative; padding: clamp(120px, 20svh, 200px) var(--gutter) 0; background: var(--room); overflow: clip; }
+  .paint { position: absolute; inset: 0; clip-path: circle(0); }
+  .say { position: relative; max-width: 46em; margin: 0 auto; text-align: center; }
+  .say p { margin: 22px auto 0; max-width: 34em; text-wrap: balance; }
+  ul { position: relative; padding: 0; list-style: none; }
+  li p { font-size: 1rem; line-height: 1.45; }
+  button { display: block; padding: 0; border: 0; background: none; text-align: inherit; cursor: pointer; }
+  .spot { position: relative; display: grid; align-items: end; justify-items: center; }
+  .spot > :global(*) { grid-area: 1 / 1; }
+  .spot :global(svg) { width: calc(6 * var(--px)); height: calc(6 * var(--px)); visibility: hidden; }
+  button[aria-pressed='true'] .spot :global(svg) { visibility: visible; }
+  button[aria-pressed='true'] .spot :global(.sprite) { visibility: hidden; }
+  b { font-size: 1.3rem; font-weight: 650; letter-spacing: -0.015em; }
+  .draw { margin-top: clamp(28px, 5svh, 48px); text-align: center; font-weight: 600; }
+  a { text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+  /* En el móvil, una debajo de otra y todo sobre la pared. */
+  @media (max-width: 759px) {
+    .pets { background: var(--room); }
+    .paint { display: none; }
+    .pets { transition: background-color 400ms ease; }
+    .room { background: none; }
+    ul { padding: 36px var(--gutter) 0; display: grid; gap: 22px; }
+    li { position: relative; display: grid; grid-template-columns: 96px 1fr; gap: 0 20px; align-items: center; }
+    button { display: contents; }
+    button::after { content: ''; position: absolute; inset: -8px 0; }
+    .spot { grid-row: span 2; min-height: 66px; }
+    b { align-self: end; }
+    li p { align-self: start; }
+    .draw { padding-bottom: 72px; }
+  }
+  @media (min-width: 760px) {
+    .pets { --px: 4px; --row: calc(22 * var(--px)); }
+    .room { padding-bottom: calc(var(--row) + clamp(48px, 9svh, 96px)); }
+    ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 clamp(12px, 2vw, 32px); max-width: 1320px; margin: calc(-1 * var(--row)) auto 0; padding: 0 var(--gutter); text-align: center; }
+    button { width: 100%; }
+    .spot { height: var(--row); margin-bottom: 20px; }
+    li p { margin-top: 6px; }
+  }
+  @media (min-width: 1080px) { .pets { --px: 5px; } }
+  @media (min-width: 1280px) { .pets { --px: 7px; } }
+</style>

@@ -1,0 +1,45 @@
+---
+import Ball from './Ball.astro';
+import Sprite from './Sprite.astro';
+import { homes, links, shared, texts, type Os } from '../texts';
+
+const { os } = Astro.props as { os: Os };
+const t = shared.footer;
+// Una estrella es un píxel. Posiciones en tanto por ciento.
+const stars = [[6, 24], [13, 50], [19, 13], [25, 36], [33, 17], [64, 12], [76, 27], [82, 11], [88, 44], [95, 22]];
+---
+
+<footer>
+  <div class="night">
+    {stars.map(([x, y]) => <i style={`left:${x}%;top:${y}%`}></i>)}
+    <p class="bye">{t.night}</p>
+    <p class="go"><a class="button" href="#install">{texts[os].hero.install}</a></p>
+    <!-- Las mismas del principio, en su mismo sitio. -->
+    <div class="beds" role="img" aria-label={texts[os].footer.scene}>
+      {homes[os].plays.map((id) => <Sprite pet={id} clip="sleep" frame={2} />)}
+      <Ball />
+    </div>
+  </div>
+  <div class="floor">
+    <p>{t.made} <a href={links.tinoco}>Tinoco06</a>. {t.art} <a href={links.angel}>Angelfmoncada</a>.</p>
+    <p class="links"><a href={links.repo}>GitHub</a><a href={links.license}>{t.license}</a></p>
+  </div>
+</footer>
+
+<style>
+  .night { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 132px); padding: 120px var(--gutter) calc(22 * var(--px) + 40px); background: var(--ink); color: var(--white); text-align: center; overflow: clip; }
+  .night i { position: absolute; width: calc(var(--px) * 0.75); height: calc(var(--px) * 0.75); background: var(--white); opacity: 0.55; }
+  .bye { font-size: clamp(3.4rem, 1.4rem + 8vw, 8.4rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1; }
+  .go { margin-top: clamp(26px, 4.4svh, 42px); font-size: 17px; font-weight: 600; }
+  .button { background: var(--white); color: var(--ink); }
+  .beds { position: absolute; inset: auto 0 0; height: calc(22 * var(--px)); }
+  .beds > :global(*) { position: absolute; bottom: 0; translate: -50% 0; }
+  .beds > :global(:nth-child(1)) { left: 13%; }
+  .beds > :global(:nth-child(2)) { left: 37%; }
+  .beds > :global(:nth-child(3)) { left: 63%; }
+  .beds > :global(:nth-child(4)) { left: 87%; }
+  .beds > :global(svg) { left: 50%; width: calc(6 * var(--px)); height: calc(6 * var(--px)); }
+  .floor { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 132px; padding: 28px var(--gutter); background: var(--nori); font-size: 15px; }
+  .floor a { text-underline-offset: 3px; }
+  .links { display: flex; gap: 20px; }
+</style>

@@ -1,0 +1,37 @@
+---
+import Sprite from './Sprite.astro';
+import { texts } from '../texts';
+
+const t = texts.windows.line;
+---
+
+<!-- Solo en Windows. Al bajar sube el volumen: la línea se llena, Tango anda por ella y la isla lo dice. -->
+<section class="tide" id="what-it-does">
+  <div class="stay">
+    <div class="say">
+      <h2>{t.title}</h2>
+      <p>{t.text}</p>
+    </div>
+    <div class="way" aria-hidden="true">
+      <div class="walker"><Sprite pet="tango" clip="walk" /></div>
+      <i class="full"></i>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tide { position: relative; background: var(--ink); color: var(--white); }
+  .stay { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding: 130px var(--gutter) 230px; overflow: clip; }
+  .say { width: 100%; max-width: 1180px; margin: 0 auto; }
+  h2 { max-width: 9.5em; font-size: clamp(2.7rem, 1.1rem + 6vw, 6.6rem); }
+  p { max-width: 35em; text-wrap: balance; margin-top: clamp(22px, 3.4svh, 34px); font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem); }
+
+  /* La línea, de lado a lado de la ventana. Sin movimiento se queda al 62 %. */
+  .way { --thick: 8px; --level: 0.62; position: absolute; inset: auto 0 clamp(56px, 11svh, 104px); height: var(--thick); background: #4d5371; }
+  .full { position: absolute; inset: 0; background: #f4b04f; transform: scaleX(var(--level)); transform-origin: 0 50%; }
+  .walker { --px: 6px; position: absolute; bottom: 100%; left: 0; transform: translateX(calc(var(--level) * 100vw - 70%)); }
+  :global(.moves) .tide { height: 210svh; }
+  :global(.moves) .stay { position: sticky; top: 0; height: 100svh; }
+  :global(.moves) .way { --level: 0; }
+  @media (min-width: 1000px) { .walker { --px: 9px; } }
+</style>

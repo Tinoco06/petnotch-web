@@ -1,0 +1,18 @@
+---
+import { texts, type Os } from '../texts';
+
+const { os } = Astro.props as { os: Os };
+const t = texts[os].private;
+---
+
+<section class="private">
+  <h2>{t.title}</h2>
+  <ul>{t.items.map(([strong, rest]) => <li><b>{strong}</b>{rest && ` ${rest}`}</li>)}</ul>
+</section>
+
+<style>
+  .private { display: grid; gap: 44px 64px; padding: clamp(110px, 18svh, 190px) max(var(--gutter), 50vw - 620px); }
+  ul { display: grid; gap: clamp(22px, 3.4svh, 34px); padding: 0; list-style: none; font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.6rem); line-height: 1.4; letter-spacing: -0.008em; }
+  b { font-weight: 650; }
+  @media (min-width: 900px) { .private { grid-template-columns: 1fr 1.25fr; } }
+</style>

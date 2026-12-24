@@ -1,0 +1,36 @@
+---
+import System from './System.astro';
+import { texts, type Os } from '../texts';
+
+const { os } = Astro.props as { os: Os };
+const t = texts[os].hero;
+---
+
+<section class="hero">
+  <div class="say">
+    <h1>{t.title}</h1>
+    <p class="text">{t.text.map((line) => <span>{line} </span>)}</p>
+    <p class="go">
+      <a class="button" href="#install">{t.install}</a>
+      <a class="more" href="#demo">{t.more}</a>
+    </p>
+    <div class="which">
+      <System os={os} />
+      <p class="needs">{t.needs}</p>
+    </div>
+  </div>
+  <!-- Aquí juegan las mascotas. Son de la sección siguiente, porque su borde es el suelo: ver Try.astro. -->
+</section>
+
+<style>
+  .hero { display: flex; flex-direction: column; min-height: calc(100svh - 72px); padding: calc(var(--bar) + clamp(32px, 5svh, 64px)) var(--gutter) calc(22 * var(--px) + 28px); }
+  .say { margin-block: auto; text-align: center; }
+  h1 { max-width: 11ch; margin: 0 auto; font-size: clamp(2.9rem, min(1.35rem + 6.1vw, 14.5svh), 6.75rem); }
+  .text { max-width: 40em; margin: clamp(20px, 3svh, 30px) auto 0; text-wrap: balance; font-size: clamp(1.15rem, 1rem + 0.55vw, 1.45rem); line-height: 1.4; }
+  @media (min-width: 760px) { .text span { display: block; } }
+  .go { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 26px; margin-top: clamp(24px, 3.6svh, 36px); font-size: 17px; font-weight: 600; }
+  .more { padding: 13px 4px; text-decoration-thickness: 2px; text-decoration-color: var(--ball); text-underline-offset: 6px; }
+  @media (hover: hover) and (pointer: fine) { .more:hover { text-decoration-color: var(--ink); } }
+  .which { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px; margin-top: clamp(20px, 3.6svh, 40px); }
+  .needs { font-size: 15px; opacity: 0.75; }
+</style>

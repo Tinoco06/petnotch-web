@@ -1,0 +1,73 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/sprite.css';
+import Charge from './Charge.astro';
+import Computer from './Computer.astro';
+import Focus from './Focus.astro';
+import Footer from './Footer.astro';
+import Hero from './Hero.astro';
+import Install from './Install.astro';
+import Island from './Island.astro';
+import Light from './Light.astro';
+import Line from './Line.astro';
+import MenuBar from './MenuBar.astro';
+import More from './More.astro';
+import Notch from './Notch.astro';
+import Pets from './Pets.astro';
+import Private from './Private.astro';
+import Questions from './Questions.astro';
+import Tasks from './Tasks.astro';
+import Try from './Try.astro';
+import { texts, type Os } from '../texts';
+
+const { os } = Astro.props as { os: Os };
+const isMac = os === 'mac';
+const { title, description } = texts[os];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="en" data-os={os}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    {isMac && (
+      <script is:inline>
+        // Quien llega desde Windows ve su página. Con ?mac se queda: es a donde lleva el botón.
+        if (/Windows NT/.test(navigator.userAgent) && !location.search) location.replace('windows/' + location.hash);
+      </script>
+    )}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href={new URL(isMac ? `${base}/` : `${base}/windows/`, Astro.site).href} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/icon.svg`} />
+    <script is:inline>
+      // Antes de pintar: lo que se mueve ocupa más sitio, y así la página no da un salto.
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('moves');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <MenuBar os={os} />
+    {isMac ? <><Notch /><Light /></> : <Island />}
+    <!-- Mismo orden en las dos. Cambia lo que cada app hace y la otra no: docs/WINDOWS.md. -->
+    <main id="main">
+      <Hero os={os} />
+      <Try os={os} />
+      {isMac ? <Charge /> : <Line />}
+      <Focus os={os} />
+      {isMac ? <Tasks /> : <Computer />}
+      <More os={os} />
+      <Pets os={os} />
+      <Private os={os} />
+      <Install os={os} />
+      <Questions os={os} />
+    </main>
+    <Footer os={os} />
+    <script>
+      import '../scenes';
+    </script>
+  </body>
+</html>

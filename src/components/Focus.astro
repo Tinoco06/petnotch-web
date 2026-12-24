@@ -1,0 +1,42 @@
+---
+import Sprite from './Sprite.astro';
+import { texts, type Os } from '../texts';
+
+const { os } = Astro.props as { os: Os };
+const t = texts[os].focus;
+---
+
+<section class="focus">
+  <!-- Mientras esto pasa por arriba, el notch está abierto. Se cierra antes de que el título llegue a él. -->
+  <i class="mark"></i>
+  <div class="stay">
+    <div class="say">
+      <h2>{t.title}</h2>
+      <p>{t.text}</p>
+      <p>{t.reminders}</p>
+    </div>
+    <div class="floor" role="img" aria-label={t.scene}><Sprite pet="milo" clip="sleep" frame={2} /></div>
+  </div>
+</section>
+
+<style>
+  .focus { --after: clamp(34px, 6.2svh, 66px); position: relative; background: var(--nori); }
+  .stay { position: relative; display: flex; flex-direction: column; min-height: 100svh; padding: calc(var(--focus-tall) + clamp(34px, 6svh, 70px)) var(--gutter) 0; overflow: clip; }
+  .mark { position: absolute; top: 0; height: calc(8svh + var(--after)); width: 1px; }
+  /* Se queda un momento quieta, para que dé tiempo a tocar el panel. */
+  @media (min-height: 760px) {
+    :global(.moves) .focus { height: 160svh; }
+    :global(.moves) .stay { position: sticky; top: 0; }
+    :global(.moves) .mark { height: calc(68svh + var(--after)); }
+  }
+  /* Mismo ancho que el panel abierto: el texto cuelga de él. */
+  .say { width: min(100%, var(--panel)); margin: 0 auto; }
+  h2 { font-size: calc(42 * var(--u)); }
+  p { margin-top: 22px; }
+  p + p { margin-top: 14px; text-wrap: balance; }
+  .floor { --px: 5px; align-self: flex-end; margin-top: auto; padding-top: 36px; }
+  @media (min-width: 1000px) {
+    .floor { --px: 8px; position: absolute; right: max(var(--gutter), 50vw - 640px); bottom: 0; }
+    .say { padding-bottom: 40px; }
+  }
+</style>

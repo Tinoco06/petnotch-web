@@ -1,0 +1,47 @@
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  background: var(--white);
+  color: var(--ink);
+  font: 400 18px/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  /* Los enlaces del menú no dejan el título debajo del notch. */
+  scroll-padding-top: calc(var(--bar) + 24px);
+}
+body { overflow-x: clip; }
+
+h1, h2 { font-weight: 650; letter-spacing: -0.027em; word-spacing: 0.03em; line-height: 1; text-wrap: balance; }
+main h2 { font-size: clamp(2.3rem, 1.2rem + 3.6vw, 4.5rem); }
+main p { font-size: clamp(1.05rem, 0.98rem + 0.25vw, 1.2rem); }
+p { text-wrap: pretty; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+/* Con el dedo: responden al momento y mantenerlos pulsados no selecciona su texto. */
+a, button, summary { touch-action: manipulation; }
+button, summary { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+svg { display: block; }
+
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+
+.button { display: inline-block; padding: 13px 26px; border-radius: 99px; background: var(--ink); color: var(--white); text-decoration: none; transition: scale 160ms var(--ease-out); }
+.button:active { scale: 0.97; }
+.button:focus-visible { outline-color: var(--ball); border-radius: 99px; }
+
+/* Lo mismo, dicho para el ratón o para el dedo. */
+.tap { display: none; }
+@media (hover: none) { .point { display: none; } .tap { display: inline; } }
+
+/* Al pasar de Mac a Windows, el notch se convierte en la isla. Donde no se puede, es un enlace normal. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  :is(.notch, .island) { view-transition-name: front; }
+  h1 { view-transition-name: title; }
+  ::view-transition-group(front) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }
+}
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 30; top: 48px; left: 50%; translate: -50% -140px; padding: 12px 22px; border-radius: 99px; background: var(--ink); color: var(--white); }
+.skip:focus-visible { translate: -50% 0; }

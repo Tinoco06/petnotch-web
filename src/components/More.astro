@@ -1,0 +1,34 @@
+---
+import { texts, type Os } from '../texts';
+
+const { os } = Astro.props as { os: Os };
+const t = texts[os].more;
+---
+
+<section class="more">
+  <h2>{t.title}</h2>
+  <p class="hint"><span class="point">{t.point}</span><span class="tap">{t.tap}</span></p>
+  <ul>
+    {t.items.map(({ id, name, text }) => (
+      <li data-show={id}>
+        <h3><button type="button">{name}</button></h3>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .more { padding: clamp(110px, 18svh, 190px) max(var(--gutter), 50vw - 620px); }
+  .hint { margin-top: 18px; }
+  ul { margin-top: clamp(40px, 7svh, 72px); padding: 0; list-style: none; }
+  li { position: relative; display: grid; gap: 4px 48px; padding: clamp(18px, 2.6svh, 26px) 0; transition: opacity 180ms ease; }
+  h3 { font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3.3rem); font-weight: 650; letter-spacing: -0.025em; line-height: 1.1; }
+  button { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+  /* Toda la fila responde, no solo el nombre. */
+  button::after { content: ''; position: absolute; inset: 0; }
+  p { max-width: 30em; }
+  @media (min-width: 900px) { li { grid-template-columns: 1.15fr 1fr; align-items: baseline; } }
+  /* Al señalar una, las demás se apartan. */
+  ul:has([data-show]:global(.on)) li:not(:global(.on)) { opacity: 0.32; }
+</style>

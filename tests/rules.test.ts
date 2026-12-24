@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import test from 'node:test';
+
+// Las reglas del proyecto que se pueden comprobar solas. El porqué de cada una, en CLAUDE.md.
+const root = new URL('..', import.meta.url).pathname;
+const read = (path: string) => readFileSync(join(root, path), 'utf8');
+const files = (folder: string): string[] => readdirSync(join(root, folder), { withFileTypes: true })
+  .flatMap((entry) => (entry.isDirectory() ? files(join(folder, entry.name)) : [join(folder, entry.name)]));
+const sources = files('src').filter((path) => /\.(astro|css|ts)$/.test(path));
+
+test('no hay degradados', () => {
+  for (const path of sources) assert.doesNotMatch(read(path), /(linear|radial|conic)-gradient|<(linear|radial)Gradient/, path);
+});
+
+test('no se pide nada a otro sitio al cargar', () => {
+  // Los enlaces se pueden pulsar; imágenes, letras, estilos y código, de casa.
+  for (const path of sources) assert.doesNotMatch(read(path), /(src|srcset)=["'{`]*https?:|@import\s+url|url\(["']?https?:|fetch\(/, path);
+});
+
+test('no se nombra lo que es marca de otros', () => {
+  for (const path of sources.filter((path) => path.startsWith('src/texts'))) assert.doesNotMatch(read(path), /Dynamic Island/i, path);
+});
+
+test('cada botón de la demo y cada fila de la lista los sabe enseñar su sistema', () => {
+  for (const [text, front] of [['src/texts/mac.ts', 'src/lib/notch.ts'], ['src/texts/windows.ts', 'src/lib/island.ts']]) {
+    const known = read(front), show = known.slice(known.indexOf('  show(id: string'), known.indexOf('\n  }\n', known.indexOf('  show(id: string')));
+    const ids = [...read(text).matchAll(/\{ id: '(\w+)'/g)].map(([, id]) => id);
+    assert.ok(ids.length >= 10, text);
+    for (const id of ids) assert.ok(show.includes(`case '${id}':`), `${front} no enseña «${id}»`);
+  }
+});
+
+test('las capturas del panel de Windows miden lo que dice el código', () => {
+  const heights = Object.fromEntries([...read('src/lib/island.ts').match(/const pages = \{(.*?)\}/)![1].matchAll(/(\w+): (\d+)/g)].map(([, name, tall]) => [name, Number(tall)]));
+  assert.deepEqual(Object.keys(heights).sort(), ['calendar', 'computer', 'focus', 'now']);
+  for (const [name, tall] of Object.entries(heights)) {
+    const data = readFileSync(join(root, `public/windows/panel-${name}.webp`));
+    // Con transparencia, el ancho y el alto van en el bloque VP8X, menos uno y en tres bytes.
+    assert.equal(data.toString('latin1', 12, 16), 'VP8X', `panel-${name} no tiene las esquinas transparentes`);
+    const [width, height] = [data.readUIntLE(24, 3) + 1, data.readUIntLE(27, 3) + 1];
+    assert.ok(Math.abs(height / width - tall / 455) < 0.004, `panel-${name}: ${width}×${height}, y se esperaba la proporción de 455×${tall}`);
+    assert.ok(width >= 910, `panel-${name}: ${width} de ancho, y hace falta el doble de 455`);
+  }
+});

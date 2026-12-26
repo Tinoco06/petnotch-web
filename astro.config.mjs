@@ -4,7 +4,7 @@ import { defineConfig } from 'astro/config';
 const { GITHUB_ACTIONS: isPages, VERCEL_PROJECT_PRODUCTION_URL: domain } = process.env;
 
 export default defineConfig({
-  site: domain ? `https://${domain}` : 'https://tinoco06.github.io',
+  site: domain ? `https://${domain}` : isPages ? 'https://tinoco06.github.io' : 'https://petnotch.site',
   base: isPages ? '/petnotch-web' : '/',
   devToolbar: { enabled: false },
 });

@@ -11,6 +11,7 @@ npm run check && npm test  # types, and the rules that can be checked alone
 npm run build              # static files in dist/
 npm run pets               # copies the pet art from the app's repository, ../project_island by default
 npm run shots -- <folder>  # brings new pictures of the Windows panel
+npm run share              # draws the pictures for shared links, and the icons
 ```
 
 Made with [Astro](https://astro.build) and [GSAP](https://gsap.com). No trackers, no cookies, and nothing is asked to other sites.

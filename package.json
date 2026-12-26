@@ -13,6 +13,7 @@
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check",
     "pets": "node scripts/sync-pets.mjs",
     "shots": "node scripts/windows-shots.mjs",
+    "share": "node scripts/share.mjs",
     "test": "node --test tests/"
   },
   "dependencies": {

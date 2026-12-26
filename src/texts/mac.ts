@@ -2,8 +2,10 @@ import { links } from './links';
 
 /** La página de Mac. */
 export const mac = {
-  title: 'PetNotch: a pet for your MacBook’s notch',
-  description: 'Battery, timers, reminders and music beside your MacBook’s camera. And a pixel art pet that lives next door. Free and open source.',
+  title: 'PetNotch: a free notch app for your MacBook, with a pet',
+  description: 'Battery, timers, reminders, music and Claude Code alerts beside your MacBook’s camera, with a pixel art pet that lives next door. Free and open source.',
+  /** Al pegar el enlace en un chat o en una red. */
+  share: { title: 'PetNotch: your notch has a pet now', alt: 'PetNotch, a pet for your MacBook’s notch. Two eyes look out from a black notch, and below it are Nori, Coco, Milo, Pipo and Tango.' },
   hero: {
     title: 'Your notch has a pet now',
     text: ['Battery, timers, reminders and music beside your MacBook’s camera.', 'And someone who lives next door.'],
@@ -95,6 +97,7 @@ export const mac = {
   questions: {
     title: 'Questions',
     items: [
+      { q: 'What is PetNotch?', a: 'A free, open source app for MacBooks with a notch. It shows the battery, timers, reminders, music and task alerts beside the camera, and a pixel art pet lives next to them. There are five to choose from: Milo, Coco, Nori, Pipo and Tango.' },
       { q: 'Will it work on my Mac?', a: 'On any Apple silicon MacBook with a notch and macOS 26 or later: MacBook Air since 2022, and 14 and 16-inch MacBook Pro since 2021. So far it has only been tried on a 15-inch Air, so if something looks off on yours,', link: { text: 'tell us', to: links.issues } },
       { q: 'Is it free?', a: 'Yes. It’s open source under the MIT license, pets included.' },
       { q: 'Why do I need Terminal?', a: 'macOS blocks downloaded apps unless their author pays Apple for a developer account. An app built on your own Mac opens normally, and you can read every line of it first.' },

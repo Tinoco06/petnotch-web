@@ -12,7 +12,7 @@ Web de PetNotch: `/` para Mac y `/windows/` para Windows. El plan, con las fases
 - Los dibujos se cambian en la app y se traen con `npm run pets`. Quietos, a píxeles enteros.
 - Los textos, en inglés, en `src/texts`. Cada página tiene los suyos.
 - No digas "Dynamic Island": es una marca de Apple. Tampoco uses símbolos de Apple ni de Microsoft: los iconos son propios.
-- Sin analítica, cookies ni nada de fuera al cargar la página.
+- Sin analítica, cookies ni nada de fuera al cargar la página. El usuario decidió el 2026-12-25 no contar visitas.
 - Todo se entiende con "Reducir movimiento" y sin JavaScript.
 - **El movimiento cuenta algo.** Cuatro escenas ligadas al scroll en cada página. Los textos se mueven así, y de ninguna otra forma:
   - Las palabras de un título suben al llegar a él (`Words.astro`, `scenes/words.ts`).
@@ -35,6 +35,14 @@ Web de PetNotch: `/` para Mac y `/windows/` para Windows. El plan, con las fases
 - **Un enlace del menú pasa de golpe por todas las escenas.** Lo que abra algo o avise, solo si su `ScrollTrigger` está activo (`isActive`). Si no, se queda abierto encima de otra sección.
 - Un solo bucle, `lib/ticker.ts`, y cada escena se para cuando no se ve.
 - Las medidas del portátil solo están en `Try.astro`: `scenes/try.ts` las lee de ahí. El tamaño mínimo de ventana sí está en los dos.
+
+## Buscadores, IA y enlaces compartidos
+
+- **Todo sale de `src/texts`,** por `src/lib/facts.ts`: los datos de schema.org, `sitemap.xml` y `llms.txt`. Nada que no se lea en la página.
+- `title` y `description` son para los buscadores: hasta 60 y 160 letras. `share` es lo que se ve al pegar el enlace.
+- Las imágenes de compartir y los iconos se dibujan con `npm run share`. Google no admite iconos SVG: por eso hay un PNG.
+- `vercel.json` deja una sola dirección por página: la de antes lleva a petnotch.site.
+- `llms.txt` no lo usa Google. Está para los asistentes que lo buscan.
 
 ## Skills
 

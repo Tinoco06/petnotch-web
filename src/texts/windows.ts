@@ -3,7 +3,9 @@ import { links } from './links';
 /** La página de Windows. Los datos salen de los documentos de `windows/`: si allí cambian, aquí también. */
 export const windows = {
   title: 'PetNotch for Windows: a small island with a pet in it',
-  description: 'Music, volume, timers and reminders on a small island at the top of your screen. And a pixel art pet that lives in it. Free and open source.',
+  description: 'Music, volume, timers and reminders on a small island at the top of your Windows 11 screen, with a pixel art pet that lives in it. Free and open source.',
+  /** Al pegar el enlace en un chat o en una red. */
+  share: { title: 'PetNotch for Windows: your desktop has a pet now', alt: 'PetNotch for Windows, a small island with a pet in it. Nori stands on a dark island, and below it are Milo, Coco, Pipo and Tango.' },
   hero: {
     title: 'Your desktop has a pet now',
     text: ['Music, volume, timers and reminders on an island at the top of your screen.', 'And someone who lives in it.'],
@@ -84,6 +86,7 @@ export const windows = {
   questions: {
     title: 'Questions',
     items: [
+      { q: 'What is PetNotch for Windows?', a: 'A free, open source app for Windows 11: a small island at the top of the screen with music, volume, timers and reminders, and a pixel art pet that lives in it. Angelfmoncada makes it, and it’s still being tested.' },
       { q: 'Will it work on my computer?', a: 'On Windows 11, 64-bit. Windows 10 22H2 should work too, but nobody has tried it yet, and there’s nothing for ARM. So far it has only been used on one desktop computer, so if something looks off on yours,', link: { text: 'tell us', to: links.issues } },
       { q: 'Is it free?', a: 'Yes. It’s open source under the MIT license, pets included.' },
       { q: 'When will there be a download?', a: 'There’s no date: it’s made in free time. What’s missing is trying it on laptops, with several monitors and on Windows 10.', link: { text: 'You can help with that', to: links.checklist } },

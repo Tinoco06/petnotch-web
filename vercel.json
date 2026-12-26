@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "petnotch-web.vercel.app" }],
+      "destination": "https://petnotch.site/:path*",
+      "permanent": true
+    }
+  ]
+}

@@ -51,3 +51,23 @@ test('las capturas del panel de Windows miden lo que dice el código', () => {
     assert.ok(width >= 910, `panel-${name}: ${width} de ancho, y hace falta el doble de 455`);
   }
 });
+
+test('lo que se ve en buscadores y al compartir está completo y cabe', () => {
+  for (const [path, image] of [['src/texts/mac.ts', 'share.png'], ['src/texts/windows.ts', 'share-windows.png']]) {
+    const text = read(path), [, title, description] = text.match(/\n  title: '(.*)',\n  description: '(.*)',/)!;
+    // Más largos, Google los corta.
+    assert.ok(title.length <= 60, `${path}: título de ${title.length}`);
+    assert.ok(description.length >= 110 && description.length <= 160, `${path}: descripción de ${description.length}`);
+    assert.match(text, /share: \{ title: '.+', alt: '.+' \}/, path);
+    // Un PNG dice su tamaño en los bytes 16 a 24. Con más de 600 KB, WhatsApp no enseña la imagen.
+    const data = readFileSync(join(root, 'public', image));
+    assert.deepEqual([data.readUInt32BE(16), data.readUInt32BE(20)], [1200, 630], image);
+    assert.ok(data.length < 600_000, `${image}: ${data.length} bytes`);
+  }
+});
+
+test('el icono para buscadores no es un SVG, que Google no admite', () => {
+  assert.match(read('src/components/Page.astro'), /rel="icon" type="image\/png"/);
+  const data = readFileSync(join(root, 'public/icon-96.png'));
+  assert.deepEqual([data.readUInt32BE(16), data.readUInt32BE(20)], [96, 96]);
+});

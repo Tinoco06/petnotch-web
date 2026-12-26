@@ -43,6 +43,7 @@ Web de PetNotch: `/` para Mac y `/windows/` para Windows. El plan, con las fases
 - Las imágenes de compartir y los iconos se dibujan con `npm run share`. Google no admite iconos SVG: por eso hay un PNG.
 - `vercel.json` deja una sola dirección por página: la de antes lleva a petnotch.site.
 - `llms.txt` no lo usa Google. Está para los asistentes que lo buscan.
+- La web está dada de alta en Search Console, en la cuenta del usuario. No quites `google-site-verification` de la portada: es lo que demuestra que es suya. No cuenta visitas.
 
 ## Skills
 

@@ -44,6 +44,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
     <link rel="canonical" href={here} />
+    <!-- Demuestra a Google de quién es la web. Sin esto se pierde Search Console. -->
+    {isMac && <meta name="google-site-verification" content="5Cgp_RjGo1FDRvnkmsuMpfgLozx6V5dSchXrRfyLVxg" />}
     <!-- Google no admite el SVG: para sus resultados está el PNG. -->
     <link rel="icon" type="image/png" sizes="96x96" href={`${base}/icon-96.png`} />
     <link rel="icon" type="image/svg+xml" sizes="any" href={`${base}/icon.svg`} />

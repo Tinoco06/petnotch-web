@@ -4,9 +4,9 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "petnotch-web.vercel.app" }],
-      "destination": "https://petnotch.site/:path*",
+      "destination": "https://petnotch.site/$1",
       "permanent": true
     }
   ]

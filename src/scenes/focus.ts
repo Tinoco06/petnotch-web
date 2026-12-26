@@ -1,6 +1,6 @@
 import { Sprite, type PetId } from '../lib/sprite';
 import { whileVisible } from '../lib/ticker';
-import { $, companion, front, moves, onMove } from './stage';
+import { $, companion, front, moves, onArrive, onMove, passing } from './stage';
 
 /** Con esta sección arriba se abre la página de concentración, con un pomodoro a medias. Abajo duerme tu mascota. */
 export function focus() {
@@ -12,9 +12,13 @@ export function focus() {
   onMove((arrives) => { sleeper.wear(sleeperOf(arrives)); nap(); });
   if (moves) whileVisible($('.focus'), (_, now) => sleeper.tick(now));
 
-  let wasHere = false;
-  new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting || wasHere) front.showFocus(entry.isIntersecting);
-    wasHere = entry.isIntersecting;
-  }, { rootMargin: '0px 0px -92% 0px' }).observe($('.focus .mark'));
+  let isHere = false, isShown = false;
+  const settle = () => {
+    const shows = isHere && !passing();
+    if (shows === isShown) return;
+    isShown = shows;
+    front.showFocus(shows);
+  };
+  new IntersectionObserver(([entry]) => { isHere = entry.isIntersecting; settle(); }, { rootMargin: '0px 0px -92% 0px' }).observe($('.focus .mark'));
+  onArrive(settle);
 }

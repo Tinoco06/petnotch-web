@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import { $, light, moves, notch } from './stage';
+import { $, light, moves, notch, onArrive, passing } from './stage';
 import { lighter } from './words';
 
 /** Mac. El conector entra, la luz sube por el borde y, al llegar al notch, se enciende el rayo. Todo, con el scroll. */
@@ -13,7 +13,7 @@ export function charge() {
   const draw = () => {
     const isFull = state.light > 0.999;
     // De paso, camino de otra sección, ni se enciende ni avisa.
-    const isHere = story.scrollTrigger!.isActive;
+    const isHere = story.scrollTrigger!.isActive && !passing();
     if (isFull !== isPlugged) {
       isPlugged = isFull;
       if (isFull && isHere) void edge.drain();
@@ -29,4 +29,5 @@ export function charge() {
     .fromTo($('.plug', section), { x: 260 }, { x: 0, duration: 1, ease: 'power2.inOut' })
     .to(state, { light: 1, duration: 1.5 }, '+=0.05')
     .to({}, { duration: 0.8 });
+  onArrive(draw);
 }

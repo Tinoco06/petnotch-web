@@ -1,4 +1,4 @@
-import { $$, front } from './stage';
+import { $$, front, passing } from './stage';
 
 /** Al señalar una, se enseña arriba. Al irse, se queda como estaba. Con el dedo señala el scroll: la que va por el centro. */
 export function more() {
@@ -24,7 +24,7 @@ export function more() {
       let rest = 0;
       new IntersectionObserver(([entry]) => {
         clearTimeout(rest);
-        if (entry.isIntersecting) rest = window.setTimeout(() => select(row), 140);
+        if (entry.isIntersecting) rest = window.setTimeout(() => { if (!passing()) select(row); }, 140);
         else if (row === current) select();
       }, { rootMargin: line }).observe(row);
       row.addEventListener('click', () => select(row));

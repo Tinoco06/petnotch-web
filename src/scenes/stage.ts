@@ -33,6 +33,36 @@ if (moves) start(companion.tick);
 /** Quienes no viven arriba juegan en el hero y duermen al final. */
 export const cast: PetId[] = [...homes[os].plays];
 
+/** De camino a una sección elegida en el menú. Lo que hay por medio pasa de largo: ni se abre ni avisa. */
+let isPassing = false;
+const arrivals = new Set<() => void>();
+export const passing = () => isPassing;
+export function pass(is: boolean) {
+  if (is === isPassing) return;
+  isPassing = is;
+  document.documentElement.classList.toggle('passes', is);
+  if (!is) for (const listener of [...arrivals]) listener();
+}
+/** Al llegar, cada escena mira si le toca. Devuelve cómo dejar de mirar. */
+export function onArrive(listener: () => void) {
+  arrivals.add(listener);
+  return () => void arrivals.delete(listener);
+}
+
+/** La primera vez que se llega a algo. De paso no cuenta. */
+export function whenSeen(element: Element, threshold: number, begin: () => void) {
+  let isSeen = false;
+  const look = () => {
+    if (!isSeen || isPassing) return;
+    observer.disconnect();
+    forget();
+    begin();
+  };
+  const observer = new IntersectionObserver(([entry]) => { isSeen = entry.isIntersecting; look(); }, { threshold });
+  const forget = onArrive(look);
+  observer.observe(element);
+}
+
 type Move = (arrives: PetId, leaves: PetId) => void;
 const listeners: Move[] = [];
 export const onMove = (listener: Move) => void listeners.push(listener);

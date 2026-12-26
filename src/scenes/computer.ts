@@ -1,7 +1,7 @@
 import { say } from '../lib/say';
 import { Sprite } from '../lib/sprite';
 import { whileVisible } from '../lib/ticker';
-import { $, $$, moves, standIn } from './stage';
+import { $, $$, moves, standIn, whenSeen } from './stage';
 
 /** Windows. Los medidores se llenan al llegar y luego se mueven un poco, como los de verdad. Solo mientras se ven. */
 export function computer() {
@@ -35,14 +35,11 @@ export function computer() {
       text.textContent = say.percent(load);
     }
   });
-  const arrive = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    arrive.disconnect();
+  // Con las dos primeras a la vista ya empieza: en un móvil no caben las cuatro.
+  whenSeen($('ul', section), 0.4, () => {
     section.classList.add('on');
     since = -1;
     setTimeout(() => { next = 0; }, 2200);
-  // Con las dos primeras a la vista ya empieza: en un móvil no caben las cuatro.
-  }, { threshold: 0.4 });
-  arrive.observe($('ul', section));
+  });
   $('.pipo', section).addEventListener('click', () => pipo.play('react', { loops: 1, then: () => pipo.play('idle') }));
 }

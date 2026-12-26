@@ -395,8 +395,8 @@ export class Notch implements Front {
       case 'skip': return this.skip();
       case 'cancel-pomodoro': this.pomodoro = undefined; this.isQuiet = false; break;
       case 'moon': this.isQuiet = !this.isQuiet; break;
-      case 'settings': this.close(); document.querySelector('#pets')!.scrollIntoView(); return;
-      case 'go': this.close(); document.querySelector('#tasks')!.scrollIntoView(); return;
+      case 'settings': return this.go('#pets');
+      case 'go': return this.go('#tasks');
       case 'clear': this.inbox = undefined; this.notices = this.notices.filter((notice) => notice.id !== 'task'); break;
       case 'remind': return this.edit(true);
       case 'forget-draft': return this.edit(false);
@@ -414,6 +414,12 @@ export class Notch implements Front {
       case 'month-next': this.month++; return this.drawCalendar();
     }
     this.sync();
+  }
+
+  /** A otra parte de la página: ver scenes/travel.ts. */
+  private go(hash: string) {
+    this.close();
+    this.root.dispatchEvent(new CustomEvent('go', { detail: hash, bubbles: true }));
   }
 
   private skip() {

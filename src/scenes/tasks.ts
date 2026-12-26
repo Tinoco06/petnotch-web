@@ -1,7 +1,7 @@
 import type { TaskKind } from '../lib/notch';
 import { Sprite } from '../lib/sprite';
 import { whileVisible } from '../lib/ticker';
-import { $, $$, moves, notch, standIn } from './stage';
+import { $, $$, moves, notch, standIn, whenSeen } from './stage';
 
 const wait = (time: number) => new Promise((done) => setTimeout(done, time));
 
@@ -53,10 +53,5 @@ export function tasks() {
   for (const button of buttons) button.addEventListener('click', () => void run(button.dataset.task as TaskKind));
   $('.pipo', section).addEventListener('click', () => cheer('react', 1));
 
-  const first = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    first.disconnect();
-    if (turn === 0) void run('done', false);
-  }, { threshold: 0.85 });
-  first.observe($('.terminal', section));
+  whenSeen($('.terminal', section), 0.85, () => { if (turn === 0) void run('done', false); });
 }

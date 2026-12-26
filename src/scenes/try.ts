@@ -4,7 +4,7 @@ import { Playground, type Lid } from '../lib/playground';
 import { Sprite } from '../lib/sprite';
 import { whileVisible } from '../lib/ticker';
 import { nudge } from './hero';
-import { $, $$, cast, companion, front, moves, onMove } from './stage';
+import { $, $$, cast, companion, front, moves, onArrive, onMove, passing } from './stage';
 
 /** En horizontal, el portátil se agranda entero. En vertical empieza apaisado y se estira hasta ser la pantalla del móvil. */
 const wide = '(min-width: 900px) and (min-height: 620px)', tall = '(max-width: 899px) and (min-height: 560px)';
@@ -99,15 +99,16 @@ export function tryIt() {
       play.classList.toggle('gone', grown > 0.9);
       game.pause(grown > 0.9);
 
-      const next = grown === 1 ? 'page' : ahead <= 0 || grown > 0.001 ? 'mac' : ahead < 0.66 * height ? 'away' : 'page';
+      // De paso se queda arriba, en su sitio: es lo único quieto mientras corre la página.
+      const next = passing() || grown === 1 ? 'page' : ahead <= 0 || grown > 0.001 ? 'mac' : ahead < 0.66 * height ? 'away' : 'page';
       // Solo se ve moverse al irse y al volver. Dentro del portátil cambia de sitio sin que se note.
-      if (next !== place) top.style.transition = next !== 'mac' && place !== 'mac' ? 'transform 320ms cubic-bezier(0.23, 1, 0.32, 1)' : 'none';
+      if (next !== place) top.style.transition = passing() || (next !== 'mac' && place !== 'mac') ? 'transform 320ms cubic-bezier(0.23, 1, 0.32, 1)' : 'none';
       place = next;
       top.style.transform = place === 'page' ? 'none' : place === 'away' ? 'translate3d(0, -80px, 0)' : `translate3d(0, ${Math.max(ahead, 0) + y}px, 0) scale(${scale})`;
       mac.classList.toggle('empty', place === 'mac' || grown === 1);
 
-      // Solo si se está aquí: al pasar de largo por un enlace del menú, no.
-      const shouldOpen = place !== 'away' && grown > opensAt && Boolean(trigger?.isActive);
+      // Solo si se está aquí, y no de paso.
+      const shouldOpen = !passing() && place !== 'away' && grown > opensAt && Boolean(trigger?.isActive);
       if (shouldOpen !== hasOpened) {
         hasOpened = shouldOpen;
         if (shouldOpen) front.open('now', true); else front.close();
@@ -126,6 +127,7 @@ export function tryIt() {
     });
     story.to(screen, { grown: 1, duration: 1, ease: 'power1.inOut' }).to({}, { duration: 0.5 });
     ScrollTrigger.create({ trigger: section, start: 'top bottom', end: 'top top', onUpdate: draw, onToggle: draw });
+    const forget = onArrive(draw);
 
     // «Try it here» lleva al final, no al principio: la pantalla crece por el camino.
     const end = () => story.scrollTrigger!.end - 4;
@@ -136,6 +138,7 @@ export function tryIt() {
     demo.addEventListener('focusin', focus);
 
     return () => {
+      forget();
       for (const link of links) link.removeEventListener('click', go);
       demo.removeEventListener('focusin', focus);
       mac.style.cssText = demo.style.cssText = '';

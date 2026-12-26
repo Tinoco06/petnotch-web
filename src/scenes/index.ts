@@ -11,6 +11,7 @@ import { pets } from './pets';
 import { facts } from './private';
 import { change } from './switch';
 import { tasks } from './tasks';
+import { travel } from './travel';
 import { tryIt } from './try';
 import { words } from './words';
 
@@ -27,6 +28,7 @@ const scenes: [string, () => void][] = [
 for (const [selector, start] of scenes) if (document.querySelector(selector)) start();
 words();
 change();
+travel();
 
 preload();
 // Si cambia «Reducir movimiento», cambian también las medidas: se empieza de nuevo.

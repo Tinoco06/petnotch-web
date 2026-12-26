@@ -254,7 +254,7 @@ export class Island implements Front {
       if (hadFocus) button.focus();
     });
     for (const tab of root.querySelectorAll<HTMLElement>('[data-page]')) tab.addEventListener('click', () => { this.page = tab.dataset.page as Page; this.render(); });
-    root.querySelector('[data-act="settings"]')!.addEventListener('click', () => { this.close(); document.querySelector('#pets')!.scrollIntoView(); });
+    root.querySelector('[data-act="settings"]')!.addEventListener('click', () => { this.close(); root.dispatchEvent(new CustomEvent('go', { detail: '#pets', bubbles: true })); });
     root.querySelector('[data-act="minimize"]')!.addEventListener('click', () => this.close());
   }
 

@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { Sprite } from '../lib/sprite';
 import { whileVisible } from '../lib/ticker';
-import { $, island, moves, standIn } from './stage';
+import { $, island, moves, passing, standIn } from './stage';
 import { lighter } from './words';
 
 /** Windows. Al bajar sube el volumen: la línea se llena, alguien anda por ella y la isla dice cuánto. */
@@ -28,7 +28,7 @@ export function line() {
     walker.element.style.scale = level < shown ? '-1 1' : '';
     moved = now;
     // De paso, camino de otra sección, no avisa. Y habla en pasos de uno por ciento, no en cada fotograma.
-    if (story.scrollTrigger!.isActive && Math.round(level * 100) !== Math.round(shown * 100)) top.setVolume(level);
+    if (story.scrollTrigger!.isActive && !passing() && Math.round(level * 100) !== Math.round(shown * 100)) top.setVolume(level);
     shown = level;
     way.style.setProperty('--level', String(level));
     read(level * 1.2);

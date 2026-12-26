@@ -38,7 +38,7 @@ Web de PetNotch, en inglés y en español: `/` y `/es/` para Mac, `/windows/` y 
   - Las escenas esperan a que termine (`window.arrival`). Si algo cambia a mitad, el navegador se la salta.
   - En una mascota, el nombre va en su caja y no en el dibujo: si mira a la izquierda, al viajar se daría la vuelta.
   - Donde el navegador no sabe hacerlo, sale una página y entra la otra: `scenes/switch.ts`.
-- **Un enlace del menú pasa de golpe por todas las escenas.** Lo que abra algo o avise, solo si su `ScrollTrigger` está activo (`isActive`). Si no, se queda abierto encima de otra sección.
+- **Un enlace del menú recorre la página entera,** en menos de 1,7 s, y cruza todas las escenas (`scenes/travel.ts`). Lo de arriba se queda quieto mientras tanto. Lo que abra algo o avise, solo si su `ScrollTrigger` está activo (`isActive`) y no se va de paso (`passing()`). Lo que se estrena una vez, con `whenSeen`: si no, se gasta sin que nadie lo vea.
 - Un solo bucle, `lib/ticker.ts`, y cada escena se para cuando no se ve.
 - Las medidas del portátil solo están en `Try.astro`: `scenes/try.ts` las lee de ahí. El tamaño mínimo de ventana sí está en los dos.
 

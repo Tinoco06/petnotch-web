@@ -93,6 +93,9 @@ svg { display: block; }
 @keyframes say-out { to { opacity: 0; translate: 0 -14px; } }
 @keyframes say-in { from { opacity: 0; translate: 0 26px; } }
 
+/* De camino a una sección, nada responde al cursor que queda por encima: ver scenes/travel.ts. */
+.passes main { pointer-events: none; }
+
 /* Donde el navegador no sabe hacerlo, sale una y entra la otra: ver scenes/switch.ts. */
 .leaves :is(.hero .say > *, .top, .play, header) { opacity: 0; translate: 0 -12px; transition: opacity 200ms ease, translate 220ms var(--ease-out); }
 

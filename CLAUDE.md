@@ -2,7 +2,7 @@
 
 Web de PetNotch: `/` para Mac y `/windows/` para Windows. El plan, con las fases y los criterios, está en el repositorio de la app: `docs/LANDING_PLAN.md`. **Para trabajar en la de Windows, lee antes [docs/WINDOWS.md](docs/WINDOWS.md).**
 
-**Estado:** L1 a L4 hechas el 2026-12-24. Está en [petnotch-web.vercel.app](https://petnotch-web.vercel.app) para revisarla, sin anunciar. **Lo que llega a `main` se publica solo:** pruébalo antes.
+**Estado:** L1 a L4 hechas el 2026-12-24. Está en [petnotch.site](https://petnotch.site) para revisarla, sin anunciar. El dominio es de Namecheap y apunta a Vercel; `petnotch-web.vercel.app` sigue abriendo la misma. **Lo que llega a `main` se publica solo:** pruébalo antes.
 
 ## Reglas
 

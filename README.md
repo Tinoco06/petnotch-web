@@ -1,6 +1,6 @@
 # petnotch-web
 
-The website of [PetNotch](https://github.com/Tinoco06/PetNotch): **[petnotch-web.vercel.app](https://petnotch-web.vercel.app)**. Still being reviewed.
+The website of [PetNotch](https://github.com/Tinoco06/PetNotch): **[petnotch.site](https://petnotch.site)**. Still being reviewed.
 
 It has two pages, one for each app: `/` for the Mac, with a notch that works, and `/windows/`, with a floating island that works too. Whoever comes from Windows lands on theirs.
 

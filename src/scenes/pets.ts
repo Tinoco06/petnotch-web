@@ -1,7 +1,6 @@
 import { canvasOf, Sprite, type PetId } from '../lib/sprite';
 import { start, stop, whileVisible } from '../lib/ticker';
-import { texts } from '../texts';
-import { $, $$, companion, front, move, moves, os } from './stage';
+import { $, $$, companion, front, move, moves } from './stage';
 
 /** La pared: el color claro de cada una, y así ninguna de las otras se camufla. */
 const rooms: Record<PetId, string> = { milo: '#f7ddb5', coco: '#f5d3d6', pipo: '#d9e1f2', nori: '#e3edf5', tango: '#ffd8c4' };
@@ -121,7 +120,7 @@ export function pets() {
     front.close();
     const leaving = resident();
     for (const { button } of homes) button.setAttribute('aria-pressed', String(button === home.button));
-    $('[data-t="spoken"]').textContent = `${home.button.dataset.name} ${texts[os].pets.moved}`;
+    $('[data-t="spoken"]').textContent = `${home.button.dataset.name} ${section.dataset.moved}`;
     if (moves) {
       companion.settle();
       repaint(rooms[home.pet], spotOf(home));

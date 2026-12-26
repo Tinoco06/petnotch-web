@@ -1,10 +1,10 @@
 ---
 import Sprite from './Sprite.astro';
 import Words from './Words.astro';
-import { texts, type Os } from '../texts';
+import { texts, type Place } from '../texts';
 
-const { os } = Astro.props as { os: Os };
-const t = texts[os].focus;
+const { lang, os } = Astro.props as Place;
+const t = texts[lang][os].focus;
 ---
 
 <section class="focus">

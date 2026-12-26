@@ -1,21 +1,24 @@
 ---
 import Ball from './Ball.astro';
 import Icon from './Icon.astro';
+import Apps from './Apps.astro';
 import Sprite from './Sprite.astro';
+import Tray from './Tray.astro';
 import Words from './Words.astro';
-import { homes, texts, type Os } from '../texts';
+import { homes, texts, type Place } from '../texts';
 
-const { os } = Astro.props as { os: Os };
-const t = texts[os].try;
+const { lang, os } = Astro.props as Place;
+const t = texts[lang][os].try, { demo } = texts[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Lo que hace cada una mientras no se mueven. Las dos de la derecha miran a las otras.
 const poses = [{ clip: 'react', frame: 2 }, { clip: 'play', frame: 3 }, { clip: 'react', frame: 1, flip: true }, { clip: 'play', frame: 1, flip: true }];
 ---
 
 <section class="try">
+  <Tray lang={lang} os={os} />
   <div class="stay">
     <!-- El suelo del hero es el borde de arriba de esta sección. Al bajar, saltan a la tapa del MacBook. -->
-    <div class="play" role="img" aria-label={texts[os].hero.scene}>
+    <div class="play" role="img" aria-label={texts[lang][os].hero.scene}>
       <div class="still">
         {homes[os].plays.map((pet, i) => <span class="pet-box" style={`view-transition-name:pet-${pet}`}><Sprite pet={pet} {...poses[i]} /></span>)}
       </div>
@@ -28,21 +31,21 @@ const poses = [{ clip: 'react', frame: 2 }, { clip: 'play', frame: 3 }, { clip: 
         <!-- Lo de arriba, de verdad, se mete aquí al llegar. Hasta entonces, esta copia quieta. -->
         {os === 'mac' ? (
           <div class="copy">
-            <div class="mini"><i></i><Icon name="battery" size={19} /><span>78%</span></div>
+            <div class="mini"><i></i><Icon name="battery" size={19} /><span>{demo.percent(78)}</span></div>
             <div class="mini-pet"><Sprite pet="milo" clip="idle" /></div>
           </div>
         ) : (
           <>
-            <div class="copy pill"><div class="mini-pet"><Sprite pet="nori" clip="idle" /></div><b data-t="copied-clock">10:42 AM</b><i></i></div>
-            <div class="taskbar"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="copy pill"><div class="mini-pet"><Sprite pet="nori" clip="idle" /></div><b data-t="copied-clock">{demo.clock}</b><i></i></div>
+            <div class="taskbar"><Apps size={2} /></div>
           </>
         )}
         <!-- En el móvil y sin movimiento la pantalla no crece: enseña el panel, dibujado. -->
         {os === 'windows' && <img class="picture shot" src={`${base}/windows/panel-now.webp`} width="910" height="632" alt="" loading="lazy" />}
         {os === 'mac' && <div class="picture">
           <div><svg viewBox="0 0 34 34"><path fill="#282e48" d="M0 0h34v34H0z" /><circle cx="21" cy="13" r="6.5" fill="#f9e3c2" /></svg><p><b>Clair de lune</b>Claude Debussy</p></div>
-          <div><Icon name="battery" /><p><b>78%</b>On battery · 6 h 20 min left</p></div>
-          <div class="red"><Icon name="record" /><p><b>Screen recording</b>With the Mac’s sound</p></div>
+          <div><Icon name="battery" /><p><b>{demo.percent(78)}</b>{demo.mac.battery}</p></div>
+          <div class="red"><Icon name="record" /><p><b>{demo.mac.recording}</b>{demo.mac.macSound}</p></div>
         </div>}
       </div>
       <div class="base"><i></i></div>
@@ -52,7 +55,7 @@ const poses = [{ clip: 'react', frame: 2 }, { clip: 'play', frame: 3 }, { clip: 
       <h2 class="words"><Words text={t.title} /></h2>
       <p><span class="point">{t.text}</span><span class="tap">{t.tap}</span></p>
       <div class="actions">
-        {t.actions.map(({ id, icon, text }) => <button type="button" data-do={id}><Icon name={icon} /><span>{text}</span></button>)}
+        {t.actions.map(({ id, icon, text, ...rest }) => <button type="button" data-do={id} data-stop={'stop' in rest ? rest.stop : undefined}><Icon name={icon} /><span>{text}</span></button>)}
       </div>
       <p class="note">{t.note}</p>
     </div>
@@ -60,7 +63,7 @@ const poses = [{ clip: 'react', frame: 2 }, { clip: 'play', frame: 3 }, { clip: 
 </section>
 
 <style>
-  .try { position: relative; background: var(--nori); overflow-x: clip; }
+  .try { position: relative; background: var(--ground); overflow-x: clip; }
   .stay { position: relative; }
 
   .play { position: absolute; z-index: 3; inset: 0 0 auto; height: 0; }
@@ -105,11 +108,7 @@ const poses = [{ clip: 'react', frame: 2 }, { clip: 'play', frame: 3 }, { clip: 
   .pill b { position: absolute; right: 14px; top: 0; line-height: 36px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .pill i { position: absolute; inset: 36px 14px auto; height: 2px; background: #5a5f66; }
   .taskbar { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: center; gap: 14px; height: 48px; background: var(--pale); }
-  .taskbar i { width: 22px; height: 22px; border-radius: 6px; background: var(--ink); }
-  .taskbar i:nth-child(2) { background: var(--milo); }
-  .taskbar i:nth-child(3) { background: var(--ball); }
-  .taskbar i:nth-child(4) { background: var(--tango); }
-  .taskbar i:nth-child(5) { background: var(--nori); }
+  .taskbar :global(.app) { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; }
 
   /* Todo en tanto por ciento del ancho de la pantalla. */
   .screen { container-type: inline-size; }
@@ -194,5 +193,5 @@ const poses = [{ clip: 'react', frame: 2 }, { clip: 'play', frame: 3 }, { clip: 
   }
   /* Donde cabe, deja sitio para una tarjeta más: la del aviso de una tarea. */
   @media (min-width: 900px) and (min-height: 780px) { :global([data-os='mac'].moves) .demo { padding-top: calc(250 * var(--u) + 6svh); } }
-  @media (max-width: 899px) { .taskbar { height: 6cqw; gap: 2cqw; } .taskbar i { width: 3cqw; height: 3cqw; border-radius: 0.8cqw; } }
+  @media (max-width: 899px) { .taskbar { height: 6cqw; gap: 2cqw; } .taskbar :global(.app) { width: 3.4cqw; height: 3.4cqw; border-radius: 0.8cqw; } .taskbar :global(.app svg) { width: 62%; height: auto; } }
 </style>

@@ -3,8 +3,9 @@ import { isPaused, minute, precise, second, short, toggle, untilNextSecond, valu
 import type { Front } from './front';
 import type { EdgeLight } from './light';
 import { current, live, post, Priority, type Notice } from './notices';
-import { describe, understand } from './phrase';
+import { describe, understand, type Phrase } from './phrase';
 import { cover, songs, timeText } from './samples';
+import { lang, say } from './say';
 
 interface Shown extends Notice {
   shape: 'wings' | 'line';
@@ -22,11 +23,8 @@ export type Page = 'now' | 'focus' | 'calendar';
 export type TaskKind = 'done' | 'failed' | 'waiting';
 
 const green = '#30d158', red = '#ff453a', orange = '#ff9f0a', yellow = '#ffd60a';
-const tasks: Record<TaskKind, { icon: string; text: string; color: string }> = {
-  done: { icon: 'check', text: 'is done', color: green },
-  failed: { icon: 'failed', text: 'failed', color: red },
-  waiting: { icon: 'hand', text: 'needs you', color: orange },
-};
+const words = say.mac;
+const tasks: Record<TaskKind, { icon: string; color: string }> = { done: { icon: 'check', color: green }, failed: { icon: 'failed', color: red }, waiting: { icon: 'hand', color: orange } };
 /** El notch de la app de Mac. Medidas y tiempos, los suyos. */
 export class Notch implements Front {
   private notices: Shown[] = [];
@@ -47,7 +45,7 @@ export class Notch implements Front {
   private song = { index: 0, isPlaying: true };
   private inbox?: { name: string; kind: TaskKind };
   /** El primero es de ejemplo: se va en cuanto alguien escribe el suyo. */
-  private reminders: { text: string; date: Date; repeat: string; isSample?: boolean }[] = [{ text: 'Water the plants', date: understand('tomorrow at 9').date!, repeat: 'every week', isSample: true }];
+  private reminders: { text: string; date: Date; repeat: Phrase['repeat']; isSample?: boolean }[] = [{ text: words.plants, date: understand(words.plantsAt, lang).date!, repeat: 'weekly', isSample: true }];
   private month = 0;
   /** De qué canción es la carátula puesta. */
   private covered = '';
@@ -66,14 +64,14 @@ export class Notch implements Front {
   }
 
   plugged(announces = true) {
-    this.set('power', 'Charging · full in 1 h 5 min');
-    this.set('peek', '78% · full in 1 h 5 min');
-    if (announces) this.post({ id: 'power', priority: Priority.transient, ends: 3200, shape: 'wings', icon: 'bolt', text: '78%', tone: green, tint: green }, 'Charger connected, 78%');
+    this.set('power', words.charging);
+    this.set('peek', words.chargingShort);
+    if (announces) this.post({ id: 'power', priority: Priority.transient, ends: 3200, shape: 'wings', icon: 'bolt', text: say.percent(78), tone: green, tint: green }, words.plugged);
   }
 
   unplugged() {
-    this.set('power', 'On battery · 6 h 20 min left');
-    this.set('peek', '78% · 6 h 20 min left');
+    this.set('power', words.battery);
+    this.set('peek', words.batteryShort);
     this.retire('power');
   }
 
@@ -109,12 +107,12 @@ export class Notch implements Front {
   play(index = this.song.index + 1) {
     this.song = { index: (index + songs.length) % songs.length, isPlaying: true };
     const { title, artist } = songs[this.song.index];
-    this.post({ id: 'song', priority: Priority.transient, ends: 5000, shape: 'line', icon: 'art', text: title, detail: artist }, `Now playing ${title}, ${artist}`);
+    this.post({ id: 'song', priority: Priority.transient, ends: 5000, shape: 'line', icon: 'art', text: title, detail: artist }, words.playing(title, artist));
     this.pet.dance();
   }
 
-  task(kind: TaskKind = 'done', name = 'my-app') {
-    const { icon, text, color } = tasks[kind];
+  task(kind: TaskKind = 'done', name = words.task) {
+    const { icon, color } = tasks[kind], text = words[kind];
     this.inbox = { name, kind };
     // Solo que te necesiten atraviesa el modo concentración.
     const [priority, ends] = kind === 'waiting' ? [Priority.critical, 10_000] : [Priority.transient, 6000];
@@ -126,7 +124,7 @@ export class Notch implements Front {
     if (this.recording) {
       const length = precise(this.recording);
       this.recording = undefined;
-      this.post({ id: 'recorded', priority: Priority.transient, ends: 5000, shape: 'line', icon: 'check', text: 'Recording saved', detail: length, tone: green }, 'Recording saved');
+      this.post({ id: 'recorded', priority: Priority.transient, ends: 5000, shape: 'line', icon: 'check', text: words.saved, detail: length, tone: green }, words.saved);
     } else this.recording = { from: Date.now() };
     this.sync();
     this.root.dispatchEvent(new CustomEvent('recording', { detail: this.isRecording, bubbles: true }));
@@ -201,7 +199,7 @@ export class Notch implements Front {
   private settle(now: number) {
     if (this.timer?.end !== undefined && !isPaused(this.timer) && this.timer.end <= now) {
       this.timer = undefined;
-      this.post({ id: 'timer.done', priority: Priority.critical, ends: 6000, shape: 'wings', icon: 'bell', text: 'Done', tone: yellow, tint: yellow }, 'Timer done');
+      this.post({ id: 'timer.done', priority: Priority.critical, ends: 6000, shape: 'wings', icon: 'bell', text: words.ready, tone: yellow, tint: yellow }, words.timerDone);
       this.sync();
       this.pet.celebrate();
     }
@@ -223,11 +221,11 @@ export class Notch implements Front {
     const { root } = this;
     const notice = current(this.notices, this.isQuiet);
     const phase = this.isOpen ? 'open' : this.isPeeking ? 'peek' : notice ? notice.shape : 'rest';
-    const shown: Partial<Shown> & Pick<Shown, 'icon' | 'text' | 'shape'> = notice ?? { icon: 'battery', text: '78%', shape: 'wings' };
-    const words = typeof shown.text === 'string' ? shown.text : shown.text();
+    const shown: Partial<Shown> & Pick<Shown, 'icon' | 'text' | 'shape'> = notice ?? { icon: 'battery', text: say.percent(78), shape: 'wings' };
+    const text = typeof shown.text === 'string' ? shown.text : shown.text();
 
     root.dataset.icon = shown.icon;
-    this.set(shown.shape === 'line' ? 'line' : 'wing', words);
+    this.set(shown.shape === 'line' ? 'line' : 'wing', text);
     if (shown.shape === 'line') this.set('detail', shown.detail ?? '');
     root.style.setProperty('--detail', shown.color ?? '#999');
     root.style.setProperty('--tone', shown.tone ?? '#fff');
@@ -259,29 +257,29 @@ export class Notch implements Front {
     if (timer) {
       this.set('timer', precise(timer));
       const end = timeText(new Date(Date.now() + valueOf(timer)));
-      this.set('timer-detail', isPaused(timer) ? 'Paused' : timer.from !== undefined ? 'Stopwatch' : `Ends at ${end}`);
+      this.set('timer-detail', isPaused(timer) ? words.paused : timer.from !== undefined ? words.stopwatch : words.endsAt(end));
       this.paused('pause-timer', isPaused(timer));
     }
     this.when('pomodoro-idle', !pomodoro);
     this.when('pomodoro-on', Boolean(pomodoro));
     this.set('pomodoro', pomodoro ? precise(pomodoro) : 'Pomodoro');
-    this.set('round', !pomodoro ? '25 min of focus, 5 min off' : isPaused(pomodoro) ? 'Paused' : pomodoro.isRest ? 'Short break' : `Round ${pomodoro.round} of 4`);
+    this.set('round', !pomodoro ? words.rounds : isPaused(pomodoro) ? words.paused : pomodoro.isRest ? words.rest : words.round(pomodoro.round));
     this.paused('pause-pomodoro', isPaused(pomodoro));
 
     const [reminder] = [...this.reminders].sort((a, b) => a.date.getTime() - b.date.getTime()), others = this.reminders.length - 1;
-    this.set('reminder', reminder?.text ?? 'Remind me to…');
-    this.set('when', !reminder ? 'Call Ana tomorrow at 9' : describe(reminder.date, reminder.repeat) + (others ? ` · ${others} more` : ''));
+    this.set('reminder', reminder?.text ?? words.remindMe);
+    this.set('when', !reminder ? words.firstExample : describe(reminder.date, reminder.repeat, lang) + (others ? ` · ${words.more(others)}` : ''));
     this.root.querySelector<HTMLElement>('[data-act="forget"]')!.hidden = !reminder;
 
     this.when('record-idle', !recording);
     this.when('record-on', Boolean(recording));
-    this.set('record', recording ? precise(recording) : 'Screen recording');
+    this.set('record', recording ? precise(recording) : words.recording);
 
     const task = this.root.querySelector<HTMLElement>('[data-card="task"]')!;
     task.hidden = !inbox;
     if (inbox) {
       task.dataset.kind = inbox.kind;
-      this.set('task', `${inbox.name} ${tasks[inbox.kind].text}`);
+      this.set('task', `${inbox.name} ${words[inbox.kind]}`);
     }
 
     const { title, artist } = songs[song.index];
@@ -294,9 +292,10 @@ export class Notch implements Front {
 
   private drawCalendar() {
     const today = new Date(), first = new Date(today.getFullYear(), today.getMonth() + this.month, 1);
-    this.set('month', first.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }));
+    const month = first.toLocaleDateString(say.locale, { month: 'long', year: 'numeric' });
+    this.set('month', month[0].toUpperCase() + month.slice(1));
     const start = new Date(first.getFullYear(), first.getMonth(), 1 - first.getDay());
-    const names = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((name) => `<span class="name">${name}</span>`);
+    const names = words.weekdays.split(' ').map((name) => `<span class="name">${name}</span>`);
     const cells = Array.from({ length: 42 }, (_, i) => {
       const day = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
       const kind = day.toDateString() === today.toDateString() ? 'today' : day.getMonth() !== first.getMonth() ? 'other' : '';
@@ -310,11 +309,11 @@ export class Notch implements Front {
       return { day, time: hour * 60 + minutes };
     };
     const here = minutesOf();
-    this.root.querySelector('[data-t="clocks"]')!.innerHTML = [['Madrid', 'Europe/Madrid'], ['Tokyo', 'Asia/Tokyo'], ['Los Angeles', 'America/Los_Angeles']].map(([city, zone]) => {
+    this.root.querySelector('[data-t="clocks"]')!.innerHTML = [[words.cities.madrid, 'Europe/Madrid'], [words.cities.tokyo, 'Asia/Tokyo'], [words.cities.losAngeles, 'America/Los_Angeles']].map(([city, zone]) => {
       const there = minutesOf(zone), days = there.day === here.day ? 0 : there.day === here.day + 1 || there.day < here.day - 1 ? 1 : -1;
       const hours = (there.time - here.time + days * 1440) / 60;
-      const difference = hours === 0 ? 'Same time' : `${hours > 0 ? '+' : '−'}${Math.abs(hours)} h${days ? (days > 0 ? ', tomorrow' : ', yesterday') : ''}`;
-      return `<p><span><b>${city}</b><small>${difference}</small></span><b>${today.toLocaleTimeString('en-US', { timeZone: zone, hour: 'numeric', minute: '2-digit' })}</b></p>`;
+      const difference = hours === 0 ? words.sameTime : `${hours > 0 ? '+' : '−'}${Math.abs(hours)} h${days ? (days > 0 ? words.tomorrow : words.yesterday) : ''}`;
+      return `<p><span><b>${city}</b><small>${difference}</small></span><b>${today.toLocaleTimeString(say.locale, { timeZone: zone, hour: 'numeric', minute: '2-digit', hour12: true })}</b></p>`;
     }).join('');
   }
 
@@ -354,12 +353,12 @@ export class Notch implements Front {
       this.act(button.dataset.act!, button);
     });
     input.addEventListener('input', () => {
-      const { date, repeat } = understand(input.value);
-      this.set('understood', date ? describe(date, repeat) : input.value ? 'Add when: tomorrow at 9, in 10 min…' : 'Write it as you’d say it');
+      const { date, repeat } = understand(input.value, lang);
+      this.set('understood', date ? describe(date, repeat, lang) : input.value ? words.sayWhen : words.sayIt);
     });
     input.form!.addEventListener('submit', (event) => {
       event.preventDefault();
-      const { text, date, repeat } = understand(input.value);
+      const { text, date, repeat } = understand(input.value, lang);
       if (!date) return;
       this.reminders = [...this.reminders.filter((reminder) => !reminder.isSample), { text, date, repeat }];
       this.edit(false);
@@ -406,7 +405,7 @@ export class Notch implements Front {
       case 'speaker': case 'mic': {
         button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
         const [mac, voice] = ['speaker', 'mic'].map((name) => this.root.querySelector(`[data-act="${name}"]`)!.getAttribute('aria-pressed') === 'true');
-        return this.set('sound', mac && voice ? 'Sound and your voice' : mac ? 'With the Mac’s sound' : voice ? 'With your voice' : 'Without sound');
+        return this.set('sound', mac && voice ? words.bothSounds : mac ? words.macSound : voice ? words.voice : words.noSound);
       }
       case 'back': return this.play(this.song.index - 1);
       case 'forward': return this.play();
@@ -429,7 +428,7 @@ export class Notch implements Front {
     const input = this.root.querySelector('input')!;
     this.when('remind-idle', !isOn);
     this.when('remind-on', isOn);
-    if (!isOn) { input.value = ''; this.set('understood', 'Write it as you’d say it'); }
+    if (!isOn) { input.value = ''; this.set('understood', words.sayIt); }
     if (isOn && takesKeyboard) input.focus({ preventScroll: true });
   }
 }

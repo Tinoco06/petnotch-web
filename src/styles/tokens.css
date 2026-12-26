@@ -10,6 +10,11 @@
   --tango: #f3927b;
   --pale: #e8f1f7; /* la barriga de Nori */
 
+  /* Cada página lleva los colores de quien vive arriba. En la de Mac, los de Milo: su barriga y su pelo, más claro para que Tango no se pierda. */
+  --sky: #f9e3c2;
+  --ground: #f2b573;
+  --tray: #fdf3e2;
+
   /* En un Mac es San Francisco, la letra del propio notch. */
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
@@ -34,6 +39,8 @@
   /* Con el móvil tumbado, sin meterse bajo la cámara. */
   --gutter: max(var(--side), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
 }
+/* En la de Windows, los de Nori. */
+:root[data-os='windows'] { --sky: var(--nori); --ground: var(--nori); --tray: var(--pale); }
 :root[data-os='windows'] { --bar: 58px; --panel: calc(455 * var(--w)); --panel-tall: calc(8px + 316 * var(--w)); --focus-tall: calc(8px + 392 * var(--w)); }
 /* En una ventana baja, sin encoger tanto que no se lea. */
 @media (min-width: 900px) { :root { --w: clamp(0.945px, min(0.5px + 0.042vw, 0.115svh), 1.25px); } }

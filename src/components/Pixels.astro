@@ -1,0 +1,14 @@
+---
+import { drawings } from '../data/drawings';
+
+interface Props { name: keyof typeof drawings; /** Puntos de pantalla por píxel. */ size: number }
+const { name, size } = Astro.props;
+const { art, ink } = drawings[name] as { art: string; ink: Record<string, string> };
+const rows = art.trim().split('\n').map((row) => row.trim()), [width, height] = [rows[0].length, rows.length];
+// Un trazo por color, y los píxeles seguidos, en uno.
+const paths = Object.entries(ink).map(([letter, color]) => ({
+  color, d: rows.flatMap((row, y) => [...row.matchAll(new RegExp(`${letter}+`, 'g'))].map(({ 0: { length }, index }) => `M${index} ${y}h${length}v1h-${length}z`)).join(''),
+}));
+---
+
+<svg width={width * size} height={height * size} viewBox={`0 0 ${width} ${height}`} shape-rendering="crispEdges" aria-hidden="true">{paths.map(({ color, d }) => <path fill={color} d={d} />)}</svg>

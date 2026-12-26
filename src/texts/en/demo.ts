@@ -1,0 +1,45 @@
+/** Lo que dicen el notch y la isla de la demo: las palabras de cada app. */
+export const demo = {
+  locale: 'en-US',
+  label: 'PetNotch, working', open: 'Open the panel', close: 'Close the panel',
+  now: 'Now', focus: 'Focus', calendar: 'Calendar', computer: 'Computer',
+  /** Hasta que el navegador pone la suya. */
+  clock: '10:42 AM',
+  percent: (value: number) => `${value}%`,
+  swan: 'The Swan',
+  mac: {
+    settings: 'Settings: choose your pet', focusMode: 'Focus mode',
+    battery: 'On battery · 6 h 20 min left', batteryShort: '78% · 6 h 20 min left',
+    charging: 'Charging · full in 1 h 5 min', chargingShort: '78% · full in 1 h 5 min', plugged: 'Charger connected, 78%',
+    playing: (title: string, artist: string) => `Now playing ${title}, ${artist}`,
+    previousSong: 'Previous song', pause: 'Pause', nextSong: 'Next song',
+    done: 'is done', failed: 'failed', waiting: 'needs you', task: 'my-app', justNow: 'Just now', go: 'Go', clear: 'Clear alerts',
+    recording: 'Screen recording', record: 'Record', stop: 'Stop', saved: 'Recording saved',
+    macSound: 'With the Mac’s sound', voice: 'With your voice', bothSounds: 'Sound and your voice', noSound: 'Without sound',
+    recordSound: 'Record the Mac’s sound', recordVoice: 'Record your voice',
+    startTimer: (minutes: number) => `Start a ${minutes}-minute timer`, startStopwatch: 'Start the stopwatch',
+    toggleTimer: 'Pause or resume the timer', cancelTimer: 'Cancel the timer', timerDone: 'Timer done', ready: 'Done',
+    paused: 'Paused', stopwatch: 'Stopwatch', endsAt: (time: string) => `Ends at ${time}`,
+    rounds: '25 min of focus, 5 min off', start: 'Start', togglePomodoro: 'Pause or resume the pomodoro', skip: 'Skip', stopPomodoro: 'Stop the pomodoro',
+    rest: 'Short break', round: (number: number) => `Round ${number} of 4`,
+    remindMe: 'Remind me to…', newReminder: 'New reminder', deleteReminder: 'Delete reminder', cancel: 'Cancel',
+    example: 'call Ana tomorrow at 9', firstExample: 'Call Ana tomorrow at 9', sayIt: 'Write it as you’d say it', sayWhen: 'Add when: tomorrow at 9, in 10 min…',
+    plants: 'Water the plants', plantsAt: 'tomorrow at 9', more: (count: number) => `${count} more`,
+    previousMonth: 'Previous month', nextMonth: 'Next month', weekdays: 'S M T W T F S',
+    cities: { madrid: 'Madrid', tokyo: 'Tokyo', losAngeles: 'Los Angeles' }, sameTime: 'Same time', tomorrow: ', tomorrow', yesterday: ', yesterday',
+  },
+  windows: {
+    settings: 'Settings: choose your pet',
+    pictures: {
+      now: 'What is playing, the volume, the battery, the network and the headphones',
+      focus: 'A pomodoro with 18 minutes and 17 seconds left, focus mode, and a reminder',
+      calendar: 'The month, and the time in Madrid and Tokyo',
+      computer: 'The processor, the memory, the graphics, the disk, and the quick actions',
+    },
+    volume: 'Volume', headphones: 'Headphones', battery: (level: string) => `Battery ${level}`, disconnected: 'Disconnected', connected: 'Connected',
+    pluggedIn: 'Plugged in', onBattery: 'On battery', countdown: 'Countdown', timeIsUp: 'Time is up', focusing: 'Focus',
+    reminder: 'Call the dentist', offline: 'Offline', home: 'Home',
+    meters: { processor: 'Processor', memory: 'Memory', graphics: 'Graphics', disk: 'Disk' },
+  },
+};
+export type Demo = typeof demo;

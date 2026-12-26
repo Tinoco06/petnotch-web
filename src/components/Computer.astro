@@ -1,13 +1,15 @@
 ---
 import Sprite from './Sprite.astro';
 import Words from './Words.astro';
-import { texts } from '../texts';
+import { texts, type Place } from '../texts';
 
-const t = texts.windows.computer;
+const { lang } = Astro.props as Pick<Place, 'lang'>;
+const t = texts[lang].windows.computer;
+const { percent, windows: { meters: names } } = texts[lang].demo;
 // Los mismos datos inventados que la captura del panel.
 const meters = [
-  { name: 'Processor', value: '16%', level: 0.16 }, { name: 'Memory', value: '23.3 GB / 29.8 GB', level: 0.78 },
-  { name: 'Graphics', value: '12%', level: 0.12 }, { name: 'Disk', value: '3%', level: 0.03 },
+  { name: names.processor, value: percent(16), level: 0.16 }, { name: names.memory, value: '23.3 GB / 29.8 GB', level: 0.78 },
+  { name: names.graphics, value: percent(12), level: 0.12 }, { name: names.disk, value: percent(3), level: 0.03 },
 ];
 ---
 

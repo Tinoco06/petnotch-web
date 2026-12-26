@@ -1,6 +1,6 @@
 # La página de Windows
 
-Guía para quien la termine, sea una persona o un agente. La web tiene dos páginas: `/` (Mac) y `/windows/`. Esta es la segunda. Escrita el 2026-12-24.
+Guía para quien la termine, sea una persona o un agente. La web tiene dos páginas, cada una en inglés y en español: `/` (Mac) y `/windows/`. Esta es la segunda. Escrita el 2026-12-24.
 
 **Funciona ya, entera, y se puede publicar como está.** Lo que falta la mejora, y es esto, por orden:
 
@@ -15,7 +15,8 @@ Además de las de [CLAUDE.md](../CLAUDE.md), que valen para las dos páginas:
 - **Solo se enseña lo que la app de Windows hace hoy.** La sección 3 dice qué. Si dudas, manda el código de `windows/` en el repositorio de la app, luego sus documentos y luego esta guía.
 - **No está publicada.** Hasta que lo esté, nada de botones de descarga ni de fechas.
 - **La isla no imita a la de Apple.** Tiene su forma, sus colores y su línea. En Windows no hay notch, y la página no dice que lo haya. Solo el título para buscadores dice "notch-style island", porque así lo busca la gente: lo decidió el usuario el 2026-12-25.
-- **No cambies la de Mac al tocar esta.** Lo que es solo de Windows está en `Island.astro`, `Line.astro`, `Computer.astro`, `lib/island.ts`, `scenes/line.ts`, `scenes/computer.ts` y `texts/windows.ts`. El resto lo usan las dos: si lo cambias, mira ambas.
+- **No cambies la de Mac al tocar esta.** Lo que es solo de Windows está en `Island.astro`, `Line.astro`, `Computer.astro`, `lib/island.ts`, `scenes/line.ts`, `scenes/computer.ts` y `texts/*/windows.ts`. El resto lo usan las dos: si lo cambias, mira ambas.
+- **Lo que cambies en un idioma, cámbialo en el otro.** El inglés está en `src/texts/en` y el español en `src/texts/es`. Una prueba falla si algo se queda sin traducir.
 
 ```bash
 npm install --ignore-scripts
@@ -31,7 +32,9 @@ En un ordenador con Windows, `/` te lleva sola a `/windows/`. Para ver la de Mac
 
 | Archivo | Qué hace |
 | --- | --- |
-| `src/texts/windows.ts` | Todos los textos de la página |
+| `src/texts/en/windows.ts`, `src/texts/es/windows.ts` | Todos los textos de la página |
+| `src/texts/en/demo.ts`, `src/texts/es/demo.ts` | Lo que dice la isla: los textos exactos de `Strings.resx` y `Strings.es.resx` |
+| `src/components/Tray.astro` | La barra de tareas de abajo del hero, que en la de Mac es un Dock |
 | `src/components/Island.astro` | La isla: cómo se ve en cada estado |
 | `src/lib/island.ts` | Qué enseña, cuánto mide y cuándo cambia |
 | `public/windows/panel-*.webp` | Las cuatro páginas del panel abierto |
@@ -78,7 +81,8 @@ Las de ahora están recortadas de `windows/docs/images/panel.png`. Valen, pero t
 - **PNG de 1365 puntos de ancho (3×).** Con 910 (2×) también se aceptan.
 - **Solo el panel:** sin fondo ni sombra, y con las esquinas transparentes. Radio de 28.
 - **Sin mascota.** Apagada en los ajustes: queda la línea, y la web pone encima la que esté elegida, viva.
-- Tema oscuro, acento ámbar (`#F4B04F`), en inglés. Los datos, inventados: nunca los de una persona.
+- Tema oscuro, acento ámbar (`#F4B04F`), en inglés. **Si puedes, también en español:** la página en español enseña hoy las de inglés, y lo dice bajo los botones. Habría que ponerles otro nombre, elegirlas en `Island.astro` y `Try.astro` según el idioma, y quitar esa frase de `try.note`.
+- Los datos, inventados: nunca los de una persona.
 - Carátula plana: fondo `#282E48` y un círculo `#F9E3C2`. Es la misma que usa la web.
 
 El alto puede cambiar si cambia la app: el comando de abajo lo lee de la imagen.
@@ -156,15 +160,16 @@ Está arriba en toda la página. Copia los estados de `IslandStateMachine.cs` y 
 ### Hero
 
 - **Consigue** que se entienda en tres segundos: hay una isla arriba, es útil y vive alguien en ella.
-- Nori vive en la isla. Juegan Milo, Coco, Pipo y Tango.
+- Nori vive en la isla. Juegan Milo, Coco, Pipo y Tango, de pie en la barra de tareas.
+- El fondo es del color de Nori, y la barra, del de su barriga. La de Mac lleva los de Milo: así no se confunden.
 - **Al cargar,** en unos 2,5 s: la isla crece desde un punto, suben las palabras del título, las cuatro llegan corriendo y a Nori se le cae la pelota, que rebota en el título. No se repite al venir de la otra página.
-- **Al pulsar *Mac* o *Windows*** no se ve cambiar de página: la isla se estira hasta ser el notch, rueda la palabra que cambia, la pastilla del botón se desliza, y Nori y Milo vuelan cada uno a su sitio.
+- **Al pulsar *Mac* o *Windows*** no se ve cambiar de página: la isla se estira hasta ser el notch y la barra de tareas se encoge hasta ser el Dock, rueda la palabra que cambia, la pastilla del botón se desliza, y Nori y Milo vuelan cada uno a su sitio.
 - El botón dice *Get it early* y no *Install*, porque no hay instalador.
 
 ### This one works (`Try.astro`)
 
 - **Consigue** que se toque el producto. Las mascotas saltan a un portátil, su pantalla crece hasta ser la página y la isla se abre dentro. En el móvil empieza apaisada y se estira hasta ser la del móvil.
-- El portátil no lleva notch y tiene una barra de tareas con cinco formas de colores nuestros. No pongas logotipos ni iconos de otros.
+- El portátil no lleva notch y tiene una barra de tareas con cinco cosas de las mascotas, dibujadas por nosotros. No pongas logotipos ni iconos de otros.
 - Los seis botones: volumen, auriculares, canción, cargador, cuenta atrás de 10 s y recordatorio. Cada uno usa el texto exacto de la app (`Strings.resx`).
 - **Si añades un botón,** añade su `case` en `Island.show`. Una prueba falla si falta.
 
@@ -244,13 +249,13 @@ Las cuentas ya están resueltas en `lib/counts.ts`, y cómo se usan, en `lib/not
 
 ## 7. El día que salga la 0.1.0
 
-En `src/texts/windows.ts`:
+En `src/texts/en/windows.ts`, y lo mismo en `src/texts/es/windows.ts`:
 
 - [ ] `hero.install`: "Install PetNotch". `hero.needs`: quitar "and still being tested".
 - [ ] `install.title`: "Install it in about a minute". Los pasos, a tres: descargar `PetNotch-Setup-x64.exe` de [Releases](https://github.com/Tinoco06/PetNotch/releases?q=windows&expanded=true), abrirlo, y "Look up. It’s already there."
 - [ ] **Decir que Windows avisará,** porque el instalador no está firmado, y enlazar a [cómo comprobarlo](https://github.com/Tinoco06/PetNotch/blob/main/windows/docs/TROUBLESHOOTING.md#windows-says-that-it-protected-your-pc). No lo escondas: quien no se lo espera, se va.
 - [ ] `questions`: quitar "When will there be a download?" y cambiar cómo se quita: desde **Installed apps**, en los ajustes de Windows.
-- [ ] Preguntar a Tinoco06 si cambia también la pregunta sobre Windows de `src/texts/mac.ts`, que dice "It isn’t out yet".
+- [ ] Preguntar a Tinoco06 si cambia también la pregunta sobre Windows de `src/texts/en/mac.ts` y `es/mac.ts`, que dice "It isn’t out yet".
 
 ## 8. Antes de darla por buena
 

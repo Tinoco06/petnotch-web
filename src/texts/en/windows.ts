@@ -1,4 +1,4 @@
-import { links } from './links';
+import { links, pages } from '../links.ts';
 
 /** La página de Windows. Los datos salen de los documentos de `windows/`: si allí cambian, aquí también. */
 export const windows = {
@@ -11,7 +11,7 @@ export const windows = {
     text: ['Music, volume, timers and reminders on an island at the top of your screen.', 'And someone who lives in it.'],
     install: 'Get it early',
     more: 'Try it here',
-    needs: 'Free and open source. For Windows 11, and still being tested.',
+    needs: 'Free and open source. For Windows 11, and still being tested.',
     scene: 'Milo, Coco, Pipo and Tango playing with a ball. Nori watches from the island.',
   },
   try: {
@@ -81,7 +81,7 @@ export const windows = {
     ],
     copy: 'Copy', copied: 'Copied',
     needs: 'You need Windows 11, 64-bit.',
-    notes: [{ text: 'Is PowerShell stopping you? Here’s the guide.', to: links.build }, { text: 'On a Mac? That version is out.', to: links.mac }],
+    notes: [{ text: 'Is PowerShell stopping you? Here’s the guide.', to: links.build }, { text: 'On a Mac? That version is out.', to: pages.en.mac }],
   },
   questions: {
     title: 'Questions',
@@ -93,7 +93,7 @@ export const windows = {
       { q: 'Will it slow my computer down?', a: 'At rest it takes under 0.1% of the processor and about 40 MB of memory. While nothing moves, nothing is drawn.', link: { text: 'Here are the measurements', to: links.measures } },
       { q: 'What can it see?', a: 'The volume, the song that’s playing, the battery, the name of your network and your Bluetooth devices. None of that leaves your computer.' },
       { q: 'Will it get in the way?', a: 'It never takes the focus from what you’re doing, and it hides when something is in full screen. You can change its size and place, or move it to another monitor.' },
-      { q: 'Is it the same as the one for Mac?', a: 'Same idea and same five pets, but two different apps. This one floats, and also shows the volume, your devices and how your computer is doing. The one for Mac lives around the camera, records the screen and tells you when a task ends.', link: { text: 'Have a look', to: links.mac } },
+      { q: 'Is it the same as the one for Mac?', a: 'Same idea and same five pets, but two different apps. This one floats, and also shows the volume, your devices and how your computer is doing. The one for Mac lives around the camera, records the screen and tells you when a task ends.', link: { text: 'Have a look', to: pages.en.mac } },
       { q: 'Can I draw my own pet?', a: 'Yes, and it takes no code: a folder with its pictures and a small file that describes them. The format is the same as on a Mac.', link: { text: 'Here’s how', to: links.petPacks } },
       { q: 'How do I remove it?', a: 'Right-click the island, choose Exit, and delete the folder you downloaded. Its settings are in there too.' },
     ],

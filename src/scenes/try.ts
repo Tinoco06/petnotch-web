@@ -3,7 +3,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Playground, type Lid } from '../lib/playground';
 import { Sprite } from '../lib/sprite';
 import { whileVisible } from '../lib/ticker';
-import { texts } from '../texts';
 import { nudge } from './hero';
 import { $, $$, cast, companion, front, moves, onMove } from './stage';
 
@@ -19,10 +18,10 @@ export function tryIt() {
 
   // En Mac, el botón de grabar es también el de parar.
   $('.top').addEventListener('recording', (event) => {
-    const isOn = (event as CustomEvent<boolean>).detail, { text, stop } = texts.mac.try.actions[5];
-    const recorder = $('[data-do="record"]', demo);
+    const isOn = (event as CustomEvent<boolean>).detail, recorder = $('[data-do="record"]', demo), label = $('span', recorder);
+    recorder.dataset.start ??= label.textContent!;
     recorder.classList.toggle('on', isOn);
-    $('span', recorder).textContent = isOn ? stop : text;
+    label.textContent = (isOn ? recorder.dataset.stop : recorder.dataset.start)!;
   });
 
   const copy = new Sprite(companion.pet, $('.mini-pet .sprite'));

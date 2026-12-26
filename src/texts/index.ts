@@ -1,27 +1,21 @@
-import { mac } from './mac';
-import { windows } from './windows';
+import { demo as demoEn } from './en/demo.ts';
+import { mac as macEn } from './en/mac.ts';
+import { shared as sharedEn } from './en/shared.ts';
+import { windows as windowsEn } from './en/windows.ts';
+import { demo as demoEs } from './es/demo.ts';
+import { mac as macEs } from './es/mac.ts';
+import { shared as sharedEs } from './es/shared.ts';
+import { windows as windowsEs } from './es/windows.ts';
 
-/** Todo lo que se lee en la web. Lo que promete, lo hace la app de ese sistema. */
-export const texts = { mac, windows };
-export type Os = keyof typeof texts;
-export { links } from './links';
-
-/** Lo que dicen las dos. */
-export const shared = {
-  menu: { does: 'What it does', pets: 'Pets', questions: 'Questions', github: 'GitHub', install: 'Install', label: 'Main menu', system: 'Your system', mac: 'Mac', windows: 'Windows' },
-  moveIn: 'Move in',
-  lines: {
-    milo: 'A cat that naps between one game and the next.',
-    coco: 'A dalmatian that never gets tired of the ball.',
-    pipo: 'A penguin with a scarf, and quite a kick.',
-    nori: 'A seal pup that slides on its belly when nobody is looking.',
-    tango: 'A crab that dances with its claws up.',
-  },
-  footer: { night: 'Good night', made: 'Made by', art: 'Nori, Tango and the Windows version, by', license: 'MIT license' },
-} as const;
-
-/** Quién vive arriba en cada sistema, y quiénes juegan abajo. */
-export const homes = {
-  mac: { lives: 'milo', plays: ['nori', 'coco', 'pipo', 'tango'] },
-  windows: { lives: 'nori', plays: ['milo', 'coco', 'pipo', 'tango'] },
-} as const;
+/** Todo lo que se lee en la web, en sus dos idiomas. Lo que promete, lo hace la app de ese sistema. */
+export const texts = {
+  en: { mac: macEn, windows: windowsEn, shared: sharedEn, demo: demoEn },
+  es: { mac: macEs, windows: windowsEs, shared: sharedEs, demo: demoEs },
+};
+export type Lang = keyof typeof texts;
+export type Os = 'mac' | 'windows';
+/** Qué página es: lo que reciben casi todas las secciones. */
+export interface Place { lang: Lang; os: Os }
+export const langs: Lang[] = ['en', 'es'];
+export { homes } from './homes.ts';
+export { links, pages } from './links.ts';

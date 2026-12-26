@@ -1,3 +1,4 @@
+import { say } from '../lib/say';
 import { Sprite } from '../lib/sprite';
 import { whileVisible } from '../lib/ticker';
 import { $, $$, moves, standIn } from './stage';
@@ -31,7 +32,7 @@ export function computer() {
     for (const { bar, text, usual, swing } of meters) {
       const load = Math.max(1, Math.round(usual + (Math.random() - 0.4) * swing));
       bar.style.setProperty('--level', String(load / 100));
-      text.textContent = `${load}%`;
+      text.textContent = say.percent(load);
     }
   });
   const arrive = new IntersectionObserver(([entry]) => {

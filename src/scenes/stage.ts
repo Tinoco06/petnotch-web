@@ -8,7 +8,8 @@ import { EdgeLight } from '../lib/light';
 import { Notch } from '../lib/notch';
 import type { PetId, Sprite } from '../lib/sprite';
 import { start } from '../lib/ticker';
-import { homes, type Os } from '../texts';
+import type { Os } from '../texts';
+import { homes } from '../texts/homes';
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 

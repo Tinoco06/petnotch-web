@@ -1,8 +1,9 @@
 ---
 import Words from './Words.astro';
-import { texts } from '../texts';
+import { texts, type Place } from '../texts';
 
-const t = texts.mac.charge;
+const { lang } = Astro.props as Pick<Place, 'lang'>;
+const t = texts[lang].mac.charge;
 ---
 
 <section class="charge" id="what-it-does">

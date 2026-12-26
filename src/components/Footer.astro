@@ -2,10 +2,10 @@
 import Ball from './Ball.astro';
 import Sprite from './Sprite.astro';
 import Words from './Words.astro';
-import { homes, links, shared, texts, type Os } from '../texts';
+import { homes, links, texts, type Place } from '../texts';
 
-const { os } = Astro.props as { os: Os };
-const t = shared.footer;
+const { lang, os } = Astro.props as Place;
+const t = texts[lang].shared.footer;
 // Una estrella es un píxel. Posiciones en tanto por ciento.
 const stars = [[6, 24], [13, 50], [19, 13], [25, 36], [33, 17], [64, 12], [76, 27], [82, 11], [88, 44], [95, 22]];
 ---
@@ -14,9 +14,9 @@ const stars = [[6, 24], [13, 50], [19, 13], [25, 36], [33, 17], [64, 12], [76, 2
   <div class="night">
     {stars.map(([x, y], i) => <i style={`left:${x}%;top:${y}%;--n:${(i * 7) % 10}`}></i>)}
     <p class="bye words"><Words text={t.night} /></p>
-    <p class="go"><a class="button" href="#install">{texts[os].hero.install}</a></p>
+    <p class="go"><a class="button" href="#install">{texts[lang][os].hero.install}</a></p>
     <!-- Las mismas del principio, en su mismo sitio. -->
-    <div class="beds" role="img" aria-label={texts[os].footer.scene}>
+    <div class="beds" role="img" aria-label={texts[lang][os].footer.scene}>
       {homes[os].plays.map((id) => <Sprite pet={id} clip="sleep" frame={2} />)}
       <Ball />
     </div>

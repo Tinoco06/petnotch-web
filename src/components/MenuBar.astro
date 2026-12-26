@@ -1,14 +1,15 @@
 ---
-import { links, shared, type Os } from '../texts';
+import Language from './Language.astro';
+import { links, pages, texts, type Place } from '../texts';
 
-const { os } = Astro.props as { os: Os };
-const t = shared.menu;
+const { lang, os } = Astro.props as Place;
+const t = texts[lang].shared.menu;
 ---
 
 <!-- La barra de menús de un Mac, con el notch en medio. En Windows, más alta: ahí flota la isla. Se va al bajar. -->
 <header>
   <nav aria-label={t.label}>
-    <a class="name" href={links[os]}>PetNotch</a>
+    <a class="name" href={pages[lang][os]}>PetNotch</a>
     <a href="#what-it-does">{t.does}</a>
     <a href="#pets">{t.pets}</a>
     <a href="#questions">{t.questions}</a>
@@ -16,23 +17,26 @@ const t = shared.menu;
   <div>
     <a href={links.repo}>{t.github}</a>
     <a class="install" href="#install">{t.install}</a>
+    <Language lang={lang} os={os} />
   </div>
 </header>
 
 <style>
   header { position: absolute; z-index: 5; inset: 0 0 auto; height: var(--bar); display: flex; justify-content: space-between; padding: 0 calc(var(--gutter) - 10px); font-size: 13px; font-weight: 500; line-height: var(--bar); }
   nav, div { display: flex; }
-  nav { view-transition-name: menu; }
+  /* En un Mac es una franja. En Windows no hay: la isla flota sobre el fondo. */
+  :global([data-os='mac']) header { background: var(--white); }
+  header > nav { view-transition-name: menu; }
   div { view-transition-name: menu-more; }
   :global(.moves:not(.seen)) header { animation: appear 700ms ease 900ms backwards; }
-  a { padding: 0 10px; text-decoration: none; border-radius: 5px; }
-  a:focus-visible { outline-offset: -3px; }
+  header > * > a { padding: 0 10px; text-decoration: none; border-radius: 5px; }
+  header > * > a:focus-visible { outline-offset: -3px; }
   .name { font-weight: 750; }
   .install { font-weight: 650; }
-  @media (hover: hover) and (pointer: fine) { a:hover { text-decoration: underline 2px; text-underline-offset: 5px; } }
+  @media (hover: hover) and (pointer: fine) { header > * > a:hover { text-decoration: underline 2px; text-underline-offset: 5px; } }
 
   /* Hasta donde quepan a los lados del notch. */
-  @media (max-width: 959px) { nav a:not(.name), div a:not(.install) { display: none; } }
-  /* En un móvil estrecho, ese lado es de la mascota. El botón de instalar está justo debajo. */
-  @media (max-width: 374px) { :global([data-os='mac']) .install { display: none; } }
+  @media (max-width: 959px) { header > nav > a:not(.name), header > div > a:not(.install) { display: none; } }
+  /* En un móvil ese lado es de la mascota y del idioma. El botón de instalar está justo debajo. */
+  @media (max-width: 639px) { .install { display: none; } }
 </style>

@@ -1,0 +1,10 @@
+---
+import Pixels from './Pixels.astro';
+
+// Cosas de las mascotas: las que habría en su Dock, o en su barra de tareas.
+const apps = [['ball', '#fff'], ['paw', '#eea35c'], ['fish', '#4ac1c0'], ['note', '#f3927b'], ['bone', '#8fabc7']] as const;
+/** `named`: al pasar de Mac a Windows, cada una viaja a su sitio. Solo en un lugar de la página: un nombre repetido anula el viaje. */
+const { size = 3, named = false } = Astro.props as { size?: number; named?: boolean };
+---
+
+{apps.map(([name, ground]) => <i class="app" style={`background:${ground}${named ? `;view-transition-name:app-${name}` : ''}`}><Pixels name={name} size={name === 'ball' ? size + 1 : size} /></i>)}

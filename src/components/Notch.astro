@@ -1,7 +1,10 @@
 ---
 import Icon from './Icon.astro';
 import Sprite from './Sprite.astro';
+import { texts, type Place } from '../texts';
 
+const { lang } = Astro.props as Pick<Place, 'lang'>;
+const { demo } = texts[lang], t = demo.mac;
 const minutes = [5, 10, 25, 45];
 // Lo que puede salir en las alas y en la línea. Se enseña uno cada vez.
 const icons = ['battery', 'bolt', 'timer', 'target', 'stopwatch', 'bell', 'record', 'check', 'failed', 'hand'] as const;
@@ -10,52 +13,52 @@ const icons = ['battery', 'bolt', 'timer', 'target', 'stopwatch', 'bell', 'recor
 <!-- Es el producto y a la vez lo que manda en la página: ver notch.ts. Las medidas, de DesignTokens.swift.
      Va en una capa aparte porque a mitad de página se mete en la pantalla del MacBook: ver scenes/try.ts. -->
 <div class="top">
-<section class="notch" data-phase="rest" data-icon="battery" aria-label="PetNotch, working">
+<section class="notch" data-phase="rest" data-icon="battery" aria-label={demo.label}>
   <div class="inside">
     <i class="camera"></i>
     <div class="wings">
       <span class="lead">{icons.map((name) => <Icon name={name} size={19} />)}</span>
-      <span class="trail" data-t="wing">78%</span>
+      <span class="trail" data-t="wing">{demo.percent(78)}</span>
     </div>
     <div class="low line"><span class="slot">{icons.map((name) => <Icon name={name} size={16} />)}<i class="art" data-t="cover"></i></span><b data-t="line"></b><span data-t="detail"></span></div>
-    <div class="low peek"><Icon name="battery" size={18} /><span data-t="peek">78% · 6 h 20 min left</span></div>
+    <div class="low peek"><Icon name="battery" size={18} /><span data-t="peek">{t.batteryShort}</span></div>
 
     <div class="panel" inert>
       <div class="head">
-        <button type="button" data-page="now" aria-label="Now"><Icon name="house" /></button>
-        <button type="button" data-page="focus" aria-label="Focus"><Icon name="target" /></button>
-        <button type="button" data-page="calendar" aria-label="Calendar"><Icon name="calendar" /></button>
-        <button type="button" class="moon" data-act="moon" aria-label="Focus mode" aria-pressed="false"><Icon name="moon" /></button>
-        <button type="button" data-act="settings" aria-label="Settings: choose your pet"><Icon name="gear" /></button>
+        <button type="button" data-page="now" aria-label={demo.now}><Icon name="house" /></button>
+        <button type="button" data-page="focus" aria-label={demo.focus}><Icon name="target" /></button>
+        <button type="button" data-page="calendar" aria-label={demo.calendar}><Icon name="calendar" /></button>
+        <button type="button" class="moon" data-act="moon" aria-label={t.focusMode} aria-pressed="false"><Icon name="moon" /></button>
+        <button type="button" data-act="settings" aria-label={t.settings}><Icon name="gear" /></button>
       </div>
 
       <div class="page on" data-of="now">
         <div class="card" data-card="task" hidden>
           <span class="kind"><Icon name="check" class="green" /><Icon name="failed" class="red" /><Icon name="hand" class="orange" /></span>
-          <p><b class="small" data-t="task"></b><small>Just now</small></p>
-          <button type="button" class="pill" data-act="go">Go</button>
-          <button type="button" class="pill round" data-act="clear" aria-label="Clear alerts"><Icon name="close" /></button>
+          <p><b class="small" data-t="task"></b><small>{t.justNow}</small></p>
+          <button type="button" class="pill" data-act="go">{t.go}</button>
+          <button type="button" class="pill round" data-act="clear" aria-label={t.clear}><Icon name="close" /></button>
         </div>
         <div class="card">
           <span class="art" data-t="art"></span>
           <p><b class="small" data-t="song">Clair de lune</b><small data-t="artist">Claude Debussy</small></p>
-          <button type="button" class="pill round" data-act="back" aria-label="Previous song"><Icon name="back" /></button>
-          <button type="button" class="pill round" data-act="toggle" aria-label="Pause"><Icon name="pause" /><Icon name="play" /></button>
-          <button type="button" class="pill round" data-act="forward" aria-label="Next song"><Icon name="forward" /></button>
+          <button type="button" class="pill round" data-act="back" aria-label={t.previousSong}><Icon name="back" /></button>
+          <button type="button" class="pill round" data-act="toggle" aria-label={t.pause}><Icon name="pause" /><Icon name="play" /></button>
+          <button type="button" class="pill round" data-act="forward" aria-label={t.nextSong}><Icon name="forward" /></button>
         </div>
         <div class="card">
           <span class="kind"><Icon name="battery" /></span>
-          <p><b>78%</b><small data-t="power">On battery · 6 h 20 min left</small></p>
+          <p><b>{demo.percent(78)}</b><small data-t="power">{t.battery}</small></p>
         </div>
         <div class="card">
           <span class="kind red"><Icon name="record" /></span>
-          <p><b data-t="record" class="small">Screen recording</b><small data-t="sound">With the Mac’s sound</small></p>
+          <p><b data-t="record" class="small">{t.recording}</b><small data-t="sound">{t.macSound}</small></p>
           <span class="group" data-when="record-idle">
-            <button type="button" class="pill disc" data-act="speaker" aria-label="Record the Mac’s sound" aria-pressed="true"><Icon name="speaker" /></button>
-            <button type="button" class="pill disc" data-act="mic" aria-label="Record your voice" aria-pressed="false"><Icon name="mic" /></button>
-            <button type="button" class="pill" data-act="record">Record</button>
+            <button type="button" class="pill disc" data-act="speaker" aria-label={t.recordSound} aria-pressed="true"><Icon name="speaker" /></button>
+            <button type="button" class="pill disc" data-act="mic" aria-label={t.recordVoice} aria-pressed="false"><Icon name="mic" /></button>
+            <button type="button" class="pill" data-act="record">{t.record}</button>
           </span>
-          <button type="button" class="pill" data-act="record" data-when="record-on" hidden><Icon name="stop" class="red" />Stop</button>
+          <button type="button" class="pill" data-act="record" data-when="record-on" hidden><Icon name="stop" class="red" />{t.stop}</button>
         </div>
       </div>
 
@@ -63,45 +66,45 @@ const icons = ['battery', 'bolt', 'timer', 'target', 'stopwatch', 'bell', 'recor
         <div class="card">
           <span class="kind orange"><Icon name="timer" /></span>
           <div class="pills" data-when="timer-idle">
-            {minutes.map((m) => <button type="button" class="pill wide" data-act="timer" data-minutes={m} aria-label={`Start a ${m}-minute timer`}>{m} min</button>)}
-            <button type="button" class="pill round" data-act="stopwatch" aria-label="Start the stopwatch"><Icon name="stopwatch" /></button>
+            {minutes.map((m) => <button type="button" class="pill wide" data-act="timer" data-minutes={m} aria-label={t.startTimer(m)}>{m} min</button>)}
+            <button type="button" class="pill round" data-act="stopwatch" aria-label={t.startStopwatch}><Icon name="stopwatch" /></button>
           </div>
           <p data-when="timer-on" hidden><b data-t="timer"></b><small data-t="timer-detail"></small></p>
           <span class="group" data-when="timer-on" hidden>
             <button type="button" class="pill" data-act="more" data-when="timer-down">+5 min</button>
-            <button type="button" class="pill round" data-act="pause-timer" aria-label="Pause or resume the timer"><Icon name="pause" /><Icon name="play" /></button>
-            <button type="button" class="pill round" data-act="cancel-timer" aria-label="Cancel the timer"><Icon name="close" /></button>
+            <button type="button" class="pill round" data-act="pause-timer" aria-label={t.toggleTimer}><Icon name="pause" /><Icon name="play" /></button>
+            <button type="button" class="pill round" data-act="cancel-timer" aria-label={t.cancelTimer}><Icon name="close" /></button>
           </span>
         </div>
         <div class="card">
           <span class="kind orange"><Icon name="target" /></span>
-          <p><b data-t="pomodoro">Pomodoro</b><small data-t="round">25 min of focus, 5 min off</small></p>
-          <button type="button" class="pill" data-act="pomodoro" data-when="pomodoro-idle">Start</button>
+          <p><b data-t="pomodoro">Pomodoro</b><small data-t="round">{t.rounds}</small></p>
+          <button type="button" class="pill" data-act="pomodoro" data-when="pomodoro-idle">{t.start}</button>
           <span class="group" data-when="pomodoro-on" hidden>
-            <button type="button" class="pill round" data-act="pause-pomodoro" aria-label="Pause or resume the pomodoro"><Icon name="pause" /><Icon name="play" /></button>
-            <button type="button" class="pill round" data-act="skip" aria-label="Skip"><Icon name="skip" /></button>
-            <button type="button" class="pill round" data-act="cancel-pomodoro" aria-label="Stop the pomodoro"><Icon name="close" /></button>
+            <button type="button" class="pill round" data-act="pause-pomodoro" aria-label={t.togglePomodoro}><Icon name="pause" /><Icon name="play" /></button>
+            <button type="button" class="pill round" data-act="skip" aria-label={t.skip}><Icon name="skip" /></button>
+            <button type="button" class="pill round" data-act="cancel-pomodoro" aria-label={t.stopPomodoro}><Icon name="close" /></button>
           </span>
         </div>
         <div class="card">
           <span class="kind yellow"><Icon name="bell" /></span>
           <p data-when="remind-idle"><b class="small" data-t="reminder"></b><small data-t="when"></small></p>
           <span class="group" data-when="remind-idle">
-            <button type="button" class="pill round" data-act="remind" aria-label="New reminder"><Icon name="plus" /></button>
-            <button type="button" class="pill round" data-act="forget" aria-label="Delete reminder"><Icon name="close" /></button>
+            <button type="button" class="pill round" data-act="remind" aria-label={t.newReminder}><Icon name="plus" /></button>
+            <button type="button" class="pill round" data-act="forget" aria-label={t.deleteReminder}><Icon name="close" /></button>
           </span>
           <form data-when="remind-on" hidden>
-            <input type="text" maxlength="80" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="call Ana tomorrow at 9" aria-label="Remind me to…" />
-            <small class="yellow" data-t="understood">Write it as you’d say it</small>
+            <input type="text" maxlength="80" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder={t.example} aria-label={t.remindMe} />
+            <small class="yellow" data-t="understood">{t.sayIt}</small>
           </form>
-          <button type="button" class="pill round" data-act="forget-draft" data-when="remind-on" aria-label="Cancel" hidden><Icon name="close" /></button>
+          <button type="button" class="pill round" data-act="forget-draft" data-when="remind-on" aria-label={t.cancel} hidden><Icon name="close" /></button>
         </div>
       </div>
 
       <div class="page" data-of="calendar">
         <div class="card tall">
           <div class="month">
-            <div class="title"><b data-t="month"></b><button type="button" data-act="month-back" aria-label="Previous month"><Icon name="left" /></button><button type="button" data-act="month-next" aria-label="Next month"><Icon name="right" /></button></div>
+            <div class="title"><b data-t="month"></b><button type="button" data-act="month-back" aria-label={t.previousMonth}><Icon name="left" /></button><button type="button" data-act="month-next" aria-label={t.nextMonth}><Icon name="right" /></button></div>
             <div class="days" data-t="days"></div>
           </div>
           <div class="clocks" data-t="clocks"></div>
@@ -109,7 +112,7 @@ const icons = ['battery', 'bolt', 'timer', 'target', 'stopwatch', 'bell', 'recor
       </div>
     </div>
   </div>
-  <button type="button" class="open" aria-label="Open the panel" aria-expanded="false"></button>
+  <button type="button" class="open" aria-label={demo.open} aria-expanded="false"></button>
 </section>
 <div class="beside pet-box" style="view-transition-name:pet-milo" aria-hidden="true"><Sprite pet="milo" clip="idle" /></div>
 </div>

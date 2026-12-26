@@ -1,43 +1,43 @@
 ---
 import Icon from './Icon.astro';
 import Sprite from './Sprite.astro';
+import { texts, type Place } from '../texts';
 
+const { lang } = Astro.props as Pick<Place, 'lang'>;
+const { demo } = texts[lang], t = demo.windows;
 const icons = ['speaker', 'bluetooth', 'bolt', 'battery', 'note', 'clock', 'bell', 'wifi', 'offline'] as const;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Capturas de la app: ver docs/WINDOWS.md. El alto, en puntos, es el de `pages` en island.ts.
 const pages = [
-  { id: 'now', name: 'Now', tall: 632, alt: 'What is playing, the volume, the battery, the network and the headphones' },
-  { id: 'focus', name: 'Focus', tall: 784, alt: 'A pomodoro with 18 minutes and 17 seconds left, focus mode, and a reminder' },
-  { id: 'calendar', name: 'Calendar', tall: 612, alt: 'The month, and the time in Madrid and Tokyo' },
-  { id: 'computer', name: 'Computer', tall: 808, alt: 'The processor, the memory, the graphics, the disk, and the quick actions' },
-];
+  { id: 'now', tall: 632 }, { id: 'focus', tall: 784 }, { id: 'calendar', tall: 612 }, { id: 'computer', tall: 808 },
+] as const;
 ---
 
 <!-- La isla de Windows: una píldora que flota, con la mascota dentro, de pie sobre la línea. Ver island.ts. -->
 <div class="top">
-<section class="island" data-phase="rest" data-icon="note" aria-label="PetNotch, working">
+<section class="island" data-phase="rest" data-icon="note" aria-label={demo.label}>
   <div class="inside">
     <i class="line"><i></i></i>
     <div class="beside pet-box" style="view-transition-name:pet-nori" aria-hidden="true"><Sprite pet="nori" clip="idle" /></div>
 
-    <div class="face" data-face="rest"><b data-t="clock">10:42 AM</b></div>
+    <div class="face" data-face="rest"><b data-t="clock">{demo.clock}</b></div>
     <div class="face" data-face="notice">
       <span class="slot">{icons.map((name) => <Icon name={name} />)}</span><b data-t="title"></b><span class="dim" data-t="detail"></span>
     </div>
     <div class="face" data-face="preview">
       <div class="row song"><i class="art"></i><p><b data-t="song"></b><small data-t="artist"></small></p><Icon name="pause" /><Icon name="forward" /></div>
-      <div class="row time"><b data-t="time">10:42 AM</b><span class="dim" data-t="date"></span></div>
-      <div class="row glances"><Icon name="speaker" size={13} /><small data-t="volume">40%</small><Icon name="battery" size={14} /><small>64%</small><Icon name="wifi" size={13} /><small>Home</small></div>
+      <div class="row time"><b data-t="time">{demo.clock}</b><span class="dim" data-t="date"></span></div>
+      <div class="row glances"><Icon name="speaker" size={13} /><small data-t="volume">{demo.percent(40)}</small><Icon name="battery" size={14} /><small>{demo.percent(64)}</small><Icon name="wifi" size={13} /><small>{t.home}</small></div>
     </div>
 
     <div class="panel" inert>
-      {pages.map(({ id, tall, alt }) => <img class:list={{ on: id === 'now' }} data-of={id} src={`${base}/windows/panel-${id}.webp`} width="910" height={tall} alt={alt} decoding="async" />)}
-      {pages.map(({ id, name }, i) => <button type="button" data-page={id} style={`--x:${272 + i * 30}`} aria-label={name}></button>)}
-      <button type="button" data-act="settings" style="--x:401" aria-label="Settings: choose your pet"></button>
-      <button type="button" data-act="minimize" style="--x:431" aria-label="Close the panel"></button>
+      {pages.map(({ id, tall }) => <img class:list={{ on: id === 'now' }} data-of={id} src={`${base}/windows/panel-${id}.webp`} width="910" height={tall} alt={t.pictures[id]} decoding="async" />)}
+      {pages.map(({ id }, i) => <button type="button" data-page={id} style={`--x:${272 + i * 30}`} aria-label={demo[id]}></button>)}
+      <button type="button" data-act="settings" style="--x:401" aria-label={t.settings}></button>
+      <button type="button" data-act="minimize" style="--x:431" aria-label={demo.close}></button>
     </div>
   </div>
-  <button type="button" class="open" aria-label="Open the panel" aria-expanded="false"></button>
+  <button type="button" class="open" aria-label={demo.open} aria-expanded="false"></button>
 </section>
 </div>
 <p class="sr" role="status" data-t="spoken"></p>

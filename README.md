@@ -2,11 +2,11 @@
 
 The website of [PetNotch](https://github.com/Tinoco06/PetNotch): **[petnotch.site](https://petnotch.site)**. Still being reviewed.
 
-It has two pages, one for each app: `/` for the Mac, with a notch that works, and `/windows/`, with a floating island that works too. Whoever comes from Windows lands on theirs.
+It has two pages, one for each app: `/` for the Mac, with a notch that works, and `/windows/`, with a floating island that works too. Whoever comes from Windows lands on theirs. Both are also in Spanish, at `/es/` and `/es/windows/`, and the texts of each language live in `src/texts`.
 
 ```bash
 npm install --ignore-scripts
-npm run dev                # http://localhost:4321/?mac and /windows/
+npm run dev                # http://localhost:4321/?mac, /windows/ and the same under /es/
 npm run check && npm test  # types, and the rules that can be checked alone
 npm run build              # static files in dist/
 npm run pets               # copies the pet art from the app's repository, ../project_island by default

@@ -1,10 +1,11 @@
-// Dibuja lo que se ve al compartir la web y los iconos: public/share.png, share-windows.png, icon-96.png, apple-touch-icon.png y favicon.ico.
+// Dibuja lo que se ve al compartir cada página, en sus dos idiomas, y los iconos: public/share*.png, icon-96.png, apple-touch-icon.png y favicon.ico.
 // Uso: npm run share   (hace falta Google Chrome, y un Mac para que la letra sea San Francisco)
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
+import { drawings } from '../src/data/drawings.ts';
 
 const root = new URL('..', import.meta.url).pathname, open = join(root, 'public');
 const chrome = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -22,16 +23,29 @@ const eye = `<svg width="40" height="48" viewBox="0 0 5 6" shape-rendering="cris
 
 // La silueta del notch: arriba, dos curvas hacia fuera; abajo, dos esquinas redondas.
 const notch = `<b class="edge"></b><b class="notch"><svg width="542" height="92"><path d="M0 0a11 11 0 0 1 11 11v54a27 27 0 0 0 27 27h466a27 27 0 0 0 27-27V11a11 11 0 0 1 11-11z"/></svg><u></u><span>${eye}${eye}</span></b>`;
-const island = `<b class="island">${sprite('nori', 'idle', 4.5, 'position:absolute;left:34px;bottom:24px')}<em>10:42 AM</em><s><s></s></s></b>`;
-const cards = {
-  'share.png': { top: notch, line: 'A pet for your MacBook’s notch', cast: [['nori', 'sit'], ['coco', 'idle'], ['milo', 'idle'], ['pipo', 'idle'], ['tango', 'idle']] },
-  'share-windows.png': { top: island, line: 'A small island with a pet in it, for Windows', cast: [['milo', 'idle'], ['coco', 'idle'], ['pipo', 'idle'], ['tango', 'idle']] },
+const island = (time) => `<b class="island">${sprite('nori', 'idle', 4.5, 'position:absolute;left:34px;bottom:24px')}<em>${time}</em><s><s></s></s></b>`;
+/** Lo de abajo, como en la página: el Dock de un Mac o la barra de tareas de Windows. */
+const pixels = (name, size) => {
+  const { art, ink } = drawings[name], rows = art.trim().split('\n').map((row) => row.trim());
+  const dots = rows.flatMap((row, y) => [...row].map((letter, x) => (ink[letter] ? `<path fill="${ink[letter]}" d="M${x} ${y}h1v1h-1z"/>` : ''))).join('');
+  return `<svg width="${rows[0].length * size}" height="${rows.length * size}" viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges">${dots}</svg>`;
 };
-const page = ({ top, line, cast }) => `<!doctype html><meta charset="utf-8"><style>
+const apps = [['ball', '#fff', 5], ['paw', '#eea35c', 4], ['fish', '#4ac1c0', 4], ['note', '#f3927b', 4], ['bone', '#8fabc7', 4]].map(([name, ground, size]) => `<q style="background:${ground}">${pixels(name, size)}</q>`).join('');
+
+const onMac = { sky: '#f9e3c2', ground: '#f2b573', tray: 'inset:10px auto 10px 50%;width:334px;translate:-50% 0;border-radius:22px;background:#fdf3e2', top: notch, cast: [['nori', 'sit'], ['coco', 'idle'], ['milo', 'idle'], ['pipo', 'idle'], ['tango', 'idle']] };
+const onWindows = { sky: '#a0bad1', ground: '#e8f1f7', tray: 'inset:0', cast: [['milo', 'idle'], ['coco', 'idle'], ['pipo', 'idle'], ['tango', 'idle']] };
+const cards = {
+  'share.png': { ...onMac, line: 'A pet for your MacBook’s notch' },
+  'share-es.png': { ...onMac, line: 'Una mascota para tu notch' },
+  'share-windows.png': { ...onWindows, top: island('10:42 AM'), line: 'A small island with a pet in it, for Windows' },
+  'share-windows-es.png': { ...onWindows, top: island('10:42 a.m.'), line: 'Una isla con mascota, para Windows' },
+};
+const page = ({ sky, ground, tray, top, line, cast }) => `<!doctype html><meta charset="utf-8"><style>
   * { margin: 0; box-sizing: border-box; }
-  body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #fff; color: #282e48; font-family: system-ui; text-align: center; }
-  .edge { position: absolute; inset: 0 0 auto; height: 20px; background: #000; }
-  .notch { position: absolute; top: 20px; left: 50%; width: 542px; height: 92px; translate: -50% 0; }
+  body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: ${sky}; color: #282e48; font-family: system-ui; text-align: center; }
+  /* La barra de menús, con el notch colgando. */
+  .edge { position: absolute; inset: 0 0 auto; height: 92px; background: #fff; }
+  .notch { position: absolute; top: 0; left: 50%; width: 542px; height: 92px; translate: -50% 0; }
   .notch > svg { position: absolute; inset: 0; }
   .notch u { position: absolute; top: 30px; left: 259px; width: 24px; height: 24px; border: 5px solid #10141f; border-radius: 50%; background: #1b2440; }
   .notch span { position: absolute; top: 18px; left: 337px; display: flex; gap: 15px; }
@@ -39,12 +53,14 @@ const page = ({ top, line, cast }) => `<!doctype html><meta charset="utf-8"><sty
   .island em { position: absolute; right: 46px; top: 32px; color: #f1f4f7; font: 600 40px/1.2 system-ui; font-variant-numeric: tabular-nums; }
   .island > s { position: absolute; left: 42px; right: 42px; bottom: 18px; height: 6px; border-radius: 3px; background: #5a5f66; }
   .island s s { display: block; width: 58%; height: 6px; border-radius: 3px; background: #f4b04f; }
-  h1 { position: absolute; top: 164px; left: 0; right: 0; display: flex; align-items: baseline; justify-content: center; gap: 9px; font-size: 158px; font-weight: 700; line-height: 1; letter-spacing: -0.036em; }
+  h1 { position: absolute; top: 158px; left: 0; right: 0; display: flex; align-items: baseline; justify-content: center; gap: 9px; font-size: 158px; font-weight: 700; line-height: 1; letter-spacing: -0.036em; }
   h1 svg { translate: 0 -1px; }
-  p { position: absolute; top: 338px; left: 0; right: 0; font-size: 47px; font-weight: 550; line-height: 1.2; letter-spacing: -0.022em; }
-  .cast { position: absolute; inset: auto 0 74px; display: flex; align-items: flex-end; justify-content: center; gap: ${cast.length > 4 ? 26 : 62}px; }
-  .floor { position: absolute; inset: auto 0 0; height: 74px; background: #a0bad1; }
-</style>${top}<h1>PetNotch${ball(9)}</h1><p>${line}</p><div class="cast">${cast.map(([id, clip]) => sprite(id, clip, 6)).join('')}</div><div class="floor"></div>`;
+  p { position: absolute; top: 328px; left: 0; right: 0; font-size: 47px; font-weight: 550; line-height: 1.2; letter-spacing: -0.022em; }
+  .cast { position: absolute; inset: auto 0 84px; display: flex; align-items: flex-end; justify-content: center; gap: ${cast.length > 4 ? 26 : 62}px; }
+  .floor { position: absolute; inset: auto 0 0; height: 84px; background: ${ground}; }
+  .floor div { position: absolute; display: flex; align-items: center; justify-content: center; gap: 14px; ${tray}; }
+  q { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 13px; quotes: none; }
+</style>${top}<h1>PetNotch${ball(9)}</h1><p>${line}</p><div class="cast">${cast.map(([id, clip]) => sprite(id, clip, 6)).join('')}</div><div class="floor"><div>${apps}</div></div>`;
 
 const folder = mkdtempSync(join(tmpdir(), 'petnotch-'));
 try {

@@ -1,0 +1,26 @@
+---
+import { langs, pages, texts, type Place } from '../texts';
+
+const { lang, os } = Astro.props as Place;
+const names = { en: 'English', es: 'Español' };
+---
+
+<!-- Cada idioma tiene su dirección, y se queda en el mismo sistema. En el móvil solo cabe el otro. -->
+<nav class="language" aria-label={texts[lang].shared.menu.language}>
+  {langs.map((code) => <a href={pages[code][os]} hreflang={code} lang={code} aria-label={names[code]} aria-current={code === lang ? 'page' : undefined}>{code.toUpperCase()}</a>)}
+</nav>
+
+<style>
+  .language { display: flex; align-self: center; margin-left: 8px; padding: 2px; border-radius: 99px; background: var(--pale); font-size: 12px; font-weight: 650; line-height: 20px; view-transition-name: language; }
+  a { position: relative; padding: 0 9px; border-radius: 99px; text-decoration: none; transition: background-color 160ms ease; }
+  a[aria-current] { background: var(--ink); color: var(--white); view-transition-name: language-on; }
+  /* Se acierta con el dedo aunque se vea pequeño. */
+  a::after { content: ''; position: absolute; inset: -9px -3px; }
+  @media (hover: hover) and (pointer: fine) { a:not([aria-current]):hover { background: #d3e2ed; } }
+  @media (max-width: 639px) {
+    .language { margin: 0; line-height: 24px; }
+    a[aria-current] { display: none; }
+    a { padding: 0 10px; }
+    a::after { inset: -12px -10px; }
+  }
+</style>

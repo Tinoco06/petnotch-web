@@ -3,6 +3,7 @@ import { precise, untilNextSecond, valueOf, type Count } from './counts';
 import type { Front } from './front';
 import { current, live, post, Priority, type Notice } from './notices';
 import { cover, songs, timeText } from './samples';
+import { say } from './say';
 import { canvasOf } from './sprite';
 
 interface Shown extends Notice {
@@ -23,6 +24,7 @@ const picturesHavePet = true;
 // `Palette.cs`, tema oscuro.
 const accent = '#f4b04f', positive = '#7bd3a4', neutral = '#f1f4f7';
 const songLength = 214;
+const words = say.windows;
 
 /** La isla de Windows. Medidas de `IslandLayout.cs`; tiempos de `IslandStateMachine.cs` y de cada módulo. */
 export class Island implements Front {
@@ -57,26 +59,26 @@ export class Island implements Front {
       case 'volume': this.turnUp(); break;
       case 'headphones':
         this.hasHeadphones = !this.hasHeadphones;
-        this.post({ id, ends: 3000, icon: 'bluetooth', title: 'Headphones', detail: this.hasHeadphones ? 'Battery 80%' : 'Disconnected', tone: this.hasHeadphones ? positive : neutral });
+        this.post({ id, ends: 3000, icon: 'bluetooth', title: words.headphones, detail: this.hasHeadphones ? words.battery(say.percent(80)) : words.disconnected, tone: this.hasHeadphones ? positive : neutral });
         break;
       case 'charge':
         this.isPlugged = !this.isPlugged;
-        this.post({ id, ends: 3000, icon: this.isPlugged ? 'bolt' : 'battery', title: this.isPlugged ? 'Plugged in' : 'On battery', detail: '64%', level: 0.64, tone: this.isPlugged ? positive : neutral });
+        this.post({ id, ends: 3000, icon: this.isPlugged ? 'bolt' : 'battery', title: this.isPlugged ? words.pluggedIn : words.onBattery, detail: say.percent(64), level: 0.64, tone: this.isPlugged ? positive : neutral });
         break;
       case 'song': this.play(); break;
       case 'timer':
         this.timer = { end: Date.now() + 10_000 };
-        this.post({ id, priority: Priority.ongoing, icon: 'clock', title: () => precise(this.timer!), detail: 'Countdown', level: () => 1 - valueOf(this.timer!) / 10_000, tone: accent });
+        this.post({ id, priority: Priority.ongoing, icon: 'clock', title: () => precise(this.timer!), detail: words.countdown, level: () => 1 - valueOf(this.timer!) / 10_000, tone: accent });
         this.pet.quiet(true);
         break;
-      case 'remind': this.post({ id, priority: Priority.critical, ends: 8000, icon: 'bell', title: 'Call the dentist', detail: timeText(), tone: accent }); break;
-      case 'network': this.post({ id, ends: 60_000, icon: 'offline', title: 'Offline', detail: 'Disconnected', tone: accent }); break;
+      case 'remind': this.post({ id, priority: Priority.critical, ends: 8000, icon: 'bell', title: words.reminder, detail: timeText(), tone: accent }); break;
+      case 'network': this.post({ id, ends: 60_000, icon: 'offline', title: words.offline, detail: words.disconnected, tone: accent }); break;
       case 'calendar': this.open('calendar', true); break;
     }
   }
 
   end(id: string) {
-    if (id === 'network') this.post({ id, ends: 3000, icon: 'wifi', title: 'Home', detail: 'Connected', tone: neutral });
+    if (id === 'network') this.post({ id, ends: 3000, icon: 'wifi', title: words.home, detail: words.connected, tone: neutral });
     if (id === 'calendar') this.close();
   }
 
@@ -109,7 +111,7 @@ export class Island implements Front {
 
   showFocus(isHere: boolean) {
     if (isHere) {
-      this.post({ id: 'pomodoro', priority: Priority.ongoing, icon: 'clock', title: '18:17', detail: 'Focus', level: 0.27, tone: accent });
+      this.post({ id: 'pomodoro', priority: Priority.ongoing, icon: 'clock', title: '18:17', detail: words.focusing, level: 0.27, tone: accent });
       this.open('focus', true);
     } else {
       this.notices = this.notices.filter((notice) => notice.id !== 'pomodoro');
@@ -139,9 +141,9 @@ export class Island implements Front {
   }
 
   private postVolume() {
-    const percent = `${Math.round(this.volume * 100)}%`;
+    const percent = say.percent(Math.round(this.volume * 100));
     this.set('volume', percent);
-    this.post({ id: 'volume', ends: 1800, icon: 'speaker', title: 'Volume', detail: percent, level: this.volume, tone: accent }, false);
+    this.post({ id: 'volume', ends: 1800, icon: 'speaker', title: words.volume, detail: percent, level: this.volume, tone: accent }, false);
   }
 
   // MARK: Avisos
@@ -155,8 +157,8 @@ export class Island implements Front {
   private settle(now: number) {
     if (this.timer && this.timer.end! <= now) {
       this.timer = undefined;
-      this.notices = post(this.notices.filter((notice) => notice.id !== 'timer'), { id: 'done', priority: Priority.critical, ends: now + 6000, icon: 'clock', title: 'Time is up', detail: 'Countdown', tone: accent });
-      this.set('spoken', 'Time is up');
+      this.notices = post(this.notices.filter((notice) => notice.id !== 'timer'), { id: 'done', priority: Priority.critical, ends: now + 6000, icon: 'clock', title: words.timeIsUp, detail: words.countdown, tone: accent });
+      this.set('spoken', words.timeIsUp);
       this.pet.quiet(false);
       this.pet.celebrate();
     }
@@ -172,9 +174,9 @@ export class Island implements Front {
     const notice = current(this.notices);
     const phase = this.isOpen ? 'panel' : this.isPointed ? 'preview' : notice ? 'notice' : 'rest';
 
-    this.set('clock', timeText());
-    this.set('time', timeText());
-    this.set('date', new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }));
+    for (const name of ['clock', 'time', 'tray-time']) this.set(name, timeText());
+    this.set('tray-date', new Date().toLocaleDateString(say.locale));
+    this.set('date', new Date().toLocaleDateString(say.locale, { weekday: 'short', month: 'short', day: 'numeric' }));
     root.classList.toggle('sings', Boolean(this.song));
     if (notice) {
       root.dataset.icon = notice.icon;

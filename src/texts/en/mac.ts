@@ -1,4 +1,4 @@
-import { links } from './links';
+import { links, pages } from '../links.ts';
 
 /** La página de Mac. */
 export const mac = {
@@ -11,7 +11,7 @@ export const mac = {
     text: ['Battery, timers, reminders and music beside your MacBook’s camera.', 'And someone who lives next door.'],
     install: 'Install PetNotch',
     more: 'Try it here',
-    needs: 'Free and open source. For MacBooks with a notch and macOS 26.',
+    needs: 'Free and open source. For MacBooks with a notch and macOS 26.',
     scene: 'Nori, Coco, Pipo and Tango playing with a ball. Milo watches from beside the notch.',
   },
   try: {
@@ -92,7 +92,7 @@ export const mac = {
     ],
     copy: 'Copy', copied: 'Copied',
     needs: 'You need an Apple silicon MacBook with a notch, and macOS 26 or later.',
-    notes: [{ text: 'On Windows? Meet the island.', to: links.windows }],
+    notes: [{ text: 'On Windows? Meet the island.', to: pages.en.windows }],
   },
   questions: {
     title: 'Questions',
@@ -106,7 +106,7 @@ export const mac = {
       { q: 'Does it work in full screen?', a: 'It hides there and comes back on its own. If you’d rather keep it, there’s a switch in Settings.' },
       { q: 'Can I have the notch without the pet, or the pet without the notch?', a: 'Both. Each one has its own switch.' },
       { q: 'Can I draw my own pet?', a: 'Yes, and it takes no code: a folder with its pictures and a small file that describes them.', link: { text: 'Here’s how', to: links.pets } },
-      { q: 'Is there a version for Windows?', a: 'Yes, made by Angelfmoncada. There’s no notch there, so it’s a small island that floats at the top of the screen, with the same five pets. It isn’t out yet.', link: { text: 'Have a look', to: links.windows } },
+      { q: 'Is there a version for Windows?', a: 'Yes, made by Angelfmoncada. There’s no notch there, so it’s a small island that floats at the top of the screen, with the same five pets. It isn’t out yet.', link: { text: 'Have a look', to: pages.en.windows } },
       { q: 'How do I remove it?', a: 'Quit it from its icon in the menu bar and move it from Applications to the Trash. If you connected task alerts, remove their hooks too.' },
     ],
   },

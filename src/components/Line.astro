@@ -1,9 +1,10 @@
 ---
 import Sprite from './Sprite.astro';
 import Words from './Words.astro';
-import { texts } from '../texts';
+import { texts, type Place } from '../texts';
 
-const t = texts.windows.line;
+const { lang } = Astro.props as Pick<Place, 'lang'>;
+const t = texts[lang].windows.line;
 ---
 
 <!-- Solo en Windows. Al bajar sube el volumen: la línea se llena, Tango anda por ella y la isla lo dice. -->

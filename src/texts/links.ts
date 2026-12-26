@@ -1,10 +1,14 @@
 const repo = 'https://github.com/Tinoco06/PetNotch';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Las pruebas leen los textos sin Astro: ahí no hay `env`.
+const base = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
+
+/** Las cuatro páginas. Con `?mac` se queda en la de Mac aunque se venga desde Windows: ver Page.astro. */
+export const pages = {
+  en: { mac: `${base}/?mac`, windows: `${base}/windows/` },
+  es: { mac: `${base}/es/?mac`, windows: `${base}/es/windows/` },
+};
 
 export const links = {
-  /** Con `?mac` se queda en la de Mac aunque se venga desde Windows: ver Page.astro. */
-  mac: `${base}/?mac`,
-  windows: `${base}/windows/`,
   repo,
   license: `${repo}/blob/main/LICENSE`,
   issues: `${repo}/issues`,

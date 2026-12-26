@@ -11,21 +11,54 @@ const at = (day: number, hour: number, minute = 0) => new Date(2026, 11, day, ho
 test('entiende un recordatorio como se dice', () => {
   const cases: [string, string, Date | null, string][] = [
     ['call Ana tomorrow at 9', 'Call Ana', at(25, 9), ''],
-    ['water the plants every monday at 8 am', 'Water the plants', at(28, 8), 'every week'],
+    ['water the plants every monday at 8 am', 'Water the plants', at(28, 8), 'weekly'],
     ['stretch in 10 min', 'Stretch', at(24, 15, 40), ''],
     ['remind me to take a break in half an hour', 'Take a break', at(24, 16), ''],
     ['leave at 5', 'Leave', at(24, 17), ''],
     ['lunch at noon', 'Lunch', at(25, 12), ''],
-    ['stand up on weekdays at 10:30', 'Stand up', at(25, 10, 30), 'on weekdays'],
+    ['stand up on weekdays at 10:30', 'Stand up', at(25, 10, 30), 'weekdays'],
+    ['take the pill every day at 8', 'Take the pill', at(25, 8), 'daily'],
+    ['dinner tonight at 9', 'Dinner', at(24, 21), ''],
     ['tomorrow at 9', 'Reminder', at(25, 9), ''],
     ['buy milk', 'Buy milk', null, ''],
   ];
   for (const [input, text, date, repeat] of cases) {
-    const phrase = understand(input, now);
+    const phrase = understand(input, 'en', now);
     assert.deepEqual([phrase.text, phrase.date?.getTime(), phrase.repeat], [text, date?.getTime(), repeat], input);
   }
-  assert.equal(describe(at(25, 9), 'every week', now), 'Tomorrow, 9:00 AM · every week');
-  assert.equal(describe(at(28, 8), '', now), 'Mon, Dec 28, 8:00 AM');
+  assert.equal(describe(at(25, 9), 'weekly', 'en', now), 'Tomorrow, 9:00 AM · every week');
+  assert.equal(describe(at(28, 8), '', 'en', now), 'Mon, Dec 28, 8:00 AM');
+});
+
+test('y lo entiende igual en español', () => {
+  const cases: [string, string, Date | null, string][] = [
+    ['llamar a Ana mañana a las 9', 'Llamar a Ana', at(25, 9), ''],
+    ['regar las plantas cada lunes a las 8 de la mañana', 'Regar las plantas', at(28, 8), 'weekly'],
+    ['sacar la basura todos los sábados a las 7 pm', 'Sacar la basura', at(26, 19), 'weekly'],
+    ['estirarme en 10 min', 'Estirarme', at(24, 15, 40), ''],
+    ['recuérdame descansar dentro de media hora', 'Descansar', at(24, 16), ''],
+    ['llamar en una hora', 'Llamar', at(24, 16, 30), ''],
+    ['salir a las 5', 'Salir', at(24, 17), ''],
+    ['comer a mediodía', 'Comer', at(25, 12), ''],
+    ['cenar a las 8 de la noche', 'Cenar', at(24, 20), ''],
+    ['cenar esta noche a las 9', 'Cenar', at(24, 21), ''],
+    ['levantarme entre semana a las 10:30', 'Levantarme', at(25, 10, 30), 'weekdays'],
+    ['tomar la pastilla todos los días a las 8', 'Tomar la pastilla', at(25, 8), 'daily'],
+    ['ir al dentista el lunes', 'Ir al dentista', at(28, 9), ''],
+    ['entregar el informe para el próximo miércoles a las 14:00', 'Entregar el informe', at(30, 14), ''],
+    ['correr mañana por la tarde a las 5', 'Correr', at(25, 17), ''],
+    ['pagar la luz pasado mañana', 'Pagar la luz', at(26, 9), ''],
+    ['mañana a las 9', 'Recordatorio', at(25, 9), ''],
+    ['comprar leche', 'Comprar leche', null, ''],
+  ];
+  for (const [input, text, date, repeat] of cases) {
+    const phrase = understand(input, 'es', now);
+    assert.deepEqual([phrase.text, phrase.date?.getTime(), phrase.repeat], [text, date?.getTime(), repeat], input);
+  }
+  // El espacio de «a. m.» no es siempre el mismo.
+  const plain = (text: string) => text.replace(/\s/g, ' ');
+  assert.equal(plain(describe(at(25, 9), 'weekly', 'es', now)), 'Mañana, 9:00 a.m. · cada semana');
+  assert.equal(plain(describe(at(28, 8), '', 'es', now)), 'Lun, 28 dic, 8:00 a.m.');
 });
 
 test('en el notch gana lo importante, y a igualdad lo último', () => {

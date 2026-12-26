@@ -2,14 +2,14 @@
 import Sprite from './Sprite.astro';
 import Words from './Words.astro';
 import drawings from '../data/pets.json';
-import { homes, shared, texts, type Os } from '../texts';
+import { homes, texts, type Place } from '../texts';
 
-const { os } = Astro.props as { os: Os };
-const t = texts[os].pets;
+const { lang, os } = Astro.props as Place;
+const t = texts[lang][os].pets, { shared } = texts[lang];
 const pets = [['coco', 'Coco'], ['nori', 'Nori'], ['milo', 'Milo'], ['tango', 'Tango'], ['pipo', 'Pipo']] as const;
 ---
 
-<section class="pets" id="pets">
+<section class="pets" id="pets" data-moved={t.moved}>
   <div class="room">
     <i class="paint"></i>
     <div class="say">
@@ -57,7 +57,7 @@ const pets = [['coco', 'Coco'], ['nori', 'Nori'], ['milo', 'Milo'], ['tango', 'T
   .up, button[aria-pressed='true'] .down { display: none; }
   button[aria-pressed='true'] .up { display: inline; }
   button[aria-pressed='true'] .sign { background: var(--ink); color: var(--white); }
-  .draw { margin-top: clamp(28px, 5svh, 48px); text-align: center; font-weight: 600; }
+  .draw { margin-top: clamp(28px, 5svh, 48px); padding-inline: var(--gutter); text-align: center; text-wrap: balance; font-weight: 600; }
   a { text-decoration-thickness: 2px; text-underline-offset: 5px; }
   .dots { display: none; }
 

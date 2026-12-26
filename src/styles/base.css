@@ -11,7 +11,9 @@ html {
   /* Los enlaces del menú no dejan el título debajo del notch. */
   scroll-padding-top: calc(var(--bar) + 24px);
 }
-body { overflow-x: clip; }
+/* En Windows no hay franja blanca arriba: al estirar la página con el dedo, asoma su fondo. */
+:root[data-os='windows'] { background: var(--sky); }
+body { overflow-x: clip; background: var(--white); }
 
 h1, h2 { font-weight: 650; letter-spacing: -0.027em; word-spacing: 0.03em; line-height: 1; text-wrap: balance; }
 main h2 { font-size: clamp(2.3rem, 1.2rem + 3.6vw, 4.5rem); }
@@ -48,7 +50,8 @@ svg { display: block; }
 @keyframes appear { from { opacity: 0; } }
 
 /* De Mac a Windows, y al revés, no se cambia de página: cada cosa viaja a su sitio en la otra.
-   El notch se vuelve isla, en el título rueda la palabra que cambia, y quien vive arriba baja a jugar. */
+   El notch se vuelve isla y el Dock, barra de tareas; en el título rueda la palabra que cambia, y quien vive arriba baja a jugar.
+   `says`: lo que cambia es el idioma. Las palabras no son las mismas, así que rueda el título entero. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   :is(.notch, .island) { view-transition-name: front; }
@@ -61,9 +64,23 @@ svg { display: block; }
   ::view-transition-group(front) { overflow: clip; border-radius: 16px; }
   ::view-transition-old(front), ::view-transition-new(front) { width: 100%; height: 100%; object-fit: fill; animation-duration: 380ms; }
 
+  /* Se estira, y sus esquinas se enderezan por el camino. */
+  ::view-transition-image-pair(shelf) { overflow: clip; animation: square 560ms var(--spring-open) both; }
+  :root[data-os='mac']::view-transition-image-pair(shelf) { animation-name: round; }
+  .says::view-transition-image-pair(shelf) { animation-name: none; }
+  ::view-transition-old(shelf), ::view-transition-new(shelf) { width: 100%; height: 100%; object-fit: fill; }
+
   ::view-transition-group(title-1) { overflow: clip; }
   ::view-transition-old(title-1) { animation: roll-out 460ms var(--ease-out) both; }
   ::view-transition-new(title-1) { animation: roll-in 460ms var(--ease-out) both; }
+  /* A su tamaño: si no, las letras se estirarían con el hueco. */
+  ::view-transition-old(title-1), ::view-transition-new(title-1) { width: auto; height: 100%; }
+
+  .says h1 { view-transition-name: title; }
+  .says h1 .word { view-transition-name: none !important; }
+  .says::view-transition-old(.said) { animation: say-out 150ms ease-in both; }
+  .says::view-transition-new(.said) { animation: say-in 520ms var(--ease-out) 110ms both; }
+  .says::view-transition-old(.said), .says::view-transition-new(.said) { width: auto; height: auto; }
 
   ::view-transition-group(.pet) { animation-duration: 680ms; animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
   ::view-transition-old(.pet), ::view-transition-new(.pet) { width: 100%; height: 100%; object-fit: contain; object-position: bottom; image-rendering: pixelated; }
@@ -71,6 +88,10 @@ svg { display: block; }
 /* Se pasa de largo y se apaga: Safari mide la palabra de otra forma, y con lo justo asomaba el pie de las letras. */
 @keyframes roll-out { 60% { opacity: 1; } to { translate: 0 -150%; opacity: 0; } }
 @keyframes roll-in { from { translate: 0 105%; } }
+@keyframes square { from { border-radius: 18px; } to { border-radius: 0; } }
+@keyframes round { from { border-radius: 0; } to { border-radius: 18px; } }
+@keyframes say-out { to { opacity: 0; translate: 0 -14px; } }
+@keyframes say-in { from { opacity: 0; translate: 0 26px; } }
 
 /* Donde el navegador no sabe hacerlo, sale una y entra la otra: ver scenes/switch.ts. */
 .leaves :is(.hero .say > *, .top, .play, header) { opacity: 0; translate: 0 -12px; transition: opacity 200ms ease, translate 220ms var(--ease-out); }

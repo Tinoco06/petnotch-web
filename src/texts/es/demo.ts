@@ -1,0 +1,45 @@
+import type { Demo } from '../en/demo.ts';
+
+/** Lo que dicen el notch y la isla de la demo, con las palabras de cada app: `Localizable.strings` en Mac y `Strings.es.resx` en Windows. */
+export const demo: Demo = {
+  locale: 'es-419',
+  label: 'PetNotch, funcionando', open: 'Abrir el panel', close: 'Cerrar el panel',
+  now: 'Ahora', focus: 'Concentración', calendar: 'Calendario', computer: 'Equipo',
+  clock: '10:42 a.m.',
+  percent: (value) => `${value} %`,
+  swan: 'El cisne',
+  mac: {
+    settings: 'Ajustes: elige tu mascota', focusMode: 'Modo concentración',
+    battery: 'Con batería · quedan 6 h 20 min', batteryShort: '78 % · quedan 6 h 20 min',
+    charging: 'Cargando · completa en 1 h 5 min', chargingShort: '78 % · completa en 1 h 5 min', plugged: 'Cargador conectado, 78 %',
+    playing: (title, artist) => `Suena ${title}, de ${artist}`,
+    previousSong: 'Canción anterior', pause: 'Pausar', nextSong: 'Canción siguiente',
+    done: 'ha terminado', failed: 'ha fallado', waiting: 'te necesita', task: 'mi-app', justNow: 'Ahora mismo', go: 'Ir', clear: 'Borrar los avisos',
+    recording: 'Grabar la pantalla', record: 'Grabar', stop: 'Parar', saved: 'Grabación guardada',
+    macSound: 'Con el sonido del Mac', voice: 'Con tu voz', bothSounds: 'Sonido del Mac y tu voz', noSound: 'Sin sonido',
+    recordSound: 'Grabar el sonido del Mac', recordVoice: 'Grabar tu voz',
+    startTimer: (minutes) => `Empezar un temporizador de ${minutes} minutos`, startStopwatch: 'Empezar el cronómetro',
+    toggleTimer: 'Pausar o seguir el temporizador', cancelTimer: 'Cancelar el temporizador', timerDone: 'El temporizador ha terminado', ready: '¡Listo!',
+    paused: 'En pausa', stopwatch: 'Cronómetro', endsAt: (time) => `Termina a las ${time}`,
+    rounds: '25 min de trabajo, 5 de pausa', start: 'Empezar', togglePomodoro: 'Pausar o seguir el pomodoro', skip: 'Saltar', stopPomodoro: 'Parar el pomodoro',
+    rest: 'Descanso corto', round: (number) => `Ronda ${number} de 4`,
+    remindMe: 'Recuérdame…', newReminder: 'Nuevo recordatorio', deleteReminder: 'Borrar el recordatorio', cancel: 'Cancelar',
+    example: 'llamar a Ana mañana a las 9', firstExample: 'Llamar a Ana mañana a las 9', sayIt: 'Escríbelo como lo dirías', sayWhen: 'Di cuándo: mañana a las 9, en 10 min…',
+    plants: 'Regar las plantas', plantsAt: 'mañana a las 9', more: (count) => `${count} más`,
+    previousMonth: 'Mes anterior', nextMonth: 'Mes siguiente', weekdays: 'D L M M J V S',
+    cities: { madrid: 'Madrid', tokyo: 'Tokio', losAngeles: 'Los Ángeles' }, sameTime: 'Misma hora', tomorrow: ', mañana', yesterday: ', ayer',
+  },
+  windows: {
+    settings: 'Configuración: elige tu mascota',
+    pictures: {
+      now: 'Lo que suena, el volumen, la batería, la red y los audífonos',
+      focus: 'Un pomodoro al que le quedan 18 minutos y 17 segundos, el modo concentración y un recordatorio',
+      calendar: 'El mes, y la hora en Madrid y en Tokio',
+      computer: 'El procesador, la memoria, los gráficos, el disco y las acciones rápidas',
+    },
+    volume: 'Volumen', headphones: 'Audífonos', battery: (level) => `Batería ${level}`, disconnected: 'Desconectado', connected: 'Conectado',
+    pluggedIn: 'Conectado a la corriente', onBattery: 'Con batería', countdown: 'Cuenta atrás', timeIsUp: 'Se acabó el tiempo', focusing: 'Concentración',
+    reminder: 'Llamar al dentista', offline: 'Sin conexión', home: 'Casa',
+    meters: { processor: 'Procesador', memory: 'Memoria', graphics: 'Gráficos', disk: 'Disco' },
+  },
+};

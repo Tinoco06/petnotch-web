@@ -2,9 +2,10 @@
 import Icon from './Icon.astro';
 import Sprite from './Sprite.astro';
 import Words from './Words.astro';
-import { links, texts } from '../texts';
+import { links, texts, type Place } from '../texts';
 
-const t = texts.mac.tasks;
+const { lang } = Astro.props as Pick<Place, 'lang'>;
+const t = texts[lang].mac.tasks;
 ---
 
 <section class="tasks" id="tasks">
@@ -15,7 +16,7 @@ const t = texts.mac.tasks;
   </div>
   <div class="scene">
     <div class="pipo" role="img" aria-label={t.scene}><Sprite pet="pipo" clip="react" frame={1} flip /></div>
-    <div class="terminal" aria-hidden="true">
+    <div class="terminal" aria-hidden="true" data-runs={JSON.stringify(t.runs)}>
       <p class="command"><span></span></p>
       {t.runs.done.map((line) => <p class="out">{line}</p>)}
     </div>

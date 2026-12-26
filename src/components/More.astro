@@ -1,9 +1,9 @@
 ---
 import Words from './Words.astro';
-import { texts, type Os } from '../texts';
+import { texts, type Place } from '../texts';
 
-const { os } = Astro.props as { os: Os };
-const t = texts[os].more;
+const { lang, os } = Astro.props as Place;
+const t = texts[lang][os].more;
 ---
 
 <section class="more">

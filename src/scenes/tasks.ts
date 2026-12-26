@@ -1,7 +1,6 @@
 import type { TaskKind } from '../lib/notch';
 import { Sprite } from '../lib/sprite';
 import { whileVisible } from '../lib/ticker';
-import { texts } from '../texts';
 import { $, $$, moves, notch, standIn } from './stage';
 
 const wait = (time: number) => new Promise((done) => setTimeout(done, time));
@@ -17,11 +16,13 @@ export function tasks() {
   else pipo.hold('react', 1);
   const cheer = (clip: string, loops: number) => { if (moves) pipo.play(clip, { loops, then: () => pipo.play('idle') }); };
   const verdict = $('.verdict', section);
+  /** La orden, lo que hace y cómo acaba. */
+  const runs: Record<TaskKind, string[]> = JSON.parse($('.terminal', section).dataset.runs!);
   if (moves) verdict.classList.add('off');
   let turn = 0;
 
   async function run(kind: TaskKind, isAsked = true) {
-    const own = ++turn, [command, work, end] = texts.mac.tasks.runs[kind];
+    const own = ++turn, [command, work, end] = runs[kind];
     for (const button of buttons) button.classList.toggle('on', button.dataset.task === kind);
     if (moves) {
       verdict.classList.add('off');

@@ -20,17 +20,19 @@ import Questions from './Questions.astro';
 import Tasks from './Tasks.astro';
 import Try from './Try.astro';
 import { data, places } from '../lib/facts';
-import { links, texts, type Os } from '../texts';
+import { langs, pages, texts, type Place } from '../texts';
 
-const { os } = Astro.props as { os: Os };
+const { lang, os } = Astro.props as Place;
 const isMac = os === 'mac';
-const { title, description, share } = texts[os];
-const here = new URL(places[os].path, Astro.site).href;
+const { title, description, share } = texts[lang][os];
+const urlOf = (path: string) => new URL(path, Astro.site).href;
+const here = urlOf(places[lang][os].path);
+const regions = { en: 'en_US', es: 'es_LA' };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <!doctype html>
-<html lang="en" data-os={os}>
+<html lang={lang} data-os={os}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -42,10 +44,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     )}
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content={isMac ? '#ffffff' : '#a0bad1'} />
     <link rel="canonical" href={here} />
+    <!-- La misma página en cada idioma: así Google enseña a cada quien la suya. -->
+    {langs.map((code) => <link rel="alternate" hreflang={code} href={urlOf(places[code][os].path)} />)}
+    <link rel="alternate" hreflang="x-default" href={urlOf(places.en[os].path)} />
     <!-- Demuestra a Google de quién es la web. Sin esto se pierde Search Console. -->
-    {isMac && <meta name="google-site-verification" content="5Cgp_RjGo1FDRvnkmsuMpfgLozx6V5dSchXrRfyLVxg" />}
+    {isMac && lang === 'en' && <meta name="google-site-verification" content="5Cgp_RjGo1FDRvnkmsuMpfgLozx6V5dSchXrRfyLVxg" />}
     <!-- Google no admite el SVG: para sus resultados está el PNG. -->
     <link rel="icon" type="image/png" sizes="96x96" href={`${base}/icon-96.png`} />
     <link rel="icon" type="image/svg+xml" sizes="any" href={`${base}/icon.svg`} />
@@ -53,22 +58,28 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <!-- Lo que se ve al pegar el enlace. La imagen: scripts/share.mjs. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PetNotch" />
+    <meta property="og:locale" content={regions[lang]} />
     <meta property="og:url" content={here} />
     <meta property="og:title" content={share.title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(places[os].share, Astro.site).href} />
+    <meta property="og:image" content={urlOf(places[lang][os].share)} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={share.alt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(data(os, Astro.site!)).replaceAll('<', '\\u003c')} />
-    <link rel="prefetch" href={links[isMac ? 'windows' : 'mac']} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(data(lang, os, Astro.site!)).replaceAll('<', '\\u003c')} />
+    <link rel="prefetch" href={pages[lang][isMac ? 'windows' : 'mac']} />
+    <link rel="prefetch" href={pages[lang === 'en' ? 'es' : 'en'][os]} />
     <script is:inline>
+      // Si lo que cambia es el idioma, no se anima igual: ver base.css. Hay que decirlo al salir de una y al llegar a la otra.
+      const says = (from, to) => document.documentElement.classList.toggle('says', /\/es\//.test(from) !== /\/es\//.test(to));
+      addEventListener('pageswap', ({ activation }) => { if (activation) says(location.href, activation.entry.url); });
       // Viene de la otra página: nada de volver a entrar, que todo está llegando ya a su sitio.
       window.arrival = 'onpagereveal' in window && new Promise((arrived) => addEventListener('pagereveal', ({ viewTransition }) => {
         if (!viewTransition) return arrived();
         document.documentElement.classList.add('seen');
+        says(window.navigation?.activation?.from?.url ?? document.referrer, location.href);
         viewTransition.finished.then(arrived, arrived);
       }));
       // Antes de pintar: lo que se mueve ocupa más sitio, y así la página no da un salto.
@@ -78,23 +89,23 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <MenuBar os={os} />
-    {isMac ? <><Notch /><Light /></> : <Island />}
+    <a class="skip" href="#main">{texts[lang].shared.skip}</a>
+    <MenuBar lang={lang} os={os} />
+    {isMac ? <><Notch lang={lang} /><Light /></> : <Island lang={lang} />}
     <!-- Mismo orden en las dos. Cambia lo que cada app hace y la otra no: docs/WINDOWS.md. -->
     <main id="main">
-      <Hero os={os} />
-      <Try os={os} />
-      {isMac ? <Charge /> : <Line />}
-      <Focus os={os} />
-      {isMac ? <Tasks /> : <Computer />}
-      <More os={os} />
-      <Pets os={os} />
-      <Private os={os} />
-      <Install os={os} />
-      <Questions os={os} />
+      <Hero lang={lang} os={os} />
+      <Try lang={lang} os={os} />
+      {isMac ? <Charge lang={lang} /> : <Line lang={lang} />}
+      <Focus lang={lang} os={os} />
+      {isMac ? <Tasks lang={lang} /> : <Computer lang={lang} />}
+      <More lang={lang} os={os} />
+      <Pets lang={lang} os={os} />
+      <Private lang={lang} os={os} />
+      <Install lang={lang} os={os} />
+      <Questions lang={lang} os={os} />
     </main>
-    <Footer os={os} />
+    <Footer lang={lang} os={os} />
     <script>
       import '../scenes';
     </script>

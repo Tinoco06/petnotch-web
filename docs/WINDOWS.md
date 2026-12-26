@@ -14,7 +14,7 @@ Además de las de [CLAUDE.md](../CLAUDE.md), que valen para las dos páginas:
 
 - **Solo se enseña lo que la app de Windows hace hoy.** La sección 3 dice qué. Si dudas, manda el código de `windows/` en el repositorio de la app, luego sus documentos y luego esta guía.
 - **No está publicada.** Hasta que lo esté, nada de botones de descarga ni de fechas.
-- **La isla no imita a la de Apple.** Tiene su forma, sus colores y su línea. No se dice "notch" en esta página: en Windows no hay.
+- **La isla no imita a la de Apple.** Tiene su forma, sus colores y su línea. En Windows no hay notch, y la página no dice que lo haya. Solo el título para buscadores dice "notch-style island", porque así lo busca la gente: lo decidió el usuario el 2026-12-25.
 - **No cambies la de Mac al tocar esta.** Lo que es solo de Windows está en `Island.astro`, `Line.astro`, `Computer.astro`, `lib/island.ts`, `scenes/line.ts`, `scenes/computer.ts` y `texts/windows.ts`. El resto lo usan las dos: si lo cambias, mira ambas.
 
 ```bash

@@ -2,7 +2,7 @@ import { links } from './links';
 
 /** La página de Windows. Los datos salen de los documentos de `windows/`: si allí cambian, aquí también. */
 export const windows = {
-  title: 'PetNotch for Windows: a small island with a pet in it',
+  title: 'PetNotch for Windows: a notch-style island with a pet in it',
   description: 'Music, volume, timers and reminders on a small island at the top of your Windows 11 screen, with a pixel art pet that lives in it. Free and open source.',
   /** Al pegar el enlace en un chat o en una red. */
   share: { title: 'PetNotch for Windows: your desktop has a pet now', alt: 'PetNotch for Windows, a small island with a pet in it. Nori stands on a dark island, and below it are Milo, Coco, Pipo and Tango.' },

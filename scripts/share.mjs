@@ -35,9 +35,9 @@ const apps = [['ball', '#fff', 5], ['paw', '#eea35c', 4], ['fish', '#4ac1c0', 4]
 const onMac = { sky: '#f9e3c2', ground: '#f2b573', tray: 'inset:10px auto 10px 50%;width:334px;translate:-50% 0;border-radius:22px;background:#fdf3e2', top: notch, cast: [['nori', 'sit'], ['coco', 'idle'], ['milo', 'idle'], ['pipo', 'idle'], ['tango', 'idle']] };
 const onWindows = { sky: '#a0bad1', ground: '#e8f1f7', tray: 'inset:0', cast: [['milo', 'idle'], ['coco', 'idle'], ['pipo', 'idle'], ['tango', 'idle']] };
 const cards = {
-  'share.png': { ...onMac, line: 'A pet for your MacBook’s notch' },
+  'share-en.png': { ...onMac, line: 'A pet for your MacBook’s notch' },
   'share-es.png': { ...onMac, line: 'Una mascota para tu notch' },
-  'share-windows.png': { ...onWindows, top: island('10:42 AM'), line: 'A small island with a pet in it, for Windows' },
+  'share-windows-en.png': { ...onWindows, top: island('10:42 AM'), line: 'A small island with a pet in it, for Windows' },
   'share-windows-es.png': { ...onWindows, top: island('10:42 a.m.'), line: 'Una isla con mascota, para Windows' },
 };
 const page = ({ sky, ground, tray, top, line, cast }) => `<!doctype html><meta charset="utf-8"><style>

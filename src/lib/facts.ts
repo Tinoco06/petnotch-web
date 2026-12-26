@@ -3,9 +3,9 @@ import { homes, langs, links, texts, type Lang, type Os } from '../texts/index.t
 /** Lo que se cuenta a buscadores, a las IA y a quien recibe el enlace. Sale de los textos de la página: nada que no se lea en ella. */
 
 const base = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
-/** Dónde está cada página, y la imagen con la que se comparte: scripts/share.mjs. */
+/** Dónde está cada página, y la imagen con la que se comparte: scripts/share.mjs. Si cambia el dibujo, cambia también el nombre: las redes la recuerdan por él. */
 export const places: Record<Lang, Record<Os, { path: string; share: string }>> = {
-  en: { mac: { path: `${base}/`, share: `${base}/share.png` }, windows: { path: `${base}/windows/`, share: `${base}/share-windows.png` } },
+  en: { mac: { path: `${base}/`, share: `${base}/share-en.png` }, windows: { path: `${base}/windows/`, share: `${base}/share-windows-en.png` } },
   es: { mac: { path: `${base}/es/`, share: `${base}/share-es.png` }, windows: { path: `${base}/es/windows/`, share: `${base}/share-windows-es.png` } },
 };
 

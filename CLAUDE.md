@@ -46,7 +46,7 @@ Web de PetNotch, en inglés y en español: `/` y `/es/` para Mac, `/windows/` y 
 
 - **Todo sale de `src/texts`,** por `src/lib/facts.ts`: los datos de schema.org, `sitemap.xml` y `llms.txt`. Nada que no se lea en la página.
 - `title` y `description` son para los buscadores: hasta 60 y 160 letras. `share` es lo que se ve al pegar el enlace.
-- Las imágenes de compartir y los iconos se dibujan con `npm run share`. Google no admite iconos SVG: por eso hay un PNG.
+- Las imágenes de compartir y los iconos se dibujan con `npm run share`. **Si cambias el dibujo, cambia también su nombre:** las redes guardan la imagen por su dirección y seguirían enseñando la vieja. Google no admite iconos SVG: por eso hay un PNG.
 - Cada página dice cuál es la misma en el otro idioma (`hreflang`), y las dos se tienen que nombrar: si una falta, Google no hace caso a ninguna.
 - `vercel.json` deja una sola dirección por página: la de antes lleva a petnotch.site.
 - `llms.txt` no lo usa Google. Está para los asistentes que lo buscan.

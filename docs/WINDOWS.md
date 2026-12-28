@@ -255,8 +255,6 @@ Las cuentas ya están resueltas en `lib/counts.ts`, y cómo se usan, en `lib/not
 2. Cambia `version` en `src/texts/links.ts`. De ahí salen el botón, la copia portátil y el número que se lee.
 3. En la página ya publicada, pulsa *Install PetNotch* y mira que baje.
 
-**Falta preguntar a Tinoco06** si cambia la pregunta sobre Windows de `src/texts/en/mac.ts` y `es/mac.ts`, que todavía dice "It isn’t out yet".
-
 ## 8. Antes de darla por buena
 
 - [ ] `npm run check`, `npm test` y `npm run build`, sin errores.

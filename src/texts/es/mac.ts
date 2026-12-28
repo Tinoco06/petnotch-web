@@ -105,7 +105,7 @@ export const mac: Like<typeof english> = {
       { q: '¿Funciona a pantalla completa?', a: 'Ahí se esconde, y vuelve sola. Si prefieres que se quede, hay un interruptor en Ajustes.' },
       { q: '¿Puedo tener el notch sin la mascota, o la mascota sin el notch?', a: 'Las dos cosas. Cada uno tiene su interruptor.' },
       { q: '¿Puedo dibujar mi propia mascota?', a: 'Sí, y sin programar: una carpeta con sus dibujos y un archivo pequeño que los describe.', link: { text: 'Aquí te explicamos cómo', to: links.pets } },
-      { q: '¿Hay una versión para Windows?', a: 'Sí, la hace Angelfmoncada. Allí no hay notch, así que es una isla pequeña que flota en lo alto de la pantalla, con las mismas cinco mascotas. Todavía no ha salido.', link: { text: 'Échale un vistazo', to: pages.es.windows } },
+      { q: '¿Hay una versión para Windows?', a: 'Sí, la hace Angelfmoncada y ya se puede descargar. Allí no hay notch, así que es una isla pequeña que flota en lo alto de la pantalla, con las mismas cinco mascotas.', link: { text: 'Échale un vistazo', to: pages.es.windows } },
       { q: '¿Cómo la quito?', a: 'Ciérrala desde su icono en la barra de menús y arrástrala de Aplicaciones a la Papelera. Si conectaste los avisos de tareas, quita también sus hooks.' },
     ],
   },

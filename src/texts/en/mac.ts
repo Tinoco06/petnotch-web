@@ -86,8 +86,8 @@ export const mac = {
     title: 'Install it in about a minute',
     text: 'PetNotch is built on your own Mac, so there’s no download to trust blindly.',
     steps: [
-      { text: 'Open Terminal. If you don’t have Apple’s free command line tools, get them.', code: 'xcode-select --install' },
-      { text: 'Paste this.', code: `git clone ${links.repo}.git && cd PetNotch && ./scripts/install.sh` },
+      { text: 'Open Terminal. If you don’t have Apple’s free command line tools, get them and wait until they’re installed.', code: 'xcode-select --install' },
+      { text: 'Paste this.', code: `git clone ${links.repo}.git; cd PetNotch && git pull && ./scripts/install.sh` },
       { text: 'Look up. It’s already there.' },
     ],
     copy: 'Copy', copied: 'Copied',

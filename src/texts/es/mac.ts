@@ -85,8 +85,8 @@ export const mac: Like<typeof english> = {
     title: 'Se instala en más o menos un minuto',
     text: 'PetNotch se compila en tu propia Mac, así que no hay ninguna descarga en la que confiar a ciegas.',
     steps: [
-      { text: 'Abre la Terminal. Si no tienes las herramientas de línea de comandos de Apple, que son gratis, instálalas.', code: 'xcode-select --install' },
-      { text: 'Pega esto.', code: `git clone ${links.repo}.git && cd PetNotch && ./scripts/install.sh` },
+      { text: 'Abre la Terminal. Si no tienes las herramientas de línea de comandos de Apple, que son gratis, instálalas y espera a que terminen.', code: 'xcode-select --install' },
+      { text: 'Pega esto.', code: `git clone ${links.repo}.git; cd PetNotch && git pull && ./scripts/install.sh` },
       { text: 'Mira arriba. Ya está ahí.' },
     ],
     copy: 'Copiar', copied: 'Copiado',

@@ -11,7 +11,7 @@ export const mac = {
     text: ['Battery, timers, reminders and music beside your MacBook’s camera.', 'And someone who lives next door.'],
     install: 'Install PetNotch',
     more: 'Try it here',
-    needs: 'Free and open source. For MacBooks with a notch and macOS 26.',
+    needs: 'Free and open source. For Macs with Apple silicon and macOS 26.',
     scene: 'Nori, Coco, Pipo and Tango playing with a ball. Milo watches from beside the notch.',
   },
   try: {
@@ -91,14 +91,14 @@ export const mac = {
       { text: 'Look up. It’s already there.' },
     ],
     copy: 'Copy', copied: 'Copied',
-    needs: 'You need an Apple silicon MacBook with a notch, and macOS 26 or later.',
+    needs: 'You need an Apple silicon Mac with macOS 26 or later. If it has no notch, PetNotch draws one.',
     notes: [{ text: 'On Windows? Meet the island.', to: pages.en.windows }],
   },
   questions: {
     title: 'Questions',
     items: [
-      { q: 'What is PetNotch?', a: 'A free, open source app for MacBooks with a notch. It shows the battery, timers, reminders, music and task alerts beside the camera, and a pixel art pet lives next to them. There are five to choose from: Milo, Coco, Nori, Pipo and Tango.' },
-      { q: 'Will it work on my Mac?', a: 'On any Apple silicon MacBook with a notch and macOS 26 or later: MacBook Air since 2022, and 14 and 16-inch MacBook Pro since 2021. So far it has only been tried on a 15-inch Air, so if something looks off on yours,', link: { text: 'tell us', to: links.issues } },
+      { q: 'What is PetNotch?', a: 'A free, open source notch app for Mac. It shows the battery, timers, reminders, music and task alerts beside the camera, and a pixel art pet lives next to them. There are five to choose from: Milo, Coco, Nori, Pipo and Tango.' },
+      { q: 'Will it work on my Mac?', a: 'On any Apple silicon Mac with macOS 26 or later. If yours has no notch, like a MacBook Neo or an iMac, PetNotch draws one at the top of the screen. It’s in daily use on a 15-inch MacBook Air and less tested on the rest, so if something looks off on yours,', link: { text: 'tell us', to: links.issues } },
       { q: 'Is it free?', a: 'Yes. It’s open source under the MIT license, pets included.' },
       { q: 'Why do I need Terminal?', a: 'macOS blocks downloaded apps unless their author pays Apple for a developer account. An app built on your own Mac opens normally, and you can read every line of it first.' },
       { q: 'Does it drain the battery?', a: 'At rest it takes under 0.1% of the processor. Nothing is drawn while the pet is behind the notch, and a sleeping pet stops moving after about 24 seconds.' },

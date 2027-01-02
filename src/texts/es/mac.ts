@@ -12,7 +12,7 @@ export const mac: Like<typeof english> = {
     text: ['Batería, temporizadores, recordatorios y música junto a la cámara de tu MacBook.', 'Y alguien que vive al lado.'],
     install: 'Instalar PetNotch',
     more: 'Pruébalo aquí',
-    needs: 'Gratis y de código abierto. Para MacBook con notch y macOS 26.',
+    needs: 'Gratis y de código abierto. Para Mac con chip de Apple y macOS 26.',
     scene: 'Nori, Coco, Pipo y Tango juegan con una pelota. Milo los mira desde al lado del notch.',
   },
   try: {
@@ -90,14 +90,14 @@ export const mac: Like<typeof english> = {
       { text: 'Mira arriba. Ya está ahí.' },
     ],
     copy: 'Copiar', copied: 'Copiado',
-    needs: 'Necesitas una MacBook con chip de Apple y notch, y macOS 26 o posterior.',
+    needs: 'Necesitas una Mac con chip de Apple y macOS 26 o posterior. Si no tiene notch, PetNotch dibuja uno.',
     notes: [{ text: '¿Usas Windows? Conoce la isla.', to: pages.es.windows }],
   },
   questions: {
     title: 'Preguntas',
     items: [
       { q: '¿Qué es PetNotch?', a: 'Una app de notch para Mac, gratis y de código abierto. Muestra la batería, los temporizadores, los recordatorios, la música y los avisos de tareas junto a la cámara, y al lado vive una mascota pixel art. Hay cinco para elegir: Milo, Coco, Nori, Pipo y Tango.' },
-      { q: '¿Funciona en mi Mac?', a: 'En cualquier MacBook con chip de Apple, notch y macOS 26 o posterior: MacBook Air desde 2022, y MacBook Pro de 14 y 16 pulgadas desde 2021. Hasta ahora solo se ha probado en una Air de 15 pulgadas, así que si en la tuya ves algo raro,', link: { text: 'cuéntanos', to: links.issues } },
+      { q: '¿Funciona en mi Mac?', a: 'En cualquier Mac con chip de Apple y macOS 26 o posterior. Si la tuya no tiene notch, como una MacBook Neo o una iMac, PetNotch dibuja uno en lo alto de la pantalla. Se usa a diario en una MacBook Air de 15 pulgadas y está menos probada en las demás, así que si en la tuya ves algo raro,', link: { text: 'cuéntanos', to: links.issues } },
       { q: '¿Es gratis?', a: 'Sí. Es de código abierto, con licencia MIT, y las mascotas también.' },
       { q: '¿Por qué hace falta la Terminal?', a: 'macOS bloquea las apps descargadas si su autor no le paga a Apple una cuenta de desarrollador. Una app compilada en tu propia Mac se abre con normalidad, y antes puedes leer cada línea.' },
       { q: '¿Gasta batería?', a: 'En reposo usa menos del 0.1 % del procesador. No se dibuja nada mientras la mascota está detrás del notch, y cuando se duerme deja de moverse a los 24 segundos, más o menos.' },
